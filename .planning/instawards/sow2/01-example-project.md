@@ -48,7 +48,9 @@ Six pull requests are kept open on purpose, as proof. They must not be merged.
 
 ## Not shown yet
 
-- ⬜ Payment-tier runs, MPP routes, and the payment-tier half of the fork case (payment checks not run on a fork) (later weeks).
+- ✅ Payment-tier runs on `main` and the payment-tier half of the fork case, payment checks not run on a fork (week 2, job 02).
+- ✅ An MPP charge route, paid through the Action on `main` (2026-11-29, below and job 03).
+- ⬜ An MPP channel route.
 
 ## Result
 
@@ -68,3 +70,11 @@ workflow without a comment (see job 00). It is kept open with the other four.
 Update 2026-11-15 (pubnet): pull request 6 changes what the local seller names
 in its payment request to `stellar:pubnet`, and the read-only workflow passes on
 it (see job 02). It is kept open too; none of the six may be merged.
+
+Update 2026-11-29 (MPP charge): [pull request 11](https://github.com/dzakwannajmi/x402-example-paywall/pull/11)
+adds an MPP charge route, `GET /mpp/quote`, and the endpoint `quote-mpp-charge`
+in `wasit.config.json`. It was merged after its read-only run passed; the
+[run on `main`](https://github.com/dzakwannajmi/x402-example-paywall/actions/runs/46241298399)
+then paid MPP-01 on the Stellar test network next to the eleven x402 checks,
+12 passed (see job 03). Unlike pull requests 1 to 9, it is not an evidence-only
+pull request.
