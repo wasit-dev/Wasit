@@ -311,8 +311,15 @@ describe("recentFailures", () => {
       chat: { "X402-01": "FFPP" },
     });
     assert.deepEqual(failures, [
-      { endpoint: "weather", check: "X402-04", failed: 2, runs: 4 },
-      { endpoint: "chat", check: "X402-01", failed: 2, runs: 4 },
+      { endpoint: "weather", check: "X402-04", failed: 2, errored: 0, runs: 4 },
+      { endpoint: "chat", check: "X402-01", failed: 2, errored: 0, runs: 4 },
+    ]);
+  });
+
+  it("counts an ERROR (the check could not run) apart from a FAIL, and does not skip a check that only errored", () => {
+    assert.deepEqual(recentFailures({ chat: { "MPP-11": "PEEP", "MPP-12": "PFEP" } }), [
+      { endpoint: "chat", check: "MPP-11", failed: 0, errored: 2, runs: 4 },
+      { endpoint: "chat", check: "MPP-12", failed: 1, errored: 1, runs: 4 },
     ]);
   });
 });

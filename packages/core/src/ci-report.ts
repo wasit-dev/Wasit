@@ -318,7 +318,11 @@ function renderBody(input: CiReportInput): string {
   if (recent.length > 0) {
     out.push("", "### Recent failures on main");
     for (const item of recent.slice(0, MAX_RECENT_SHOWN)) {
-      out.push(`- ${md(item.endpoint)} ${md(item.check)}: failed in ${item.failed} of the last ${item.runs} runs on main`);
+      const what = [
+        ...(item.failed > 0 ? [`failed in ${item.failed}`] : []),
+        ...(item.errored > 0 ? [`could not run in ${item.errored}`] : []),
+      ].join(" and ");
+      out.push(`- ${md(item.endpoint)} ${md(item.check)}: ${what} of the last ${item.runs} runs on main`);
     }
   }
 

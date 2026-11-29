@@ -494,6 +494,12 @@ describe("the run compared with, and the history of every run (D-022b)", () => {
     assert.match(comment, /weather X402-04: failed in 2 of the last 3 runs on main/);
   });
 
+  it("says a check could not run, not that it failed, when its recent history holds only ERROR", () => {
+    const history = { weather: { "X402-04": "PEEP" } };
+    const comment = renderComment({ report: green, baseline: baselineOf([green]), history });
+    assert.match(comment, /weather X402-04: could not run in 2 of the last 4 runs on main/);
+  });
+
   it("keeps the baseline's own history when no other is given", () => {
     const comment = renderComment({ report: green, baseline: baselineOf([failing, green]) });
     assert.match(comment, /weather X402-04: failed in 1 of the last 2 runs on main/);
