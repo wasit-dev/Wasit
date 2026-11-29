@@ -326,7 +326,8 @@ program
   )
   .option(
     "--baseline <file>",
-    "The report of the default branch: an endpoint graded there that is unsupported or without a verdict now is a regression (exit 1)",
+    "The report of the default branch: an endpoint graded there that is unsupported or without a verdict now is a regression (exit 1), " +
+      "unless this run's tier skipped every check of it (an MPP endpoint on a pull request, or a run without its key)",
   )
   .option(
     "--mainnet",
