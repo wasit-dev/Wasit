@@ -20,6 +20,8 @@ import { note, report } from "./output.js";
 import { liveX402Test } from "./test-live.js";
 import { colorDepth, colorEnabled, lineWidth, styler } from "./style.js";
 import { executeRun } from "./run.js";
+import { DEFAULT_CONFIG_FILE, executeInit } from "./init-command.js";
+import { LIVE_KEY_SETUP } from "./init-keys.js";
 import {
   CHECK_CATALOGUE,
   PROTOCOL_IDS,
@@ -89,6 +91,7 @@ program
     `
 Examples:
   $ wasit checks
+  $ wasit init --url http://127.0.0.1:3000/api/weather --operated-by-me
   $ wasit test --target https://api.example.com/paid-endpoint --read-only
   $ wasit mpp-charge --target https://api.example.com/paid-endpoint --payer-key S...
   $ wasit mpp-channel --target https://api.example.com/paid-endpoint
@@ -302,7 +305,8 @@ program
   .option(
     "--dry-run",
     "Print what the payment checks would sign: per endpoint the payee, the asset, the amount of each signature and the worst case, " +
-      "against the caps ($1 a payment, $5 a run, lower with maxRunUsd). Reads each x402 endpoint's unpaid challenge; " +
+      "against the caps ($1 a payment, $5 a run, lower with maxRunUsd). Reads each x402 endpoint's unpaid challenge, and " +
+      "on stellar:testnet each MPP charge endpoint's; " +
       "uses no key, sends no payment, signs nothing. Exit 2 when a paying run would be refused. Not with --read-only.",
     false,
   )
@@ -350,6 +354,7 @@ Examples:
   $ wasit run --read-only --start-if-local --env mainnet
   $ wasit run --dry-run --start
   $ wasit run --start                     (payment tier: STELLAR_PRIVATE_KEY on stellar:testnet)
+  $ wasit run --start                     (MPP: MPP_PAYER_SECRET, COMMITMENT_SECRET_HEX on stellar:testnet)
   $ wasit run --dry-run --env mainnet      (the plan on stellar:pubnet: no key is read)
   $ wasit run --mainnet --env mainnet      (real funds: WASIT_MAINNET_PAYER_SECRET on stellar:pubnet)
 
@@ -377,6 +382,15 @@ X402-11 runs for an endpoint with a reject case, on Stellar: it sends a valid pa
 with the request the service must refuse, then reads the chain until that payment's
 authorization has expired, up to six minutes; a lifetime above 300 s or below 30 s is
 not signed, and an authorization signed to outlive 300 s is not sent.
+MPP endpoints are paid in the payment tier on stellar:testnet only, by the same rules:
+MPP-01 (charge) with MPP_PAYER_SECRET, planned from its unpaid challenge and held to the
+same caps, in the same budget as x402; MPP-10, 11, 12 and 14 (channel) with
+COMMITMENT_SECRET_HEX, with the channel and its expected terms from the config: with a
+channel in the config, commitments are signed for it only, and a route whose challenge
+names another gets none. MPP-13 (close) is never run by wasit run. The network and the
+channel come from the config: MPP_STELLAR_NETWORK and CHANNEL_CONTRACT are not read. An
+MPP endpoint is sent a plain GET: one with a method, a body or headers is not sent
+anything. A mainnet run pays its x402 endpoints only.
 In CI (CI or GITHUB_ACTIONS set) a .env file in the working directory is not read.`,
   )
   .exitOverride(exitTwoOnUsageError)
@@ -404,6 +418,132 @@ In CI (CI or GITHUB_ACTIONS set) a .env file in the working directory is not rea
       const message = error instanceof Error ? error.message : String(error);
       console.error(sanitizeText(`wasit run: unexpected error: ${message}`, { redact: deniedEnvValues(process.env) }));
       code = 2;
+    }
+    await flushOutput();
+    process.exit(code);
+  });
+
+program
+  .command("init")
+  .description(
+    "Write a wasit.config.json for one paid route of a service you operate, from one unpaid request to the route",
+  )
+  .option("--url <url>", "The URL of one paid route, e.g. http://127.0.0.1:3000/api/weather (at a terminal, init asks for what you leave out)")
+  .option(
+    "--operated-by-me",
+    "Confirm that you operate the service. Wasit tests only services their operator runs: without it nothing is written",
+    false,
+  )
+  .option("--name <name>", "The endpoint's name (default: the last part of the path)")
+  .option("--method <method>", "The route's HTTP method (default: GET)")
+  .option("--body-file <file>", "A JSON file with the request body, written into the config as a JSON value (not with GET)")
+  .option(
+    "--network <id>",
+    "Choose this test network (CAIP-2) among the ones the route offers; with --no-read, the network written (default: stellar:testnet)",
+  )
+  .option("--protocol <name>", "Choose this protocol among the ones the route offers: x402, mpp-charge or mpp-channel")
+  .option("--no-read", "Do not ask the route anything: write it as x402 from the flags alone")
+  .option("--env <name>", "The environment's name (default: local, for a URL on this machine)")
+  .option("--start <command>", "The command that starts the service, for wasit run --start")
+  .option("--ready-url <url>", "With --start: the address on this machine to wait for (default: the route's URL, on this machine)")
+  .option("--ready-timeout <seconds>", "With --start: how long to wait, 1 to 600 (default: 60)")
+  .option(
+    "--reject-header <header>",
+    'A header of the request the route must refuse (X402-11), as "Name: value". Repeatable.',
+    (value: string, previous: string[]) => [...previous, value],
+    [] as string[],
+  )
+  .option("--reject-body-file <file>", "A JSON file with the body of the request the route must refuse (X402-11)")
+  .option("--reject-note <text>", "One line on why the route must refuse that request")
+  .option("--config <path>", "The config file", DEFAULT_CONFIG_FILE)
+  .option("--force", "Replace the config file instead of adding the endpoint to it", false)
+  .option(
+    "--setup-keys",
+    "Stellar testnet: set up the key the route's payment checks read, in .env (also adds .env to .gitignore when git does not ignore it)",
+  )
+  .option("--no-setup-keys", "Do not set up a key, and do not ask")
+  .addHelpText(
+    "after",
+    `
+Examples:
+  $ wasit init --url http://127.0.0.1:3000/api/weather --operated-by-me
+  $ wasit init --url http://127.0.0.1:3000/api/weather --operated-by-me --setup-keys
+  $ wasit init --url http://127.0.0.1:3000/api/chat --method POST --body-file body.json --operated-by-me --start "npm start"
+  $ wasit init --url http://127.0.0.1:3000/mpp/chat --operated-by-me --protocol mpp-charge
+
+init sends the route one unpaid request (its method and body, and the
+WASIT_HEADER_* headers wasit run sends), follows at most one redirect inside its
+origin, and pays and signs nothing. Its 402 tells x402 from MPP and gives the
+protocol, the network, the receiving address and asset (pinned) and an MPP
+channel. A route that answers 200, 500 or 503, or does not answer, writes
+nothing: --no-read writes it from the flags alone, as x402.
+An existing config is added to (one more endpoint), never overwritten: --force
+replaces it. A route the config already has exactly as given, in the same
+environment, is left as it is, so init can run again (to set up its key, say).
+Mainnet is not written in this version, and neither is a header of
+the route: send a credential in a WASIT_HEADER_<NAME> variable. A URL whose query
+has a parameter named like a credential (api_key, token, sig), given with --url or
+reached by the redirect, is refused. After writing, init prints what it read from
+your service, what you gave, what it filled in by default and what it did not read,
+then the next command.
+
+Key setup (Stellar testnet only; --setup-keys, or a yes at a terminal), after
+the config is written: first it checks that git will not commit .env (not
+tracked, and ignored: else .env is added to .gitignore, or no key is written).
+A key already set is kept and its account only read. Otherwise init makes a
+testnet key (x402: STELLAR_PRIVATE_KEY; MPP charge: MPP_PAYER_SECRET), adds it
+to .env without showing the secret, funds it with Friendbot and swaps 10 test
+XLM for test USDC on the public test exchange, then prints a status table. For
+an MPP channel it makes no key: COMMITMENT_SECRET_HEX must be the key the
+channel was opened with. On other test networks it names the variable and the
+faucet. The key setup never changes the exit code.
+Exit codes: 0 the config has the route (written now, or already there as
+given); 2 init refused, and nothing was written.`,
+  )
+  .exitOverride(exitTwoOnUsageError)
+  .action(async (opts) => {
+    let code: number;
+    // Questions only at a terminal (C1); in a script or a pipe init asks nothing and names the missing flags (C5).
+    const rl =
+      process.stdin.isTTY === true && process.stdout.isTTY === true
+        ? (await import("node:readline/promises")).createInterface({ input: process.stdin, output: process.stdout })
+        : undefined;
+    try {
+      code = await executeInit(
+        {
+          ...(opts.url === undefined ? {} : { url: opts.url as string }),
+          operatedByMe: opts.operatedByMe === true,
+          ...(opts.name === undefined ? {} : { name: opts.name as string }),
+          ...(opts.method === undefined ? {} : { method: opts.method as string }),
+          ...(opts.bodyFile === undefined ? {} : { bodyFile: opts.bodyFile as string }),
+          ...(opts.network === undefined ? {} : { network: opts.network as string }),
+          ...(opts.protocol === undefined ? {} : { protocol: opts.protocol as string }),
+          ...(opts.env === undefined ? {} : { env: opts.env as string }),
+          ...(opts.start === undefined ? {} : { start: opts.start as string }),
+          ...(opts.readyUrl === undefined ? {} : { readyUrl: opts.readyUrl as string }),
+          ...(opts.readyTimeout === undefined ? {} : { readyTimeout: opts.readyTimeout as string }),
+          rejectHeader: opts.rejectHeader as string[],
+          ...(opts.rejectBodyFile === undefined ? {} : { rejectBodyFile: opts.rejectBodyFile as string }),
+          ...(opts.rejectNote === undefined ? {} : { rejectNote: opts.rejectNote as string }),
+          config: opts.config as string,
+          force: opts.force === true,
+          read: opts.read !== false,
+          ...(typeof opts.setupKeys === "boolean" ? { setupKeys: opts.setupKeys } : {}),
+        },
+        {
+          env: process.env,
+          stdout: (line) => console.log(line),
+          stderr: (line) => console.error(line),
+          ...(rl === undefined ? {} : { ask: (question: string) => rl.question(question) }),
+          keys: LIVE_KEY_SETUP,
+        },
+      );
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      console.error(sanitizeText(`wasit init: unexpected error: ${message}`, { redact: deniedEnvValues(process.env) }));
+      code = 2;
+    } finally {
+      rl?.close();
     }
     await flushOutput();
     process.exit(code);

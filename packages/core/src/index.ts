@@ -54,6 +54,28 @@ export type {
   ServiceConfig,
   WasitConfig,
 } from "./config.js";
+// The config writer of `wasit init`: data that is certain in, a config `wasit run` accepts out.
+export { ConfigWriteError, writeConfigText } from "./config-writer.js";
+export type {
+  ConfigWriteInput,
+  ConfigWriteOptions,
+  ConfigWriteResult,
+  InitEndpointInput,
+  InitEnvironmentInput,
+  InitRejectInput,
+  InitServiceInput,
+} from "./config-writer.js";
+// What `wasit init` reads from a route: one unpaid request, and the one way to pay it writes.
+export { ROUTE_READ_TIMEOUT_MS, chooseOffer, describeOffer, interpretRouteAnswer, readRoute } from "./route-reader.js";
+export type {
+  OfferChoice,
+  OfferWanted,
+  ReadRouteOptions,
+  RouteAnswer,
+  RouteOffer,
+  RouteProtocol,
+  RouteReading,
+} from "./route-reader.js";
 
 // The run report, the endpoint outcome and the versions a result names.
 export {
@@ -246,11 +268,23 @@ export * from "./mpp/channel.js";
 export * from "./mpp/charge.js";
 export * from "./mpp/charge-suite.js";
 export * from "./mpp/suite.js";
+export {
+  MPP_CHARGE_SCHEME,
+  assertMppPaymentRpc,
+  combinePaymentPlan,
+  describePaymentPlan,
+  planMppChargeEndpoint,
+  planPaymentRun,
+  plannedChargeOf,
+  type MppChargePlanInput,
+  type PaymentRunPlanOptions,
+} from "./mpp/plan.js";
 // Wallet tooling is exported by name rather than with `export *`: it is a
 // convenience layer for setting up testnet keys, not part of the check
 // surface, and naming each entry keeps the rest of wallet.ts free to change
 // without that being a breaking change to @wasit-dev/core.
 export {
+  addTestnetUsdc,
   createUsdcTrustline,
   describeTransactionError,
   fundWithFriendbot,
@@ -259,14 +293,20 @@ export {
   getTestnetWalletStatus,
   publicKeyFromSecret,
   sendUsdcFromDistributor,
+  swapQuoteFrom,
   testnetUsdcAsset,
+  TESTNET_SWAP_XLM,
   TESTNET_USDC_ISSUER,
+  usdcSetupTransaction,
 } from "./wallet.js";
 export type {
   AssetBalance,
   FriendbotOutcome,
   GeneratedCommitmentKey,
   GeneratedWallet,
+  SwapPathRecord,
+  UsdcSetupOutcome,
+  UsdcSwapQuote,
   WalletStatus,
 } from "./wallet.js";
 
