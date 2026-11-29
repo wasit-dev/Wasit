@@ -273,6 +273,56 @@ function rpcServer(rpcUrl: string): rpc.Server {
   return new rpc.Server(rpcUrl, { allowHttp: rpcUrl.startsWith("http://") });
 }
 
+/**
+ * X402-10's lifetime on Stellar, in seconds. The x402 client reads the latest
+ * ledger, signs for `maxTimeoutSeconds` past it, and simulates the payment
+ * again after signing. With a one-second lifetime (one ledger), a ledger that
+ * closed while the client built the payment ended that second simulation with
+ * `HostError: Error(Auth, InvalidInput)`, and X402-10 had no verdict: 3 of 5
+ * runs with @x402/stellar 2.32.0 on testnet (2026-11-29); the failing runs
+ * stopped 9 to 17 s in. 30 s is about five ledgers. The signature stays valid
+ * that long, as any payment's does (the RPC that simulates it sees it): it is
+ * counted in the run's cap like every signature, for the advertised amount to
+ * the checked payee, and Wasit holds it unsent until the chain is past it.
+ */
+export const EXPIRED_LIFETIME_SECONDS = 30;
+
+/** How long X402-10 waits for the chain to pass the payment's expiry: the lifetime and a minute more. */
+export const EXPIRED_WAIT_MS = (EXPIRED_LIFETIME_SECONDS + 60) * 1000;
+
+/**
+ * Resolves once `latest()` reads a ledger past `expiresAt`, where an
+ * authorization that expires at `expiresAt` can no longer be used. Throws a
+ * CheckSetupError (no verdict) if the chain is not there by `maxWaitMs`: the
+ * payment is then not sent, since it might still be valid.
+ */
+export async function waitPastLedger(
+  expiresAt: number,
+  latest: () => Promise<number>,
+  options: {
+    readonly maxWaitMs?: number;
+    readonly pollMs?: number;
+    readonly now?: () => number;
+    readonly sleep?: (ms: number) => Promise<void>;
+  } = {},
+): Promise<void> {
+  const now = options.now ?? Date.now;
+  const sleep = options.sleep ?? ((ms: number) => new Promise<void>((done) => setTimeout(done, ms)));
+  const maxWaitMs = options.maxWaitMs ?? EXPIRED_WAIT_MS;
+  const started = now();
+  for (;;) {
+    const ledger = await latest();
+    if (ledger > expiresAt) return;
+    if (now() - started >= maxWaitMs) {
+      throw new CheckSetupError(
+        `The chain was at ledger ${ledger} after ${Math.round(maxWaitMs / 1000)} s, not yet past ledger ${expiresAt}, ` +
+          `where the payment's authorization expires, so it was not sent: it might still have been valid.`,
+      );
+    }
+    await sleep(options.pollMs ?? 2_000);
+  }
+}
+
 /** The most events read for one X402-11 window: far more than one run makes. */
 const EVENTS_PAGE = 100;
 const EVENTS_MAX_PAGES = 20;
@@ -281,7 +331,7 @@ const stellarAuthorizations: AuthorizationWatch = {
   unit: "ledger",
   unitMs: 5_000,
   // The x402 Stellar client's own default (DEFAULT_ESTIMATED_LEDGER_SECONDS in
-  // @x402/stellar 2.28.0); it estimates from recent ledgers when it can.
+  // @x402/stellar 2.28.0, and still in 2.32.0); it estimates from recent ledgers when it can.
   unitSeconds: 5,
   decode: decodeStellarAuthorization,
   async read(_network, rpcUrl, authorizations) {
@@ -378,7 +428,7 @@ function notSent(message: string): PaymentGuardRefusedError {
 
 const stellarSignedTerms: SignedTermsBinding = {
   // The x402 Stellar client's fallback ledger close time (DEFAULT_ESTIMATED_LEDGER_SECONDS in
-  // @x402/stellar 2.28.0), and the shortest it assumes: a faster close only tightens the bound.
+  // @x402/stellar 2.28.0, and still in 2.32.0), and the shortest it assumes: a faster close only tightens the bound.
   unitSeconds: 5,
   async latestUnit(_network, rpcUrl) {
     return (await rpcServer(rpcUrl).getLatestLedger()).sequence;
@@ -466,9 +516,14 @@ export const stellarChain: PaymentChain = {
     client.register("stellar:*", new ExactStellarClientScheme(gatedSigner(payerKey, network, gate), rpcConfig));
   },
   signedTerms: stellarSignedTerms,
-  // A one-second lifetime is one ledger (ceil(1 / 5)); ledgers close about
-  // every 5 to 6 seconds, so 20 seconds is three or more ledgers past it.
-  expiredSigning: async () => ({ terms: { maxTimeoutSeconds: 1 }, holdMs: 20_000 }),
+  // See EXPIRED_LIFETIME_SECONDS: signed to live long enough for the client to finish building it, then
+  // sent once the chain is past the ledger it expires at, read from the payload.
+  expiredSigning: async () => ({
+    terms: { maxTimeoutSeconds: EXPIRED_LIFETIME_SECONDS },
+    holdMs: 0,
+    untilExpired: async (payload, rpcUrl) =>
+      waitPastLedger(decodeStellarAuthorization(payload).expiresAt, async () => (await rpcServer(rpcUrl).getLatestLedger()).sequence),
+  }),
   payerAddress: (payerKey) => Keypair.fromSecret(payerKey).publicKey(),
   payerBalance: stellarTokenBalance,
   async assetDecimals(network, rpcUrl, asset) {

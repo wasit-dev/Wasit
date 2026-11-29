@@ -10,6 +10,8 @@
 
 import assert from "node:assert/strict";
 import { generateKeyPairSync } from "node:crypto";
+import http from "node:http";
+import type { AddressInfo } from "node:net";
 import { describe, it } from "node:test";
 
 import {
@@ -227,6 +229,53 @@ describe("verifySvmTransaction", () => {
         ),
       /without the account's owner/,
     );
+  });
+});
+
+describe("the settlement read on RPC", () => {
+  it("asks for transactions up to version 1, and passes a settled version 1 transaction (issue #22)", async () => {
+    // A JSON-RPC stand-in on loopback: it answers getTransaction only when the request accepts
+    // version 1, as Solana RPC does for a version 1 transaction, and records what it was asked.
+    const asked: unknown[] = [];
+    const server = http.createServer((req, res) => {
+      let body = "";
+      req.on("data", (chunk: Buffer) => (body += chunk.toString()));
+      req.on("end", () => {
+        const call = JSON.parse(body) as { id: number; method: string; params: unknown[] };
+        asked.push(call);
+        const reply = (value: unknown): void => {
+          res.setHeader("content-type", "application/json");
+          res.end(JSON.stringify({ jsonrpc: "2.0", id: call.id, ...(value as object) }));
+        };
+        if (call.method === "getSlot") return reply({ result: 1000 });
+        if (call.method === "getTransaction") {
+          const config = call.params[1] as { maxSupportedTransactionVersion?: number };
+          if ((config.maxSupportedTransactionVersion ?? -1) < 1) {
+            return reply({
+              error: {
+                code: -32015,
+                message:
+                  'Transaction version (1) is not supported by the requesting client. Please try the request again with the following configuration parameter: "maxSupportedTransactionVersion": 1',
+              },
+            });
+          }
+          return reply({ result: { ...payment(), version: 1, slot: 999 } });
+        }
+        return reply({ error: { code: -32601, message: `no ${call.method} here` } });
+      });
+    });
+    await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+    try {
+      const { port } = server.address() as AddressInfo;
+      const verdict = await svmChain.verifySettlement(DEVNET, `http://127.0.0.1:${port}`, TX, EXPECTED);
+      assert.equal(verdict.pass, true, verdict.detail);
+      const getTransaction = asked.find((call) => (call as { method: string }).method === "getTransaction") as {
+        params: [string, { maxSupportedTransactionVersion: number }];
+      };
+      assert.equal(getTransaction.params[1].maxSupportedTransactionVersion, 1);
+    } finally {
+      server.close();
+    }
   });
 });
 
