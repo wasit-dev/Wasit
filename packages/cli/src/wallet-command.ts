@@ -32,6 +32,7 @@ import {
 } from "@wasit-dev/core";
 
 import { DEFAULT_SERVE_NETWORK, SERVE_NETWORKS } from "./serve.js";
+import { finish } from "./exit.js";
 
 type WalletRole = "x402" | "mpp-charge" | "mpp-channel";
 
@@ -317,7 +318,8 @@ docs/guides/configuration.md) and has no on-chain balance of its own.`,
       if (opts.network !== DEFAULT_SERVE_NETWORK) {
         const role = opts.role === undefined ? "x402" : requireRole(opts.role, ACCOUNT_ROLES);
         const network = requireNetwork(opts.network, role);
-        process.exit(await printPayerStatus(network, jsonMode));
+        finish(await printPayerStatus(network, jsonMode));
+        return;
       }
       const roles: readonly WalletRole[] =
         opts.role !== undefined ? [requireRole(opts.role, ACCOUNT_ROLES)] : ACCOUNT_ROLES;
@@ -365,7 +367,8 @@ docs/guides/configuration.md) and has no on-chain balance of its own.`,
 
       if (jsonMode) {
         console.log(JSON.stringify(rows, null, 2));
-        process.exit(exitCode);
+        finish(exitCode);
+        return;
       }
 
       for (const row of rows) {
@@ -380,7 +383,7 @@ docs/guides/configuration.md) and has no on-chain balance of its own.`,
         }
         printWalletStatus(row.role, row.publicKey as string, row.status as WalletStatus);
       }
-      process.exit(exitCode);
+      finish(exitCode);
     });
 
   wallet
@@ -456,7 +459,8 @@ are recording, and never paste a pubnet key into these variables.`,
             failText: (error) => `Could not fund via Friendbot: ${messageOf(error)}`,
           });
         } catch {
-          process.exit(1);
+          finish(1);
+          return;
         }
       }
     });
@@ -510,7 +514,8 @@ prints where to get USDC for the configured x402 payer.`,
             failText: (error) => `Could not fund via Friendbot: ${messageOf(error)}`,
           });
         } catch {
-          process.exit(1);
+          finish(1);
+          return;
         }
         return;
       }
@@ -520,7 +525,8 @@ prints where to get USDC for the configured x402 payer.`,
         before = await oraPromise(getTestnetWalletStatus(publicKey), "Checking XLM balance...");
       } catch (error) {
         console.error(`Could not read the account: ${messageOf(error)}`);
-        process.exit(1);
+        finish(1);
+        return;
       }
 
       const xlmBalance = before.balances.find((balance) => balance.code === "XLM");
@@ -532,7 +538,8 @@ prints where to get USDC for the configured x402 payer.`,
             failText: (error) => `Could not fund via Friendbot: ${messageOf(error)}`,
           });
         } catch {
-          process.exit(1);
+          finish(1);
+          return;
         }
       }
 
@@ -543,7 +550,8 @@ prints where to get USDC for the configured x402 payer.`,
           failText: (error) => `Could not create the trustline: ${messageOf(error)}`,
         });
       } catch {
-        process.exit(1);
+        finish(1);
+        return;
       }
 
       const distributorSecret = process.env.WASIT_USDC_DISTRIBUTOR_SECRET;
@@ -565,7 +573,8 @@ prints where to get USDC for the configured x402 payer.`,
           failText: (error) => `Could not send USDC: ${messageOf(error)}`,
         });
       } catch {
-        process.exit(1);
+        finish(1);
+        return;
       }
     });
 }
