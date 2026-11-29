@@ -78,3 +78,12 @@ in `wasit.config.json`. It was merged after its read-only run passed; the
 then paid MPP-01 on the Stellar test network next to the eleven x402 checks,
 12 passed (see job 03). Unlike pull requests 1 to 9, it is not an evidence-only
 pull request.
+
+Update 2026-11-29 (MPP channel): [pull request 13](https://github.com/dzakwannajmi/x402-example-paywall/pull/13)
+adds the route `GET /mpp/channel` and the endpoint `quote-mpp-channel`, and
+[pull request 14](https://github.com/dzakwannajmi/x402-example-paywall/pull/14)
+moves `@stellar/stellar-sdk` to 16.4.1 after the first run on `main` failed on
+16.3.1. [The run after it](https://github.com/dzakwannajmi/x402-example-paywall/actions/runs/46246065308)
+exits 0 with 16 passed, x402 and MPP charge and channel (see job 03). Pull
+request 12, a one-line README change that shows the read-only run on a pull
+request after the fix, is evidence-only: kept open, never merged.
