@@ -160,7 +160,8 @@ export const DOCS_NAV: DocNavEntry[] = [
     icon: ShieldCheck,
     pages: [
       { title: "Overview", slug: ["security", "overview"] },
-      { title: "Testnet only", slug: ["security", "testnet-only"] },
+      { title: "Testnet by default", slug: ["security", "testnet-only"] },
+      { title: "Mainnet opt-in (beta)", slug: ["security", "mainnet-opt-in"] },
       { title: "Authorization", slug: ["security", "authorization"] },
       { title: "Checks that spend money", slug: ["security", "spend-money"] },
       { title: "Destructive checks", slug: ["security", "destructive-checks"] },
