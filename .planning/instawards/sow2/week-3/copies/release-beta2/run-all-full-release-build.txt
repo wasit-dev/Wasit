@@ -1,0 +1,30 @@
+Text copy: ./scripts/run-all.sh --full, run by the maintainer on the release build of 0.8.0-beta.2
+(commit 24c0287; the header of every suite reads "wasit 0.8.0-beta.2"), 2026-11-28, against Wasit's own local fixtures
+on test networks. Test funds only. The read-back below was made by Claude Code the same day from public chain endpoints.
+
+Result of each suite (from the terminal output)
+  x402 on Stellar testnet     CONFORMANT   10 passed, 1 skipped (X402-11: no request the service must refuse is configured)
+  MPP charge                  MPP-01 PASS  1 passed
+  x402 on Base Sepolia        CONFORMANT   10 passed, 1 skipped (X402-11)
+  x402 Permit2, Base Sepolia  CONFORMANT   10 passed, 1 skipped (X402-11)
+  x402 on Ethereum Sepolia    CONFORMANT   10 passed, 1 skipped (X402-11)
+  x402 on Solana devnet       CONFORMANT   10 passed, 1 skipped (X402-11)
+  MPP channel                 CONFORMANT   3 passed (MPP-11, 12, 14), 2 skipped (MPP-10: parameters not supplied; MPP-13: destructive, never run here)
+
+Settlements read back from the chains (the transaction each check named)
+  x402 Stellar, X402-06   tx 0bec662b860295281e94718537c58f7c43d4eec64164a67bb552884cb9b72494
+      Horizon testnet: successful, ledger 5959733, 2026-11-27T23:31:49Z, one operation, USDC transfer of 0.0100000
+      https://stellar.expert/explorer/testnet/tx/0bec662b860295281e94718537c58f7c43d4eec64164a67bb552884cb9b72494
+  MPP-01                  tx dbeb0acd7622dfba3a8b5dbb9feb3a60f4ebd23ce1f62cd6f882aa14003008b1
+      Horizon testnet: successful, ledger 5959740, 2026-11-27T23:32:24Z, one operation, USDC transfer of 0.0010000
+      https://stellar.expert/explorer/testnet/tx/dbeb0acd7622dfba3a8b5dbb9feb3a60f4ebd23ce1f62cd6f882aa14003008b1
+  Base Sepolia            tx 0xf9d1e105ffc5333181e5a029b609acbd3d780ad028bb9d51a9edde569e9248c0
+      eth_getTransactionReceipt: status 1, block 64502397, one USDC Transfer to the payee for 10000 base units
+  Permit2 (Base Sepolia)  tx 0x580bd756f748ee29459d26b56a6dbd01d3329de3a058fe1bd426ff2bb8450618
+      status 1, block 64502450, one USDC Transfer to the payee for 10000 base units
+  Ethereum Sepolia        tx 0xe77bbcfcd6ca96645e5c16511805107eb7fbafc8da86b11cfe9f2729e073e797
+      status 1, block 12226415, one USDC Transfer to the payee for 10000 base units
+  Solana devnet           tx 2gS2U5n52GQUU1atJD1t5sXJEoF7kuJ5AG6vn64g9gsQFVMXExGrixA5dAu4JzP5hoR7QkdZH7GpxrFvE6hQoMNW
+      getTransaction: no error, slot 527033806, 2026-11-27T23:33:12Z, the payee's token balance up by 10000 base units
+
+Not run with this build: the single-use fixture, Windows.
