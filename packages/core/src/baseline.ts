@@ -251,20 +251,23 @@ export interface RecentFailure {
   readonly check: string;
   /** Runs in which the check failed. */
   readonly failed: number;
+  /** Runs in which the check could not run (ERROR), so no verdict was given. */
+  readonly errored: number;
   /** Runs the history holds for it. */
   readonly runs: number;
 }
 
-/** The checks that failed in at least one run of the history, most failures first. */
+/** The checks that failed or could not run in at least one run of the history, most first. */
 export function recentFailures(history: History): RecentFailure[] {
   const failures: RecentFailure[] = [];
   for (const [endpoint, checks] of Object.entries(history)) {
     for (const [check, letters] of Object.entries(checks)) {
       const failed = [...letters].filter((letter) => letter === "F").length;
-      if (failed > 0) failures.push({ endpoint, check, failed, runs: letters.length });
+      const errored = [...letters].filter((letter) => letter === "E").length;
+      if (failed + errored > 0) failures.push({ endpoint, check, failed, errored, runs: letters.length });
     }
   }
-  return failures.sort((a, b) => b.failed - a.failed);
+  return failures.sort((a, b) => b.failed + b.errored - (a.failed + a.errored));
 }
 
 // ---------------------------------------------------------------------------
