@@ -19,6 +19,7 @@ import { executeCiReport } from "./ci-report-command.js";
 import { note, report } from "./output.js";
 import { liveX402Test } from "./test-live.js";
 import { colorDepth, colorEnabled, lineWidth, styler } from "./style.js";
+import { finish } from "./exit.js";
 import { executeRun } from "./run.js";
 import { DEFAULT_CONFIG_FILE, executeInit } from "./init-command.js";
 import { LIVE_KEY_SETUP } from "./init-keys.js";
@@ -118,7 +119,7 @@ program.hook("preAction", (_program, action) => {
   loadDotenv();
 });
 
-/** Waits until what was written to stdout and stderr has been handed to the system, so `process.exit` cannot cut a long report. */
+/** Waits until what was written to stdout and stderr has been handed to the system, so the exit (see `finish`) cannot cut a long report. */
 async function flushOutput(): Promise<void> {
   await Promise.all(
     [process.stdout, process.stderr].map((stream) => new Promise<void>((resolve) => stream.write("", () => resolve()))),
@@ -250,7 +251,8 @@ or NO_COLOR gives the plain text; FORCE_COLOR=1 colours a pipe.`,
     // A person at a terminal gets the coloured, live output; a pipe, CI, NO_COLOR
     // and --json get the plain text below, unchanged.
     if (!jsonMode && colorEnabled(process.stdout, process.env)) {
-      process.exit(await liveX402Test(opts, shape, { stream: process.stdout, env: process.env }));
+      finish(await liveX402Test(opts, shape, { stream: process.stdout, env: process.env }));
+      return;
     }
 
     const results = await runX402ReadChecks({ target: opts.target, ...shape });
@@ -283,7 +285,7 @@ or NO_COLOR gives the plain text; FORCE_COLOR=1 colours a pipe.`,
     }
 
     // One endpoint: a service Wasit could not grade exits 2, not 0 (spec A8 #3).
-    process.exit(report(results, jsonMode, { protocol: "x402" }));
+    finish(report(results, jsonMode, { protocol: "x402" }));
   });
 
 program
@@ -421,7 +423,7 @@ In CI (CI or GITHUB_ACTIONS set) a .env file in the working directory is not rea
       code = 2;
     }
     await flushOutput();
-    process.exit(code);
+    finish(code);
   });
 
 program
@@ -547,7 +549,7 @@ given); 2 init refused, and nothing was written.`,
       rl?.close();
     }
     await flushOutput();
-    process.exit(code);
+    finish(code);
   });
 
 program
@@ -590,7 +592,7 @@ program
       code = 2;
     }
     await flushOutput();
-    process.exit(code);
+    finish(code);
   });
 
 program
@@ -749,7 +751,7 @@ that channel.`,
       },
     });
 
-    process.exit(report(results, jsonMode, terminalStyle(jsonMode)));
+    finish(report(results, jsonMode, terminalStyle(jsonMode)));
   });
 
 
@@ -803,7 +805,7 @@ a real payment and moves testnet funds, because charge mode has no dry run.`,
       ...(opts.rpcUrl ? { rpcUrl: opts.rpcUrl } : {}),
     });
 
-    process.exit(report(results, jsonMode, terminalStyle(jsonMode)));
+    finish(report(results, jsonMode, terminalStyle(jsonMode)));
   });
 
 registerWalletCommand(program);

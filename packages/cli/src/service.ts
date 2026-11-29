@@ -17,8 +17,13 @@
  * SIGINT, SIGTERM and SIGHUP, and, as a last synchronous resort, when the Node
  * process exits. A SIGKILL of Wasit itself cannot be caught.
  *
- * Windows: the group kill is `taskkill /pid <pid> /T /F`. That path has NOT been
- * run on Windows; no Windows machine was available.
+ * Windows: the group kill is `taskkill /pid <pid> /T /F`. It was run once on
+ * Windows 11 (26H2, Node 24, PowerShell, 2026-11-29): `wasit run --read-only
+ * --start` against a service started with `npm start` left no listener and no
+ * node process, after a run that ended normally and after Ctrl+C (with `node` run
+ * directly: `npx.cmd` is a batch file, and `cmd.exe` asks "Terminate batch job"
+ * itself). Not run: the payment tier, other Windows versions and other ways
+ * a run can end (a failing run, SIGTERM, SIGHUP).
  */
 
 import { spawn, spawnSync, type ChildProcess } from "node:child_process";
