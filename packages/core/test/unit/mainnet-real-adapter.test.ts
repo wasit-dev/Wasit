@@ -6,8 +6,9 @@
  * the RPC handed to it) and the signed-terms gate run as they would in a paid
  * run, before the first one (B13 V3) does.
  *
- * Offline: the RPC's methods are replaced on `rpc.Server.prototype` (one copy
- * of the SDK is installed), Horizon's SDK client is refused, public Horizon is
+ * Offline: the RPC's methods are replaced on `rpc.Server.prototype` of every
+ * copy of the SDK the x402 client can reach (core's SDK 16 and the SDK 17
+ * nested under `@x402/stellar` 2.32.0), Horizon's SDK client is refused, public Horizon is
  * the loopback stand-in of `../support/pubnet-chain.ts`, and the RPC identity
  * check answers through its seam. The payer is a fresh random key that holds
  * nothing; nothing leaves 127.0.0.1.
@@ -35,6 +36,9 @@ import { stellarChain } from "../../src/x402/chains/stellar.js";
 import { planX402Run } from "../../src/x402/plan.js";
 import { runX402PaymentChecks } from "../../src/x402/simulator.js";
 import { PUBNET, PUBNET_RPC, PUBNET_USDC, TESTNET_USDC, installPubnetWorld, pubnetOption, type PubnetWorld } from "../support/pubnet-chain.js";
+import { stellarSdkCopies } from "../support/stellar-sdk-copies.js";
+
+const SDK_COPIES = await stellarSdkCopies();
 
 const payerKey = Keypair.random();
 const PAYER = payerKey.publicKey();
@@ -95,10 +99,14 @@ interface Rpc {
 }
 
 /** The contract function a simulated transaction calls; "" when it calls none. */
+/** The contract function a simulated transaction calls, read from its XDR: SDK 16 names it `toXDR`, SDK 17 `toXdr`. */
 function calledFunction(transaction: unknown): string {
-  const operation = (transaction as { operations?: Array<{ func?: xdr.HostFunction }> }).operations?.[0];
+  const tx = transaction as { toXDR?: () => string; toXdr?: () => string };
   try {
-    return operation?.func?.invokeContract().functionName().toString() ?? "";
+    const encoded = typeof tx.toXDR === "function" ? tx.toXDR() : tx.toXdr!();
+    const envelope = xdr.TransactionEnvelope.fromXDR(encoded, "base64");
+    const operation = envelope.switch().name === "envelopeTypeTx" ? envelope.v1().tx().operations()[0] : undefined;
+    return operation?.body().invokeHostFunctionOp().hostFunction().invokeContract().functionName().toString() ?? "";
   } catch {
     return "";
   }
@@ -116,47 +124,53 @@ function simulation(latest: number, value: xdr.ScVal, auth: readonly xdr.Soroban
 
 function installRpc(): { readonly state: Rpc; readonly undo: () => void } {
   const state: Rpc = { latest: 61_000_000, usdc: 50_000_000n, entries: () => [entry()], calls: [], signatures: 0 };
-  const server = rpc.Server.prototype as unknown as Patchable;
-  const horizon = Horizon.Server.prototype as unknown as Patchable;
-  const keypair = Keypair.prototype as unknown as Patchable;
-  const saved = {
-    getLatestLedger: server["getLatestLedger"],
-    simulate: server["_simulateTransaction"],
-    ledgers: horizon["ledgers"],
-    sign: keypair["sign"],
-  };
   let transfers = 0;
-  server["getLatestLedger"] = async function (this: rpc.Server) {
-    state.calls.push(["getLatestLedger", "", this.serverURL.toString()]);
-    return { id: "0", sequence: state.latest, protocolVersion: 23 };
-  };
-  server["_simulateTransaction"] = async function (this: rpc.Server, transaction: unknown) {
-    const fn = calledFunction(transaction);
-    state.calls.push(["simulateTransaction", fn, this.serverURL.toString()]);
-    if (fn === "balance") return simulation(state.latest, nativeToScVal(state.usdc, { type: "i128" }));
-    if (fn === "decimals") return simulation(state.latest, nativeToScVal(7, { type: "u32" }));
-    if (fn === "transfer") {
-      transfers += 1;
-      // The first simulation of a payment returns the entries to sign; the second carries the signature back.
-      return simulation(state.latest, xdr.ScVal.scvVoid(), transfers % 2 === 1 ? state.entries() : []);
-    }
-    throw new Error(`the stand-in RPC simulates no ${fn || "other"} call`);
-  };
-  horizon["ledgers"] = () => {
-    throw new Error("offline: the SDK's Horizon client is not used in tests");
-  };
-  const sign = saved.sign as (this: Keypair, data: Buffer) => Buffer;
-  keypair["sign"] = function (this: Keypair, data: Buffer) {
-    if (this.publicKey() === PAYER) state.signatures += 1;
-    return sign.call(this, data);
-  };
-  return {
-    state,
-    undo: () => {
+  // Every copy of the SDK the x402 client can reach (support/stellar-sdk-copies.ts), one count across them.
+  const undos = SDK_COPIES.map((sdk) => {
+    const server = sdk.rpc.Server.prototype as unknown as Patchable;
+    const horizon = sdk.Horizon.Server.prototype as unknown as Patchable;
+    const keypair = sdk.Keypair.prototype as unknown as Patchable;
+    const saved = {
+      getLatestLedger: server["getLatestLedger"],
+      simulate: server["_simulateTransaction"],
+      ledgers: horizon["ledgers"],
+      sign: keypair["sign"],
+    };
+    server["getLatestLedger"] = async function (this: rpc.Server) {
+      state.calls.push(["getLatestLedger", "", this.serverURL.toString()]);
+      return { id: "0", sequence: state.latest, protocolVersion: 23 };
+    };
+    server["_simulateTransaction"] = async function (this: rpc.Server, transaction: unknown) {
+      const fn = calledFunction(transaction);
+      state.calls.push(["simulateTransaction", fn, this.serverURL.toString()]);
+      if (fn === "balance") return simulation(state.latest, nativeToScVal(state.usdc, { type: "i128" }));
+      if (fn === "decimals") return simulation(state.latest, nativeToScVal(7, { type: "u32" }));
+      if (fn === "transfer") {
+        transfers += 1;
+        // The first simulation of a payment returns the entries to sign; the second carries the signature back.
+        return simulation(state.latest, xdr.ScVal.scvVoid(), transfers % 2 === 1 ? state.entries() : []);
+      }
+      throw new Error(`the stand-in RPC simulates no ${fn || "other"} call`);
+    };
+    horizon["ledgers"] = () => {
+      throw new Error("offline: the SDK's Horizon client is not used in tests");
+    };
+    const sign = saved.sign as (this: Keypair, data: Buffer) => Buffer;
+    keypair["sign"] = function (this: Keypair, data: Buffer) {
+      if (this.publicKey() === PAYER) state.signatures += 1;
+      return sign.call(this, data);
+    };
+    return () => {
       server["getLatestLedger"] = saved.getLatestLedger;
       server["_simulateTransaction"] = saved.simulate;
       horizon["ledgers"] = saved.ledgers;
       keypair["sign"] = saved.sign;
+    };
+  });
+  return {
+    state,
+    undo: () => {
+      for (const undo of undos) undo();
     },
   };
 }

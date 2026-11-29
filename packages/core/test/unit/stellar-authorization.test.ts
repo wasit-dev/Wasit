@@ -80,6 +80,26 @@ describe("decode: the authorization as signed", () => {
     assert.deepEqual(decoded, { payer: PAYER, nonce: "1234567890123", expiresAt: 5000 });
   });
 
+  it("reads a V2 address credential the same way (CAP-71-02: same semantics, another signed payload)", () => {
+    const legacy = addressEntry(PAYER, "42", 5000);
+    const v2 = new xdr.SorobanAuthorizationEntry({
+      credentials: xdr.SorobanCredentials.sorobanCredentialsAddressV2(legacy.credentials().address()),
+      rootInvocation: legacy.rootInvocation(),
+    });
+    assert.deepEqual(watch.decode(payload(v2)), { payer: PAYER, nonce: "42", expiresAt: 5000 });
+  });
+
+  it("gives no reading for a delegated credential", () => {
+    const legacy = addressEntry(PAYER, "42", 5000);
+    const delegated = new xdr.SorobanAuthorizationEntry({
+      credentials: xdr.SorobanCredentials.sorobanCredentialsAddressWithDelegates(
+        new xdr.SorobanAddressCredentialsWithDelegates({ addressCredentials: legacy.credentials().address(), delegates: [] }),
+      ),
+      rootInvocation: legacy.rootInvocation(),
+    });
+    assert.throws(() => watch.decode(payload(delegated)), CheckSetupError);
+  });
+
   it("keeps a negative 64-bit nonce exact", () => {
     assert.equal(watch.decode(payload(addressEntry(PAYER, "-9223372036854775808", 7))).nonce, "-9223372036854775808");
   });
