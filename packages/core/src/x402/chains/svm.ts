@@ -252,7 +252,10 @@ async function verifySvmSettlement(
       ((await rpc
         .getTransaction(signature(reference), {
           encoding: "jsonParsed",
-          maxSupportedTransactionVersion: 0,
+          // Version 1 transactions exist since @x402/svm 2.29 (@solana/kit 8): with 0 the RPC refuses
+          // to return one ("Transaction version (1) is not supported by the requesting client"), and
+          // a compliant settlement had no verdict (issue #22; seen on Solana devnet 2026-11-29).
+          maxSupportedTransactionVersion: 1,
           commitment: "confirmed",
         })
         .send()) as SvmTransaction | null) ?? undefined,
@@ -304,7 +307,8 @@ async function expiredBlockhash(rpcUrl: string): Promise<Blockhash> {
       : await rpc
           .getBlock(old, {
             commitment: "finalized",
-            maxSupportedTransactionVersion: 0,
+            // The same limit as the settlement read: a block that holds a version 1 transaction is read too.
+            maxSupportedTransactionVersion: 1,
             rewards: false,
             transactionDetails: "none",
           })
