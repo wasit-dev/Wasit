@@ -195,8 +195,8 @@ Wasit exists so these are found by a tool, before they are found by a user.
 | Wasit's own test suite                 | Done — offline (no keys, no target, no network); type-check and tests both run in CI                                                                                                                          |
 | Testing against third-party services   | Done — one third-party service, [defi-copilot](docs/evidence/2026-09-28-authorized-third-party-run.md), tested with its operator's written authorization as a local instance, plus Stellar's own reference implementations ([x402](docs/evidence/2026-09-06-reference-implementation-run.md), [MPP](docs/evidence/2026-09-24-official-sdk-reference-run.md)); reported in aggregate in [conformance-findings.md](docs/findings/conformance-findings.md) |
 | Upstream reports to SDK maintainers    | Filed — [stellar-mpp-sdk#66](https://github.com/stellar/stellar-mpp-sdk/issues/66), [#67](https://github.com/stellar/stellar-mpp-sdk/issues/67), [#70](https://github.com/stellar/stellar-mpp-sdk/issues/70) (closed; fix merged, unreleased), [#82](https://github.com/stellar/stellar-mpp-sdk/issues/82) (fixed in [#83](https://github.com/stellar/stellar-mpp-sdk/pull/83), verified), [#89](https://github.com/stellar/stellar-mpp-sdk/issues/89) |
-| Published to npm                       | Yes — `@wasit-dev/core`, `@wasit-dev/cli`, `@wasit-dev/server`: 0.7.0 under `latest`, 0.8.0-beta.2 under `beta` |
-| Mainnet                                | Beta, x402 on Stellar only, in 0.8.0-beta.2: `wasit run --mainnet`, the Action's `mainnet: true` and the MCP server's start-up opt-in pay USDC on `stellar:pubnet`, at most $1.00 a payment and $5.00 a run, from a dedicated payer holding at most $10.00; validated on our own service on 2026-11-23 ([SECURITY.md](SECURITY.md#mainnet-opt-in-beta)). Any other payment off the test networks is refused before a key is read. MPP never pays on mainnet |
+| Published to npm                       | Yes — `@wasit-dev/core`, `@wasit-dev/cli`, `@wasit-dev/server`: 0.7.0 under `latest`, 0.8.0-beta.3 under `beta` |
+| Mainnet                                | Beta, x402 on Stellar only, since 0.8.0-beta.2: `wasit run --mainnet`, the Action's `mainnet: true` and the MCP server's start-up opt-in pay USDC on `stellar:pubnet`, at most $1.00 a payment and $5.00 a run, from a dedicated payer holding at most $10.00; validated on our own service on 2026-11-23 ([SECURITY.md](SECURITY.md#mainnet-opt-in-beta)). Any other payment off the test networks is refused before a key is read. MPP never pays on mainnet |
 
 Seventeen checks are implemented. Sixteen are reachable from both front ends; `X402-11`, new in 0.8.0-beta.1, runs through `wasit run`. Every one is
 traced to a written spec clause in [docs/CHECKS.md](docs/CHECKS.md); a check that
@@ -216,7 +216,7 @@ npx @wasit-dev/cli test --target https://your-service.example/paid --read-only
 npm install -g @wasit-dev/cli
 wasit test --target https://your-service.example/paid --read-only
 
-# the pre-release, 0.8.0-beta.2: wasit init, wasit run (x402 and MPP), wasit ci-report, X402-11 and the mainnet opt-in (beta)
+# the pre-release, 0.8.0-beta.3: wasit init, wasit run (x402 and MPP), wasit ci-report, X402-11 and the mainnet opt-in (beta)
 npm install -g @wasit-dev/cli@beta
 ```
 

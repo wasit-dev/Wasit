@@ -237,11 +237,16 @@ would not appear in that file until it was resolved.
 
 ## Known advisories in a clean install
 
-In 0.8.0-beta.2 (npm tag `beta`), `npm run verify:clean-install` found no
-advisory in a fresh install of all three packages (2026-11-28), as in
-0.8.0-beta.1 (2026-11-20), and `npm audit` on an install of
-`@wasit-dev/cli@beta` and `@wasit-dev/server@beta` from npm found none
-(2026-11-28). During that install npm prints two `ERESOLVE overriding peer
+In 0.8.0-beta.3 (npm tag `beta`), `npm run verify:clean-install` found no
+advisory in a fresh install of all three packages (2026-11-30), as in
+0.8.0-beta.2 (2026-11-28) and 0.8.0-beta.1 (2026-11-20). In 0.8.0-beta.2,
+`npm audit` on an install of `@wasit-dev/cli@beta` and
+`@wasit-dev/server@beta` from npm found none (2026-11-28); an install made
+after `@x402/*` 2.29.0 came out resolves `@x402/core` with `zod` 4.6 and none
+of the `zod` 3 advisory (GHSA-mrhx-c7xc-m3w5) that 2.28.0 carried, which
+0.8.0-beta.3 pins out. That install also holds two majors of
+`@stellar/stellar-sdk`: 16.4.1 for core and MPP, 17.4.0 nested under
+`@x402/stellar`. During that install npm prints two `ERESOLVE overriding peer
 dependency` warnings:
 `@stellar/mpp` 0.7.1 declares the peer range `@stellar/stellar-sdk ^15.1.0`,
 and Wasit uses 16.4.1, with which its MPP checks passed on the Stellar test

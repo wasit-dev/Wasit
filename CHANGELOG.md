@@ -2,6 +2,67 @@
 
 All notable changes to Wasit are recorded here. Versions follow [Semantic Versioning](https://semver.org/): patch releases are fixes, minor releases add checks or features without breaking existing usage, major releases break something.
 
+## [0.8.0-beta.3] - 2026-11-30
+
+This pre-release fixes what a fresh install of 0.8.0-beta.2 (and of 0.7.0)
+pulled in: core asked for `@x402/*@^2.28.0`, so npm resolved `@x402/*` 2.32.0,
+which the suites had never run on.
+
+**Results can change on upgrade.**
+- `X402-10` on Stellar signs the expired payment for 30 seconds (about five
+  ledgers) instead of one second, and sends it once the chain's latest ledger
+  is past the ledger it expires at, read from the signed payload. With one
+  ledger, a ledger that closed while the x402 client built the payment ended
+  its second simulation with `HostError: Error(Auth, InvalidInput)`, and the
+  check had no verdict (3 of 5 runs on `@x402/stellar` 2.32.0). The check now
+  takes about 35 seconds on the test network, and has no verdict, with nothing
+  sent, if the chain is not past the expiry within the lifetime and a minute.
+  The signature stays valid for those 30 seconds; it is counted in the run's
+  cap like every signature. EVM and Solana are unchanged.
+- The pull request comment's "Recent failures on main" also counts a check
+  that could not run (ERROR) on `main`, worded "could not run in N of the last
+  M runs on main"; it counted FAIL only, although the comment said failed runs
+  on `main` are counted there.
+
+**Fixed.**
+- Stellar: `@stellar/stellar-sdk` 17, which `@x402/stellar` 2.32.0 uses,
+  simulates with address-bound credentials (`SOROBAN_CREDENTIALS_ADDRESS_V2`,
+  CAP-71-02) by default. The signed-terms gate refused their preimage, so the
+  x402 payment tier had no verdict and signed nothing. The gate now also signs
+  that form, only when the address it binds is the payer's, with every check
+  it made before; the credential sent must be the form that was signed, and a
+  delegated credential is not sent. `X402-07` and the `X402-11` reading handle
+  it too.
+- Solana: `@x402/svm` 2.29.0 and later need `@solana/kit` 8, and core declared
+  `^5.5.1`, so the Solana payment path failed to load on a fresh install. With
+  kit 8 the payments are version 1 transactions, and the settlement read asked
+  for version 0 at most, so the RPC refused it ("Transaction version (1) is
+  not supported", issue #22). Both reads now ask for version 1.
+- Windows: a command that ended right after a network call (a paying `wasit
+  run`, `wasit init` with its key setup, `wasit wallet`) printed its results and
+  then aborted Node with a libuv assertion, exit code `0xC0000409` instead of
+  its own (Windows 11, Node 24.14.1). On Windows the CLI now sets the exit code
+  and lets the event loop finish. Linux and macOS are unchanged.
+- When the x402 client asks for a second signature in one payment, the refusal
+  says the first one was signed and discarded, not "Nothing was signed".
+
+**Changed.**
+- `@x402/*` are pinned to exactly 2.32.0 and `@solana/kit` to exactly 8.6.0:
+  raising them is a change made and tested on purpose. `@x402/core` 2.28.0
+  depends on `zod` 3 (GHSA-mrhx-c7xc-m3w5, high); a clean install of the three
+  packages now reports no advisory.
+- The CLI README says how to run Wasit in Windows PowerShell (`npm.cmd`,
+  `npx.cmd`).
+
+**Run before this release.** On the branch with the pins and the Stellar and
+Solana fixes (2026-11-30): every suite against the local fixtures with
+payments (`run-all --full`), x402 on Stellar testnet, Base Sepolia (exact and
+Permit2), Ethereum Sepolia and Solana devnet, MPP charge and MPP channel, all
+conformant, and the Stellar suite three more times, `X402-10` passing each
+time. On the branch with the exit fix, on Windows 11 (2026-11-29): `wasit run`
+in the payment tier on the Stellar test network and `wasit init` ended with
+their own exit codes.
+
 ## [0.8.0-beta.2] - 2026-11-28
 
 **Results can change on upgrade.**
