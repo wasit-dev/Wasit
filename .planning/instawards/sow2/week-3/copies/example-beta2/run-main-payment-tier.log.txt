@@ -1,0 +1,581 @@
+Wasit	Set up job	﻿2026-11-29T04:01:31.7020238Z Current runner version: '2.338.2'
+Wasit	Set up job	2026-11-29T04:01:31.7045615Z ##[group]Runner Image Provisioner
+Wasit	Set up job	2026-11-29T04:01:31.7046519Z Hosted Compute Agent
+Wasit	Set up job	2026-11-29T04:01:31.7047157Z Version: 20261111.635
+Wasit	Set up job	2026-11-29T04:01:31.7047766Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Wasit	Set up job	2026-11-29T04:01:31.7048458Z Build Date: 2026-11-11T01:49:01Z
+Wasit	Set up job	2026-11-29T04:01:31.7049220Z Worker ID: {70dc350a-0d8a-4694-bf04-d04f19414f0b}
+Wasit	Set up job	2026-11-29T04:01:31.7049911Z Region: westus2
+Wasit	Set up job	2026-11-29T04:01:31.7050457Z Cloud: Azure
+Wasit	Set up job	2026-11-29T04:01:31.7050970Z ##[endgroup]
+Wasit	Set up job	2026-11-29T04:01:31.7052857Z ##[group]Operating System
+Wasit	Set up job	2026-11-29T04:01:31.7053563Z Ubuntu
+Wasit	Set up job	2026-11-29T04:01:31.7054103Z 26.04.1
+Wasit	Set up job	2026-11-29T04:01:31.7054624Z LTS
+Wasit	Set up job	2026-11-29T04:01:31.7055125Z ##[endgroup]
+Wasit	Set up job	2026-11-29T04:01:31.7055947Z ##[group]Runner Image
+Wasit	Set up job	2026-11-29T04:01:31.7056608Z Image: ubuntu-26.04
+Wasit	Set up job	2026-11-29T04:01:31.7057163Z Version: 20261122.9.1
+Wasit	Set up job	2026-11-29T04:01:31.7058231Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+Wasit	Set up job	2026-11-29T04:01:31.7059852Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+Wasit	Set up job	2026-11-29T04:01:31.7060900Z ##[endgroup]
+Wasit	Set up job	2026-11-29T04:01:31.7062567Z ##[group]GITHUB_TOKEN Permissions
+Wasit	Set up job	2026-11-29T04:01:31.7065158Z Actions: read
+Wasit	Set up job	2026-11-29T04:01:31.7065756Z Checks: write
+Wasit	Set up job	2026-11-29T04:01:31.7066316Z Contents: read
+Wasit	Set up job	2026-11-29T04:01:31.7066840Z Metadata: read
+Wasit	Set up job	2026-11-29T04:01:31.7067407Z PullRequests: write
+Wasit	Set up job	2026-11-29T04:01:31.7067966Z ##[endgroup]
+Wasit	Set up job	2026-11-29T04:01:31.7070071Z Secret source: Actions
+Wasit	Set up job	2026-11-29T04:01:31.7071018Z Cache mode: write
+Wasit	Set up job	2026-11-29T04:01:31.7072083Z Prepare workflow directory
+Wasit	Set up job	2026-11-29T04:01:31.7382253Z Prepare all required actions
+Wasit	Set up job	2026-11-29T04:01:31.7430556Z Getting action download info
+Wasit	Set up job	2026-11-29T04:01:32.1146695Z Download action repository 'actions/checkout@11d5960a326750d5838078e36cf38b85af677262' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+Wasit	Set up job	2026-11-29T04:01:32.2313814Z Download action repository 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+Wasit	Set up job	2026-11-29T04:01:32.2952643Z Download action repository 'wasit-dev/wasit@24c028714aa25bddc55d4ed65610f9f17d49d53c' (SHA:24c028714aa25bddc55d4ed65610f9f17d49d53c)
+Wasit	Set up job	2026-11-29T04:01:32.9929166Z Getting action download info
+Wasit	Set up job	2026-11-29T04:01:33.1143750Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+Wasit	Set up job	2026-11-29T04:01:33.3331601Z Complete job name: Wasit
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	﻿2026-11-29T04:01:33.4258345Z ##[group]Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.4260218Z with:
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.4261293Z   persist-credentials: false
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.4262836Z   repository: dzakwannajmi/x402-example-paywall
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.4271141Z   token: ***
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.4272491Z   ssh-strict: true
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.4273544Z   ssh-user: git
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.4274470Z   clean: true
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.4275551Z   sparse-checkout-cone-mode: true
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.4276742Z   fetch-depth: 1
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.4277747Z   fetch-tags: false
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.4278783Z   show-progress: true
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.4279761Z   lfs: false
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.4280763Z   submodules: false
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.4281793Z   set-safe-directory: true
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.4283126Z   allow-unsafe-pr-checkout: false
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.4285936Z ##[endgroup]
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.6899291Z Syncing repository: dzakwannajmi/x402-example-paywall
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.6904326Z ##[group]Getting Git version info
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.6907408Z Working directory is '/home/runner/work/x402-example-paywall/x402-example-paywall'
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.6911200Z [command]/usr/bin/git version
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.6913140Z git version 2.56.1
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.6936605Z ##[endgroup]
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.6951428Z Temporarily overriding HOME='/home/runner/work/_temp/beb56803-654e-4d8b-a76b-a68b2e31232f' before making global git config changes
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.6956097Z Adding repository directory to the temporary git global config as a safe directory
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.6960648Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/x402-example-paywall/x402-example-paywall
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.7017944Z Deleting the contents of '/home/runner/work/x402-example-paywall/x402-example-paywall'
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.7023113Z ##[group]Initializing the repository
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.7027900Z [command]/usr/bin/git init /home/runner/work/x402-example-paywall/x402-example-paywall
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.7122055Z hint: Using 'master' as the name for the initial branch. This default branch name
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.7126400Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.7130280Z hint: to use in all of your new repositories, which will suppress this warning,
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.7134181Z hint: call:
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.7136765Z hint:
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.7139457Z hint: 	git config --global init.defaultBranch <name>
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.7142740Z hint:
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.7145226Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.7149752Z hint: 'development'. The just-created branch can be renamed via this command:
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.7153194Z hint:
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.7155129Z hint: 	git branch -m <name>
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.7157147Z hint:
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.7159560Z hint: Disable this message with "git config set advice.defaultBranchName false"
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.7164358Z Initialized empty Git repository in /home/runner/work/x402-example-paywall/x402-example-paywall/.git/
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.7170050Z [command]/usr/bin/git remote add origin https://github.com/dzakwannajmi/x402-example-paywall
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.7204503Z ##[endgroup]
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.7207101Z ##[group]Disabling automatic garbage collection
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.7209164Z [command]/usr/bin/git config --local gc.auto 0
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.7247720Z ##[endgroup]
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.7250776Z ##[group]Setting up auth
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.7285582Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.7329527Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.7848834Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.7934959Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.8195438Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.8227802Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.8456846Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.8498011Z ##[endgroup]
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.8500298Z ##[group]Fetching the repository
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:33.8507996Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +c0a6451790c9dcde34d1d7b8dd417094686f7e7c:refs/remotes/origin/main
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:34.1383902Z From https://github.com/dzakwannajmi/x402-example-paywall
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:34.1386225Z  * [new ref]         c0a6451790c9dcde34d1d7b8dd417094686f7e7c -> origin/main
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:34.1390863Z ##[endgroup]
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:34.1393028Z ##[group]Determining the checkout info
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:34.1394799Z ##[endgroup]
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:34.1396938Z [command]/usr/bin/git sparse-checkout disable
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:34.1451589Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:34.1485224Z ##[group]Checking out the ref
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:34.1489961Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:34.1563513Z Switched to a new branch 'main'
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:34.1568651Z branch 'main' set up to track 'origin/main'.
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:34.1574909Z ##[endgroup]
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:34.1616287Z [command]/usr/bin/git log -1 --format=%H
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:34.1638161Z c0a6451790c9dcde34d1d7b8dd417094686f7e7c
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:34.1646810Z ##[group]Removing auth
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:34.1649825Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:34.1676489Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:34.1906563Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:34.1927491Z http.https://github.com/.extraheader
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:34.1935361Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:34.1996748Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:34.2216727Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:34.2243160Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Wasit	Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:01:34.2459477Z ##[endgroup]
+Wasit	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	﻿2026-11-29T04:01:34.2798889Z ##[group]Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+Wasit	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-11-29T04:01:34.2800220Z with:
+Wasit	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-11-29T04:01:34.2800987Z   node-version: 22
+Wasit	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-11-29T04:01:34.2802021Z   always-auth: false
+Wasit	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-11-29T04:01:34.2802917Z   check-latest: false
+Wasit	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-11-29T04:01:34.2809039Z   token: ***
+Wasit	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-11-29T04:01:34.2809877Z ##[endgroup]
+Wasit	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-11-29T04:01:34.4415411Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+Wasit	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-11-29T04:01:34.4420345Z (node:2474) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+Wasit	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-11-29T04:01:34.4422067Z (Use `node --trace-deprecation ...` to show where the warning was created)
+Wasit	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-11-29T04:01:34.4423751Z ##[group]Environment details
+Wasit	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-11-29T04:01:34.8734751Z node: v22.23.5
+Wasit	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-11-29T04:01:34.8753652Z npm: 10.9.9
+Wasit	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-11-29T04:01:34.8754307Z yarn: 1.22.22
+Wasit	Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-11-29T04:01:34.8755863Z ##[endgroup]
+Wasit	Install the service	﻿2026-11-29T04:01:34.8884778Z ##[group]Run npm ci
+Wasit	Install the service	2026-11-29T04:01:34.8885441Z ^[[36;1mnpm ci^[[0m
+Wasit	Install the service	2026-11-29T04:01:34.8919461Z shell: /usr/bin/bash -e {0}
+Wasit	Install the service	2026-11-29T04:01:34.8919959Z ##[endgroup]
+Wasit	Install the service	2026-11-29T04:01:40.4891226Z 
+Wasit	Install the service	2026-11-29T04:01:40.4901567Z added 132 packages, and audited 133 packages in 6s
+Wasit	Install the service	2026-11-29T04:01:40.4903669Z 
+Wasit	Install the service	2026-11-29T04:01:40.4904453Z 55 packages are looking for funding
+Wasit	Install the service	2026-11-29T04:01:40.4905306Z   run `npm fund` for details
+Wasit	Install the service	2026-11-29T04:01:40.5003048Z 
+Wasit	Install the service	2026-11-29T04:01:40.5023371Z 5 high severity vulnerabilities
+Wasit	Install the service	2026-11-29T04:01:40.5062517Z 
+Wasit	Install the service	2026-11-29T04:01:40.5063281Z To address all issues, run:
+Wasit	Install the service	2026-11-29T04:01:40.5064158Z   npm audit fix --force
+Wasit	Install the service	2026-11-29T04:01:40.5064407Z 
+Wasit	Install the service	2026-11-29T04:01:40.5064693Z Run `npm audit` for details.
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	﻿2026-11-29T04:01:40.5714093Z ##[group]Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.5714687Z with:
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.5715061Z   config: wasit.config.json
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.5715514Z   tier: payment
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.5715837Z   mainnet: false
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.5716275Z env:
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.5716908Z   STELLAR_PRIVATE_KEY: ***
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.5717290Z ##[endgroup]
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.5788808Z ##[start-action display=Check the runner;id=__wasit-dev_wasit.__run]
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.5822404Z ##[group]Run if [ "$RUNNER_OS" != "Linux" ]; then
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.5822965Z ^[[36;1mif [ "$RUNNER_OS" != "Linux" ]; then^[[0m
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.5823455Z ^[[36;1m  echo "Wasit: this action runs on Linux runners in this version." >&2^[[0m
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.5824119Z ^[[36;1m  exit 2^[[0m
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.5824431Z ^[[36;1mfi^[[0m
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.5824766Z ^[[36;1mif ! command -v node >/dev/null 2>&1; then^[[0m
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.5825438Z ^[[36;1m  echo "Wasit: Node 22 or later is needed and node was not found. Add actions/setup-node with node-version: 22 before this step." >&2^[[0m
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.5826224Z ^[[36;1m  exit 2^[[0m
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.5826568Z ^[[36;1mfi^[[0m
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.5826991Z ^[[36;1mmajor="$(node -p 'process.versions.node.split(".")[0]')"^[[0m
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.5827442Z ^[[36;1mif [ "$major" -lt 22 ]; then^[[0m
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.5828107Z ^[[36;1m  echo "Wasit: Node 22 or later is needed and this runner has Node $major. Add actions/setup-node with node-version: 22 before this step." >&2^[[0m
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.5828734Z ^[[36;1m  exit 2^[[0m
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.5829045Z ^[[36;1mfi^[[0m
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.5852887Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.5853355Z env:
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.5853663Z   STELLAR_PRIVATE_KEY: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.5854017Z   EVM_PRIVATE_KEY: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.5854321Z   SVM_PRIVATE_KEY: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.5854650Z   MPP_PAYER_SECRET: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.5855013Z   COMMITMENT_SECRET_HEX: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.5855332Z   WASIT_MAINNET_PAYER_SECRET: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.5855708Z   NODE_OPTIONS: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.5856005Z   BASH_ENV: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.5856323Z   ENV: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.5856622Z   LD_PRELOAD: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.5856936Z   LD_LIBRARY_PATH: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.5857269Z   LD_AUDIT: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.5857564Z ##[endgroup]
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.6199396Z ##[end-action id=__wasit-dev_wasit.__run;outcome=success;conclusion=success;duration_ms=40]
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.6206392Z ##[start-action display=Check the inputs;id=__wasit-dev_wasit.inputs]
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.6231199Z ##[group]Run node "$ACTION_PATH/scripts/wasit.mjs" check
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.6231736Z ^[[36;1mnode "$ACTION_PATH/scripts/wasit.mjs" check^[[0m
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.6253335Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.6253879Z env:
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.6254188Z   STELLAR_PRIVATE_KEY: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.6254737Z   ACTION_PATH: /home/runner/work/_actions/wasit-dev/wasit/24c028714aa25bddc55d4ed65610f9f17d49d53c/action
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.6255385Z   EVM_PRIVATE_KEY: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.6255671Z   SVM_PRIVATE_KEY: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.6256006Z   MPP_PAYER_SECRET: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.6256319Z   COMMITMENT_SECRET_HEX: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.6256657Z   WASIT_MAINNET_PAYER_SECRET: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.6257038Z   NODE_OPTIONS: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.6257349Z   BASH_ENV: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.6257665Z   ENV: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.6257945Z   LD_PRELOAD: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.6258239Z   LD_LIBRARY_PATH: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.6258570Z   LD_AUDIT: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.6258875Z   INPUT_CONFIG: wasit.config.json
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.6259277Z   INPUT_ENVIRONMENT: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.6259584Z   INPUT_TIER: payment
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.6259900Z   INPUT_ENDPOINTS: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.6260252Z   INPUT_MAINNET: false
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.6260558Z ##[endgroup]
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.6677290Z ##[end-action id=__wasit-dev_wasit.inputs;outcome=success;conclusion=success;duration_ms=46]
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.6687189Z ##[start-action display=Install Wasit;id=__wasit-dev_wasit.__run_2]
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.6717539Z ##[group]Run cd "$ACTION_PATH/.."
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.6718241Z ^[[36;1mcd "$ACTION_PATH/.."^[[0m
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.6718857Z ^[[36;1mnpm ci --ignore-scripts --no-audit --no-fund^[[0m
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.6719552Z ^[[36;1mnpm run build -w packages/core^[[0m
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.6720122Z ^[[36;1mnpm run build -w packages/cli^[[0m
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.6720680Z ^[[36;1mnpm run build -w packages/server^[[0m
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.6751499Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.6752301Z env:
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.6752722Z   STELLAR_PRIVATE_KEY: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.6753573Z   ACTION_PATH: /home/runner/work/_actions/wasit-dev/wasit/24c028714aa25bddc55d4ed65610f9f17d49d53c/action
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.6754613Z   EVM_PRIVATE_KEY: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.6755042Z   SVM_PRIVATE_KEY: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.6755487Z   MPP_PAYER_SECRET: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.6755930Z   COMMITMENT_SECRET_HEX: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.6756452Z   WASIT_MAINNET_PAYER_SECRET: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.6757019Z   NODE_OPTIONS: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.6757438Z   BASH_ENV: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.6757858Z   ENV: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.6758247Z   LD_PRELOAD: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.6758645Z   LD_LIBRARY_PATH: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.6759145Z   LD_AUDIT: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:40.6759603Z ##[endgroup]
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:49.6283701Z 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:49.6284297Z added 364 packages in 9s
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:49.8000423Z 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:49.8001328Z > @wasit-dev/core@0.8.0-beta.2 build
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:49.8002083Z > tsc -p tsconfig.json
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:49.8002569Z 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:51.0709281Z 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:51.0710187Z > @wasit-dev/cli@0.8.0-beta.2 build
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:51.0711122Z > tsc -p tsconfig.json
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:51.0711531Z 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:51.9048743Z 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:51.9049870Z > @wasit-dev/server@0.8.0-beta.2 build
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:51.9050746Z > tsc -p tsconfig.json
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:51.9051029Z 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:52.5244080Z ##[end-action id=__wasit-dev_wasit.__run_2;outcome=success;conclusion=success;duration_ms=11855]
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:52.5253234Z ##[start-action display=Announce the run;id=__wasit-dev_wasit.announce]
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:52.5283654Z ##[group]Run node "$ACTION_PATH/scripts/announce.mjs" start
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:52.5284181Z ^[[36;1mnode "$ACTION_PATH/scripts/announce.mjs" start^[[0m
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:52.5306842Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:52.5307306Z env:
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:52.5307676Z   STELLAR_PRIVATE_KEY: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:52.5308214Z   ACTION_PATH: /home/runner/work/_actions/wasit-dev/wasit/24c028714aa25bddc55d4ed65610f9f17d49d53c/action
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:52.5308792Z   EVM_PRIVATE_KEY: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:52.5309106Z   SVM_PRIVATE_KEY: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:52.5309415Z   MPP_PAYER_SECRET: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:52.5309798Z   COMMITMENT_SECRET_HEX: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:52.5310129Z   WASIT_MAINNET_PAYER_SECRET: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:52.5310496Z   NODE_OPTIONS: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:52.5310813Z   BASH_ENV: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:52.5311102Z   ENV: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:52.5311412Z   LD_PRELOAD: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:52.5311733Z   LD_LIBRARY_PATH: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:52.5312276Z   LD_AUDIT: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:52.5314913Z   GH_TOKEN: ***
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:52.5315220Z   INPUT_ENVIRONMENT: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:52.5315593Z ##[endgroup]
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:53.2153629Z Wasit: check run "Wasit conformance" started.
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:53.2214342Z ##[end-action id=__wasit-dev_wasit.announce;outcome=success;conclusion=success;duration_ms=695]
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:53.2220450Z ##[start-action display=Find the baseline;id=__wasit-dev_wasit.baseline]
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:53.2252653Z ##[group]Run node "$ACTION_PATH/scripts/baseline.mjs"
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:53.2253374Z ^[[36;1mnode "$ACTION_PATH/scripts/baseline.mjs"^[[0m
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:53.2284006Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:53.2284805Z env:
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:53.2285227Z   STELLAR_PRIVATE_KEY: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:53.2285993Z   ACTION_PATH: /home/runner/work/_actions/wasit-dev/wasit/24c028714aa25bddc55d4ed65610f9f17d49d53c/action
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:53.2287225Z   EVM_PRIVATE_KEY: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:53.2287726Z   SVM_PRIVATE_KEY: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:53.2288227Z   MPP_PAYER_SECRET: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:53.2288669Z   COMMITMENT_SECRET_HEX: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:53.2289111Z   WASIT_MAINNET_PAYER_SECRET: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:53.2289667Z   NODE_OPTIONS: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:53.2290067Z   BASH_ENV: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:53.2290461Z   ENV: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:53.2290905Z   LD_PRELOAD: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:53.2291278Z   LD_LIBRARY_PATH: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:53.2291757Z   LD_AUDIT: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:53.2295648Z   GH_TOKEN: ***
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:53.2296186Z ##[endgroup]
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:55.1042281Z Wasit: baseline from run 44748831548 on main, the last green run there.
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:55.5637707Z ##[end-action id=__wasit-dev_wasit.baseline;outcome=success;conclusion=success;duration_ms=2341]
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:55.5644966Z ##[start-action display=Run Wasit;id=__wasit-dev_wasit.run]
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:55.5666087Z ##[group]Run node "$ACTION_PATH/scripts/wasit.mjs" run
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:55.5666598Z ^[[36;1mnode "$ACTION_PATH/scripts/wasit.mjs" run^[[0m
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:55.5688511Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:55.5689056Z env:
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:55.5689643Z   STELLAR_PRIVATE_KEY: ***
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:55.5690167Z   ACTION_PATH: /home/runner/work/_actions/wasit-dev/wasit/24c028714aa25bddc55d4ed65610f9f17d49d53c/action
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:55.5690793Z   NODE_OPTIONS: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:55.5691098Z   BASH_ENV: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:55.5691447Z   ENV: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:55.5691723Z   LD_PRELOAD: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:55.5692278Z   LD_LIBRARY_PATH: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:55.5692642Z   LD_AUDIT: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:55.5692962Z   INPUT_CONFIG: wasit.config.json
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:55.5693318Z   INPUT_ENVIRONMENT: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:55.5693695Z   INPUT_TIER: payment
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:55.5693981Z   INPUT_ENDPOINTS: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:55.5694341Z   INPUT_MAINNET: false
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:55.5694756Z   BASELINE_PATH: /home/runner/work/_temp/wasit/baseline/baseline-next.json
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:55.5695288Z   WASIT_BUILD_COMMIT: 24c028714aa25bddc55d4ed65610f9f17d49d53c
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:01:55.5695709Z ##[endgroup]
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:02:36.6275392Z [wasit] the service runs as the user wasit-service, not as the user that holds the payer key
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:02:36.7616879Z [service] 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:02:36.7617923Z [service] > x402-example-paywall@0.1.0 start
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:02:36.7618737Z [service] > node server.mjs
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:02:36.7619426Z [service] 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:02:37.0039013Z [service] seller ready on http://127.0.0.1:4402/paid (GET, price $0.005, stellar:testnet)
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:02:37.2927193Z Payment tier on stellar:testnet (test network): test funds. Payer GCW2GJL3Y7HIJ56S5AOT3OLDXTB24WGE5W5LWTWYF6BXEU4SOFNPIPMM; at most $1.00 per payment; this run could spend up to $0.0225 of the $5.00 cap.
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:02:37.2930391Z Caps: $1.00 a payment, $5.00 this run.
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:02:37.2932729Z   quote-of-the-day: pays "GDPAPDZWAKBXUPCNMI4YHAZ7DS7UOUTPGXAFDSWZG4URRMWHFSQTDQBM" in "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA", up to $0.0225
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:02:37.2944324Z     X402-06 50000, X402-07 50000, X402-09 25000, X402-10 50000, X402-11 50000 (base units)
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:02:37.2945645Z Worst case: $0.0225 of $5.00.
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:03:05.3929247Z X402-11: the payment was sent with the request the service must refuse (HTTP 400); reading the chain once a ledger until its authorization expires at ledger 5980327, for at most 360 s.
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0228061Z Result: 1 graded (exit 0).
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0228667Z {
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0229291Z   "schema": 1,
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0229672Z   "wasit": {
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0230091Z     "cli": "0.8.0-beta.2",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0230555Z     "core": "0.8.0-beta.2",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0231029Z     "build": "24c0287"
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0231448Z   },
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0232021Z   "sdk": {
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0232516Z     "x402Version": 2,
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0233042Z     "@x402/core": "2.28.0",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0233484Z     "@x402/stellar": "2.28.0",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0234274Z     "@stellar/mpp": "0.7.1",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0234722Z     "mppx": "0.8.14",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0235228Z     "@stellar/stellar-sdk": "16.4.1"
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0235732Z   },
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0236112Z   "environment": "local",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0236882Z   "network": "stellar:testnet",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0237322Z   "networkClass": "test",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0237840Z   "startedAt": "2026-11-29T04:02:37.254Z",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0238333Z   "endpoints": [
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0238719Z     {
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0239150Z       "name": "quote-of-the-day",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0239667Z       "protocol": "x402",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0240004Z       "method": "GET",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0240391Z       "path": "/paid",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0240894Z       "outcome": "conformant",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0241243Z       "groups": {
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0241562Z         "challenge": {
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0242125Z           "passed": 5,
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0242495Z           "failed": 0,
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0242814Z           "errored": 0,
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0243152Z           "skipped": 0
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0243515Z         },
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0243800Z         "payment": {
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0244109Z           "passed": 6,
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0244420Z           "failed": 0,
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0244859Z           "errored": 0,
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0245232Z           "skipped": 0
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0245538Z         }
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0245836Z       },
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0246129Z       "results": [
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0246500Z         {
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0246789Z           "id": "X402-01",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0247311Z           "name": "402 Response Status",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0247904Z           "status": "PASS",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0248428Z           "detail": "Server responded with 402 as required.",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0248934Z           "destructive": false
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0249258Z         },
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0249533Z         {
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0249823Z           "id": "X402-02",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0250198Z           "name": "Payment Header Present",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0250615Z           "status": "PASS",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0250968Z           "detail": "Payment header found.",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0251343Z           "destructive": false
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0251697Z         },
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0252240Z         {
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0252584Z           "id": "X402-03",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0252935Z           "name": "Header Payload Decodable",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0253352Z           "status": "PASS",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0253727Z           "detail": "Header decoded to valid JSON.",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0254101Z           "destructive": false
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0254474Z         },
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0254781Z         {
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0255082Z           "id": "X402-04",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0255431Z           "name": "Required Fields Present",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0255768Z           "status": "PASS",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0256231Z           "detail": "All required v2 fields present.",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0256624Z           "destructive": false
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0256945Z         },
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0257212Z         {
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0257558Z           "id": "X402-05",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0257917Z           "name": "Network Identifier Valid",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0258270Z           "status": "PASS",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0258703Z           "detail": "Network identifier \"stellar:testnet\" is valid.",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0259162Z           "destructive": false
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0259501Z         },
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0259786Z         {
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0260070Z           "id": "X402-06",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0260451Z           "name": "Signature Resubmit Accepted",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0260858Z           "status": "PASS",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0262496Z           "detail": "Valid payment accepted (HTTP 200) and settled on-chain for exactly the advertised 50000 base units of CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA to GDPAPDZWAKBXUPCNMI4YHAZ7DS7UOUTPGXAFDSWZG4URRMWHFSQTDQBM, verified from the transfer event (tx d12f4f5e393e243d1ae639eb93aea12d1ba4f775adca5a137c7a7d8691c8a960).",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0264046Z           "destructive": false,
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0264553Z           "reference": "d12f4f5e393e243d1ae639eb93aea12d1ba4f775adca5a137c7a7d8691c8a960"
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0265066Z         },
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0265374Z         {
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0265711Z           "id": "X402-07",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0266073Z           "name": "Invalid Signature Rejected",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0266440Z           "status": "PASS",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0267182Z           "detail": "Payment with a corrupted authorization signature correctly rejected (HTTP 402: invalid_exact_stellar_payload_simulation_failed).",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0268014Z           "destructive": false
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0268354Z         },
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0268630Z         {
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0268897Z           "id": "X402-08",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0269349Z           "name": "Payment Replay Rejected",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0269716Z           "status": "PASS",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0270311Z           "detail": "The same payment, sent again, was refused (HTTP 402: invalid_exact_stellar_payload_simulation_failed).",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0270884Z           "destructive": false
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0271247Z         },
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0271562Z         {
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0271970Z           "id": "X402-09",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0272446Z           "name": "Underpayment Rejected",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0272838Z           "status": "PASS",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0273684Z           "detail": "A validly signed payment for 25000 of the advertised 50000 base units was refused (HTTP 402: invalid_exact_stellar_payload_wrong_amount).",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0274616Z           "destructive": false
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0275025Z         },
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0275548Z         {
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0275839Z           "id": "X402-10",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0276236Z           "name": "Expired Authorization Rejected",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0276663Z           "status": "PASS",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0277433Z           "detail": "A payment whose authorization had expired was refused (HTTP 402: invalid_exact_stellar_payload_simulation_failed).",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0278292Z           "destructive": false
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0278622Z         },
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0278919Z         {
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0279286Z           "id": "X402-11",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0279663Z           "name": "Rejected Request Not Settled",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0280077Z           "status": "PASS",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0281425Z           "detail": "The request the config declares invalid was refused (HTTP 400: unsupported language), and the payment was not taken: its authorization expired at ledger 5980327 unused (read at ledger 5980328, in the same read that found X402-06's used authorization); no transfer of it to payTo was recorded, and the payer's balance did not fall by it.",
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0282992Z           "destructive": false
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0283313Z         }
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0283594Z       ]
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0283941Z     }
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0284223Z   ],
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0284540Z   "totals": {
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0284830Z     "endpoints": 1,
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0285113Z     "graded": 1,
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0285463Z     "conformant": 1,
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0285768Z     "nonConformant": 0,
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0286116Z     "noVerdict": 0,
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0286606Z     "unsupported": 0
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0286908Z   },
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0287201Z   "notes": [
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0287897Z     "Tier: payment on stellar:testnet. The run charged $0.0225 of the $5.00 cap, at most $1.00 a payment; every signature is counted as if it settled."
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0288527Z   ]
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0288809Z }
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0797193Z ##[end-action id=__wasit-dev_wasit.run;outcome=success;conclusion=success;duration_ms=373515]
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0803085Z ##[start-action display=Write the report;id=__wasit-dev_wasit.report]
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0834528Z ##[group]Run node "$ACTION_PATH/scripts/wasit.mjs" report
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0835187Z ^[[36;1mnode "$ACTION_PATH/scripts/wasit.mjs" report^[[0m
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0857235Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0857677Z env:
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0858185Z   STELLAR_PRIVATE_KEY: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0858731Z   ACTION_PATH: /home/runner/work/_actions/wasit-dev/wasit/24c028714aa25bddc55d4ed65610f9f17d49d53c/action
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0859317Z   EVM_PRIVATE_KEY: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0859638Z   SVM_PRIVATE_KEY: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0859938Z   MPP_PAYER_SECRET: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0860275Z   COMMITMENT_SECRET_HEX: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0860643Z   WASIT_MAINNET_PAYER_SECRET: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0861005Z   NODE_OPTIONS: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0861445Z   BASH_ENV: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0861728Z   ENV: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0862374Z   LD_PRELOAD: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0862704Z   LD_LIBRARY_PATH: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0863039Z   LD_AUDIT: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0863442Z   BASELINE_PATH: /home/runner/work/_temp/wasit/baseline/baseline-next.json
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0864013Z   HISTORY_PATH: /home/runner/work/_temp/wasit/baseline/baseline-next.json
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0864472Z   BASELINE_RUN: 44748831548
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0864895Z   WASIT_BUILD_COMMIT: 24c028714aa25bddc55d4ed65610f9f17d49d53c
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:09.0865347Z ##[endgroup]
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.2276427Z Wrote /home/runner/work/_temp/wasit/comment.md
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.2286468Z Appended the summary to /home/runner/work/_temp/_runner_file_commands/step_summary_d9e47709-4c25-4561-a31b-3ca4d9b68c48
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.2291396Z Wrote /home/runner/work/_temp/wasit/baseline-next.json
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.2298116Z Wrote /home/runner/work/_temp/wasit/check-run.json
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.2575064Z ##[end-action id=__wasit-dev_wasit.report;outcome=success;conclusion=success;duration_ms=1177]
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.2606153Z ##[start-action display=Comment on the pull request;id=__wasit-dev_wasit.__run_3]
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.2618277Z ##[end-action id=__wasit-dev_wasit.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.2624159Z ##[start-action display=Finish the check run;id=__wasit-dev_wasit.__run_4]
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.2658525Z ##[group]Run node "$ACTION_PATH/scripts/announce.mjs" finish
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.2659034Z ^[[36;1mnode "$ACTION_PATH/scripts/announce.mjs" finish^[[0m
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.2687622Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.2688471Z env:
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.2688980Z   STELLAR_PRIVATE_KEY: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.2689930Z   ACTION_PATH: /home/runner/work/_actions/wasit-dev/wasit/24c028714aa25bddc55d4ed65610f9f17d49d53c/action
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.2690838Z   EVM_PRIVATE_KEY: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.2691261Z   SVM_PRIVATE_KEY: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.2691755Z   MPP_PAYER_SECRET: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.2692393Z   COMMITMENT_SECRET_HEX: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.2692862Z   WASIT_MAINNET_PAYER_SECRET: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.2693455Z   NODE_OPTIONS: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.2693874Z   BASH_ENV: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.2694297Z   ENV: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.2694695Z   LD_PRELOAD: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.2695050Z   LD_LIBRARY_PATH: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.2695538Z   LD_AUDIT: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.2699965Z   GH_TOKEN: ***
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.2700433Z   CHECK_RUN_ID: 141221605663
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.2700902Z   REPORT_OUTCOME: success
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.2701465Z   WASIT_CHECK_RUN_FILE: /home/runner/work/_temp/wasit/check-run.json
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.2702376Z ##[endgroup]
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.8392253Z Wasit: check run "Wasit conformance" completed (success).
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.8449533Z ##[end-action id=__wasit-dev_wasit.__run_4;outcome=success;conclusion=success;duration_ms=582]
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.8453484Z ##[start-action display=Upload the baseline;id=__wasit-dev_wasit.__actions_upload-artifact]
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.8510806Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.8511350Z with:
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.8511637Z   name: wasit-baseline
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.8512276Z   path: /home/runner/work/_temp/wasit/baseline-next.json
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.8513023Z   if-no-files-found: warn
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.8513374Z   compression-level: 6
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.8513702Z   overwrite: false
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.8514051Z   include-hidden-files: false
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.8514443Z env:
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.8514739Z   STELLAR_PRIVATE_KEY: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.8515059Z   EVM_PRIVATE_KEY: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.8515374Z   SVM_PRIVATE_KEY: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.8515676Z   MPP_PAYER_SECRET: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.8516075Z   COMMITMENT_SECRET_HEX: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.8516403Z   WASIT_MAINNET_PAYER_SECRET: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.8516730Z   NODE_OPTIONS: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.8517112Z   BASH_ENV: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.8517392Z   ENV: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.8517704Z   LD_PRELOAD: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.8518090Z   LD_LIBRARY_PATH: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.8518409Z   LD_AUDIT: 
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:10.8518698Z ##[endgroup]
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:11.0176244Z (node:2944) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:11.0177675Z (Use `node --trace-deprecation ...` to show where the warning was created)
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:11.0221451Z With the provided path, there will be 1 file uploaded
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:11.0227283Z Artifact name is valid!
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:11.0227964Z Root directory input is valid!
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:11.4336006Z Beginning upload of artifact content to blob storage
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:11.4541162Z (node:2944) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:11.7587011Z Uploaded bytes 1624
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:11.8388983Z Finished uploading artifact content to blob storage!
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:11.8390138Z SHA256 digest of uploaded artifact zip is a70beef2d6a904c168d8b7595c8d155a11a65c0db7985fca244c931a4d08e789
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:11.8391982Z Finalizing artifact upload
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:12.2170556Z Artifact wasit-baseline.zip successfully finalized. Artifact ID 15294254041
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:12.2173799Z Artifact wasit-baseline has been successfully uploaded! Final size is 1624 bytes. Artifact ID is 15294254041
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:12.2178965Z Artifact download URL: https://github.com/dzakwannajmi/x402-example-paywall/actions/runs/46222943834/artifacts/15294254041
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:12.2279920Z ##[end-action id=__wasit-dev_wasit.__actions_upload-artifact;outcome=success;conclusion=success;duration_ms=1382]
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:12.2285269Z ##[start-action display=Upload the mainnet ledger;id=__wasit-dev_wasit.__actions_upload-artifact_2]
+Wasit	Run wasit-dev/wasit/action@24c028714aa25bddc55d4ed65610f9f17d49d53c	2026-11-29T04:08:12.2296184Z ##[end-action id=__wasit-dev_wasit.__actions_upload-artifact_2;outcome=skipped;conclusion=skipped;duration_ms=0]
+Wasit	Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	﻿2026-11-29T04:08:12.2416070Z Post job cleanup.
+Wasit	Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-11-29T04:08:12.3642149Z (node:2957) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+Wasit	Post Run actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020	2026-11-29T04:08:12.3643232Z (Use `node --trace-deprecation ...` to show where the warning was created)
+Wasit	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	﻿2026-11-29T04:08:12.3826962Z Post job cleanup.
+Wasit	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:08:12.4738600Z [command]/usr/bin/git version
+Wasit	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:08:12.4777132Z git version 2.56.1
+Wasit	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:08:12.4843130Z Temporarily overriding HOME='/home/runner/work/_temp/089276a5-f182-42d7-a1a9-6a0a9bae6aa4' before making global git config changes
+Wasit	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:08:12.4844792Z Adding repository directory to the temporary git global config as a safe directory
+Wasit	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:08:12.4847211Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/x402-example-paywall/x402-example-paywall
+Wasit	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:08:12.4888251Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Wasit	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:08:12.4925888Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Wasit	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:08:12.5190408Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Wasit	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:08:12.5231085Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Wasit	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:08:12.5507666Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Wasit	Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262	2026-11-29T04:08:12.5555488Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Wasit	Complete job	﻿2026-11-29T04:08:12.5953492Z Cleaning up orphan processes
+Wasit	Complete job	2026-11-29T04:08:12.6297406Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@11d5960a326750d5838078e36cf38b85af677262, actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020, actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
