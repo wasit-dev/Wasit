@@ -1,6 +1,6 @@
 # Job 03 — MPP, recent failures, own facilitator, validation of the opt-in
 
-Status: 🟡 **IN PROGRESS** — the validation of the opt-in was run on 2026-11-23 and MPP in `wasit run` on 2026-11-24, on the maintainer's machine (week 2, ahead of its week); MPP in the example project's Action is still to do (the code is public in `0.8.0-beta.2`); a run against a single-use paywall shows "resource consumed" (2026-11-27, same way); the recent-failures line is built and waits for a run with a failure in its history · Deliverable: **D2** · Week: **3** · Depends on: #2
+Status: 🟡 **IN PROGRESS** — the validation of the opt-in was run on 2026-11-23 and MPP in `wasit run` on 2026-11-24, on the maintainer's machine (week 2, ahead of its week); MPP charge runs in the example project's Action on `main` since 2026-11-29 (the channel there is still to do); a run against a single-use paywall shows "resource consumed" (2026-11-27, same way); the recent-failures line is built and waits for a run with a failure in its history · Deliverable: **D2** · Week: **3** · Depends on: #2
 
 ## Goal
 
@@ -20,7 +20,7 @@ down.
 
 ## Acceptance criteria
 
-- [~] MPP charge and channel runs in the example project, in the same comment format. Partly: run through `wasit run` on the maintainer's machine on 2026-11-24, and the comment written from those runs (below); the run in the example project, through the Action, comes with the release, when the code is public.
+- [~] MPP charge and channel runs in the example project, in the same comment format. Partly: run through `wasit run` on the maintainer's machine on 2026-11-24, and the comment written from those runs (below); MPP charge in the example project, through the Action, on 2026-11-29 (below); the channel there is still to do.
 - [ ] The line with recent failure counts in a run comment.
 - [~] A run against a single-use test paywall shows "resource consumed". Partly: run on the maintainer's machine on 2026-11-27 and read back from the chain (below); the run in the example project, through the Action, comes with the release.
 - [~] Our own facilitator and a free mainnet RPC are running for the example service. Partly: they ran for a copy of the example's seller on the maintainer's machine for the validation (not hosted); the example project itself still uses the hosted test-network facilitator.
@@ -41,7 +41,18 @@ down.
 
 The two comments were written by `wasit ci-report` from the reports of these runs, the same command the Action runs: the charge comment links the payment on Stellar Expert, as the x402 comment does for X402-06. No pull request was involved: this is the comment format, not yet a run in the example project.
 
-The code is commit `bd9209a` on a local branch of the week 3 work, which was public from the pre-release `0.8.0-beta.2` (2026-11-28) and is on `main` (pull request 52); the copies are the readable record. The comments' version line reads 0.8.0-beta.1 because the local build keeps the pre-release's version number: the published 0.8.0-beta.1 does not have this code. Not run yet: MPP in the example project through the Action (with the release), and a service that is not ours.
+The code is commit `bd9209a` on a local branch of the week 3 work, which was public from the pre-release `0.8.0-beta.2` (2026-11-28) and is on `main` (pull request 52); the copies are the readable record. The comments' version line reads 0.8.0-beta.1 because the local build keeps the pre-release's version number: the published 0.8.0-beta.1 does not have this code. Not run yet at the time: MPP in the example project through the Action (the charge came on 2026-11-29, below), and a service that is not ours.
+
+### MPP charge in the example project's Action (2026-11-29)
+
+[Pull request 11](https://github.com/dzakwannajmi/x402-example-paywall/pull/11) of the example project adds an MPP charge route, `GET /mpp/quote`: the same quote, sold for 0.001 USDC to the same receiving address, and the endpoint `quote-mpp-charge` in `wasit.config.json`. The workflow gives the same testnet payer to the x402 checks and to MPP-01, on a push to `main` and on a run started by hand only. The Action is pinned to commit `97a5884` of Wasit's `main` ([pull request 56](https://github.com/wasit-dev/Wasit/pull/56)), a fix made after `0.8.0-beta.2`: with `0.8.0-beta.2`, an MPP endpoint on a pull request (no verdict, since the read-only tier skips MPP-01) was counted as a regression against `main` (conformant) and failed the job; with the fix, an endpoint whose checks the tier skipped is no regression.
+
+| Run | Result | Proof |
+| --- | --- | --- |
+| The pull request, read-only tier | X402-01 to X402-05 passed; MPP-01 was not run ("MPP charge not run: read-only tier"); the check passed; the comment names "built from commit 97a5884" and lists the MPP route as a new endpoint | [The comment](https://github.com/dzakwannajmi/x402-example-paywall/pull/11#issuecomment-7251069614) |
+| `main` after the merge, payment tier on the Stellar test network | The plan and the caps were printed before anything was signed ("MPP-01 10000 (base units)", at most $0.0235 of the $5.00 cap); X402-01 to X402-11 and MPP-01 passed; the check "Wasit conformance" reads "conformant · 12 passed" and links both payments. Read afterwards on Horizon: MPP-01's transaction successful, ledger 5983312, one operation moving 0.0010000 USDC from the payer to the receiver; X402-06's successful, ledger 5983246, 0.0050000 USDC | [The run](https://github.com/dzakwannajmi/x402-example-paywall/actions/runs/46241298399) · [MPP-01 `09ed…973d`](https://stellar.expert/explorer/testnet/tx/09ede998de6621ea42705be3e9dc20ef8b5f08dcc51150ddade5c7bf9d71973d) · [X402-06 `4805…f64e`](https://stellar.expert/explorer/testnet/tx/48053359a9a8e17e1f71913259356875161901f8dcce2755e69261c2744cf64e) · [copy of the log](week-3/copies/example-mpp-charge/run-main-payment-tier.log.txt) · [copy of the check's summary](week-3/copies/example-mpp-charge/check-run-main-summary.md) |
+
+Not run yet: an MPP channel route in the example project, and a pull request opened after this merge, the case the fix is for (`main` now holds a conformant MPP endpoint to compare with).
 
 ### Part 3: the validation of the opt-in (2026-11-23)
 
