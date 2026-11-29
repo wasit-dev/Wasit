@@ -6,18 +6,28 @@ and — if pointed at infrastructure you do not own — put load and unwanted
 transactions on somebody else's service. This document states how it handles
 keys, what it will and will not do on its own, and how to report a problem.
 
-## Testnet only
+## Testnet by default
 
 Wasit is built and tested for testnets: Stellar testnet, and for the x402
 payment checks Base Sepolia, Ethereum Sepolia and Solana devnet, whose mainnets
 it does not pay on at all. Several checks settle real transactions, and one
 permanently closes a payment channel.
 
-Nothing in the tool prevents a `stellar:pubnet` network identifier from
-parsing, but pubnet deliberately has no default RPC endpoint, so a pubnet run
-has to be configured on purpose rather than reached by accident. **Do not do
-this.** No check in the catalogue has been validated against mainnet
-conditions, and the destructive check is irreversible wherever it runs.
+Every payment on a network that is not a test network is refused before a key
+is read, with one exception: the mainnet opt-in (beta, below), which pays x402
+on `stellar:pubnet` in USDC only. MPP never pays on mainnet.
+
+The opt-in was validated on 2026-11-23 on a service of our own, with two
+dedicated accounts of the maintainer's: paid runs within the caps were read back
+from the chain and matched the run ledger; a payment above the cap, a run that
+could spend above the run cap, another payee, another asset and another network
+were each refused before anything was signed; and a service that settles what
+it should refuse failed the two checks that cover it, with both settlements
+named ([the record, with each transaction](.planning/instawards/sow2/03-mpp-and-validation.md)).
+Those were minutes of runs on one service of ours, from the command line and the
+MCP server. Not run on mainnet: the Action's paid path, a service that is not
+ours, a window of days, and MPP. The destructive check is irreversible wherever
+it runs.
 
 Nor can a target choose the network. The payment checks sign only for the
 network the run names: `X402-06` to `X402-10` pay only an option on
@@ -34,11 +44,44 @@ run). Use a payer key that has never held mainnet funds. The advisory is
 In 0.7.0, `MPP-01` paid on `stellar:pubnet` when the run named it, with no cap,
 and a channel commitment was signed without checking the bytes the RPC returned
 for it, so a run on the test network pointed at a mainnet RPC signed a
-commitment valid on mainnet. Both are fixed in 0.8.0-beta.1 (npm tag `beta`):
+commitment valid on mainnet. Both are fixed from 0.8.0-beta.1 on:
 every network but the test networks is refused before a key is read, and a
 commitment is signed only when it names the run's channel, amount and network.
 The advisory is
 [GHSA-7c36-rg54-r3v8](https://github.com/wasit-dev/wasit/security/advisories/GHSA-7c36-rg54-r3v8).
+
+## Mainnet opt-in (beta)
+
+Three switches, one per front end, never read from the config or from a tool
+argument: `wasit run --mainnet`; the Action's `mainnet: true`, honoured only on
+`workflow_dispatch`, on a GitHub-hosted runner, with `tier: payment`, on the
+default branch, against a deployed service (no `service.start`, no local
+`baseUrl`) and with nothing installed in the job before Wasit; and the
+MCP server's start-up variables `WASIT_MAINNET_OPT_IN=1`, `WASIT_MAINNET_CONFIG`
+and `WASIT_MAINNET_ENVIRONMENT`. A run also needs a `stellar:pubnet` environment
+with `operatedByMe: true`, a pin to mainnet USDC and a payee that is not the
+payer, an https RPC that serves mainnet, the key in `WASIT_MAINNET_PAYER_SECRET`
+and in no other key variable, a payer holding at most $10.00 in USDC, and no
+other mainnet run holding the lock (`wasit-mainnet.lock`) in its ledger's
+folder. A payer that holds less than the run needs to finish its checks is
+refused too, before anything is signed. It signs at most
+$1.00 a payment and $5.00 a run (for the MCP server, $5.00 for its whole
+process), writes every signature to its run ledger before the key signs, and
+ends by comparing the payer's balances with that ledger.
+
+- Use a dedicated account. The caps bound what Wasit signs, not what a person
+  or a program holding the key can do: the bound there is that account's
+  balance.
+- In GitHub Actions the job rules stop a wrong workflow, not code that already
+  ran in the job. Keep the key as the secret of a GitHub environment limited to
+  the default branch, with a required reviewer. On GitHub Free, Pro and Team,
+  required reviewers are available for public repositories only (GitHub's
+  documentation on deployments and environments, read 2026-11-29).
+- The MCP path is the weakest. An MCP server takes its environment from the
+  client's configuration, so the key may sit in a file the agent can read, and
+  an agent that reads the key is outside every limit of Wasit. Start the server
+  from a shell that already holds the variable, and never write the key into an
+  MCP config file. An agent with a shell can still read it.
 
 ## Authorization
 
@@ -57,20 +100,24 @@ mistake — not about establishing that you were authorised in the first place.
 
 ## Checks that spend money
 
-Three checks settle or attempt real payments. Each call spends; repeated calls
-spend repeatedly.
+These checks sign real payments. Each call spends; repeated calls spend
+repeatedly.
 
 | Check | What it does |
 |---|---|
 | `X402-06` | Settles a valid x402 payment against the target |
-| `X402-07` | Attempts a payment with a deliberately corrupted signature |
+| `X402-07` to `X402-10` | Send payments the target must refuse: a corrupted signature, a replay, an underpayment, an expired authorization. A target that accepts the underpayment settles it |
+| `X402-11` | Sends a valid payment with a request the target must refuse; a target that settles it takes the price (on Stellar, through `wasit run`) |
 | `MPP-01` | Settles a full MPP charge-mode payment |
 
 This is inherent to what they verify rather than an implementation choice: a
-payment flow that was never exercised cannot be verified on-chain, and charge
-mode has no dry run.
+payment flow that was never exercised cannot be verified on-chain. `wasit run
+--dry-run` shows what would be signed, but only a payment shows that it
+settles. Every payment Wasit signs for a chain is held to $1.00, and a run to
+$5.00; the MPP channel checks sign off-chain commitments, for which Wasit sends
+no transaction, and those are not charged to the cap.
 
-The default posture is the cheap one. `X402-06` and `X402-07` are skipped
+The default posture is the cheap one. `X402-06` to `X402-10` are skipped
 entirely when no payer key is present, and `--read-only` (CLI) or
 `readOnly: true` (MCP) restricts an x402 run to the free checks. `MPP-01` has
 no read-only mode and always spends when it runs.
@@ -190,12 +237,16 @@ would not appear in that file until it was resolved.
 
 ## Known advisories in a clean install
 
-In 0.8.0-beta.1 (npm tag `beta`), `npm run verify:clean-install` found no
-advisory in a fresh install of all three packages (2026-11-20). During that
-install npm prints two `ERESOLVE overriding peer dependency` warnings:
+In 0.8.0-beta.2 (npm tag `beta`), `npm run verify:clean-install` found no
+advisory in a fresh install of all three packages (2026-11-28), as in
+0.8.0-beta.1 (2026-11-20), and `npm audit` on an install of
+`@wasit-dev/cli@beta` and `@wasit-dev/server@beta` from npm found none
+(2026-11-28). During that install npm prints two `ERESOLVE overriding peer
+dependency` warnings:
 `@stellar/mpp` 0.7.1 declares the peer range `@stellar/stellar-sdk ^15.1.0`,
 and Wasit uses 16.4.1, with which its MPP checks passed on the Stellar test
-network (2026-11-16). The rest of this section describes 0.7.0.
+network (2026-11-16, and on the release build of 0.8.0-beta.2 on 2026-11-28).
+The rest of this section describes 0.7.0.
 
 `npm audit` on a fresh install of all three packages (0.7.0, measured
 2026-10-08) reports nine packages: eight high, one moderate. Installing
@@ -220,7 +271,7 @@ that count only because npm marks a package that depends on an affected one.
 Wasit 0.7.0's own code has the two MPP defects of
 [GHSA-7c36-rg54-r3v8](https://github.com/wasit-dev/wasit/security/advisories/GHSA-7c36-rg54-r3v8),
 fixed in 0.8.0-beta.1; versions up to 0.6.0 have the `MPP-01` network issue
-described under [Testnet only](#testnet-only),
+described under [Testnet by default](#testnet-by-default),
 [GHSA-wm3g-w88q-73xx](https://github.com/wasit-dev/wasit/security/advisories/GHSA-wm3g-w88q-73xx).
 
 There is no downstream fix. The levers are `@stellar/mpp`'s two peer ranges,
