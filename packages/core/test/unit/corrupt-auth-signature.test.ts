@@ -105,6 +105,19 @@ describe("corruptAuthSignature", () => {
     assert.equal(corrupted.toXDR("base64"), original);
   });
 
+  it("corrupts a V2 address credential's signature the same way (CAP-71-02, the SDK 17 default)", () => {
+    const v2 = xdr.SorobanCredentials.sorobanCredentialsAddressV2(addressCredentials().address());
+    const original = transaction(v2);
+    const corrupted = xdr.TransactionEnvelope.fromXDR(corruptAuthSignature(original), "base64");
+    const [entry] = corrupted.v1().tx().operations()[0]!.body().invokeHostFunctionOp().auth();
+    assert.equal(entry!.credentials().switch().name, "sorobanCredentialsAddressV2");
+    const [publicKey, signature] = entry!.credentials().addressV2().signature().vec()![0]!.map()!;
+    assert.deepEqual(Buffer.from(publicKey!.val().bytes()), PUBLIC_KEY);
+    assert.notDeepEqual(Buffer.from(signature!.val().bytes()), SIGNATURE);
+    signature!.val(xdr.ScVal.scvBytes(SIGNATURE));
+    assert.equal(corrupted.toXDR("base64"), original);
+  });
+
   it("gives no verdict when there is no address signature to corrupt", () => {
     const sourceAccountAuth = transaction(xdr.SorobanCredentials.sorobanCredentialsSourceAccount());
     assert.throws(() => corruptAuthSignature(sourceAccountAuth), CheckSetupError);
