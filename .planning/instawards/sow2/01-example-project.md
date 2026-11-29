@@ -1,6 +1,6 @@
 # Job 01 — Example project with the Wasit workflow
 
-Status: 🟡 **IN PROGRESS** (workflow done 2026-11-15; payment and MPP runs follow) · Deliverable: **D3**, and the place where the **D2** runs are shown · Weeks: **1, 2, 3** · Depends on: #0
+Status: ✅ **DONE** (workflow 2026-11-15; payment tier on `main` 2026-11-16; MPP charge and channel routes 2026-11-29) · Deliverable: **D3**, and the place where the **D2** runs are shown · Weeks: **1, 2, 3** · Depends on: #0
 
 ## Goal
 
@@ -12,9 +12,9 @@ own repository. It is also where the payment-tier and MPP runs of D2 are shown.
 
 - [x] The example project exists with the Wasit workflow (week 1).
 - [x] `main` conforms, and a pull request with a deliberate defect gives the red run (week 1).
-- [ ] Payment-tier runs, each with a Stellar Expert link (week 2, job 02).
-- [ ] A pull request from a fork shows the payment checks were not run (week 2: a fork and pull request 5 exist, but this needs the payment tier first).
-- [ ] MPP charge and channel routes with runs in the same comment format (week 3, job 03).
+- [x] Payment-tier runs, each with a Stellar Expert link (week 2, job 02): [run on `main`](https://github.com/dzakwannajmi/x402-example-paywall/actions/runs/43816426654), [its payment](https://stellar.expert/explorer/testnet/tx/beb0a5f94e2c5cb41cad8f5fe1110020dd004c30022b53b853b30ae5ef905a86).
+- [x] A pull request from a fork shows the payment checks were not run (week 2): [the run of pull request 5](https://github.com/dzakwannajmi/x402-example-paywall/actions/runs/43819805398).
+- [x] MPP charge and channel routes with runs in the same comment format (week 3, job 03): [the run on `main`](https://github.com/dzakwannajmi/x402-example-paywall/actions/runs/46246065308), 16 passed; [job 03](03-mpp-and-validation.md).
 - [x] The repository is public (since 2026-11-15, earlier than planned).
 
 ## What shipped

@@ -20,11 +20,11 @@ down.
 
 ## Acceptance criteria
 
-- [~] MPP charge and channel runs in the example project, in the same comment format. Partly: run through `wasit run` on the maintainer's machine on 2026-11-24, and the comment written from those runs (below); MPP charge in the example project, through the Action, on 2026-11-29 (below); the channel there is still to do.
+- [x] MPP charge and channel runs in the example project, in the same comment format: the Action's runs on `main` of 2026-11-29 ([charge, 12 passed](https://github.com/dzakwannajmi/x402-example-paywall/actions/runs/46241298399); [charge and channel, 16 passed](https://github.com/dzakwannajmi/x402-example-paywall/actions/runs/46246065308)), below.
 - [ ] The line with recent failure counts in a run comment.
 - [~] A run against a single-use test paywall shows "resource consumed". Partly: run on the maintainer's machine on 2026-11-27 and read back from the chain (below); the run in the example project, through the Action, comes with the release.
 - [~] Our own facilitator and a free mainnet RPC are running for the example service. Partly: they ran for a copy of the example's seller on the maintainer's machine for the validation (not hosted); the example project itself still uses the hosted test-network facilitator.
-- [~] The validation is run and its written findings are published (or the reason the opt-in is not offered). Run, closed on 2026-11-23, and its findings are written below.
+- [x] The validation is run and its written findings are published: run and closed on 2026-11-23, the findings are written below.
 
 ## Result
 
