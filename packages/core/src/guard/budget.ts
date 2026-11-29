@@ -36,7 +36,7 @@ export interface UsdAsset {
 }
 
 /**
- * USDC on each test network. Sources (read 2026-11-16): `@x402/stellar` 2.28.0
+ * USDC on each test network. Sources (read 2026-11-16, the same in 2.32.0 on 2026-11-29): `@x402/stellar` 2.28.0
  * `USDC_TESTNET_ADDRESS`, `DEFAULT_TOKEN_DECIMALS = 7`; `@x402/evm` 2.28.0 default
  * asset of `eip155:84532`, decimals 6; Circle's USDC on Ethereum Sepolia as
  * `chains/evm.ts` (`ETHEREUM_SEPOLIA_USDC`, 6 decimals read from the contract

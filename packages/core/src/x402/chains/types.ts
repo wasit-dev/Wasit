@@ -32,6 +32,14 @@ export interface ExpiredSigning {
   readonly terms: AlteredSigning;
   /** How long to hold the signed payment before sending it. */
   readonly holdMs: number;
+  /**
+   * After the hold, waits until the chain is past the payment's own expiry,
+   * read from the signed payload (`payload` is its `payload` field), and throws
+   * a CheckSetupError (no verdict) if it does not get there in time. Where a
+   * chain gives it, the lifetime can be long enough for the client to finish
+   * building the payment, and the check still sends it expired.
+   */
+  readonly untilExpired?: (payload: Record<string, unknown>, rpcUrl: string) => Promise<void>;
 }
 
 /**

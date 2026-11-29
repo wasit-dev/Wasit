@@ -30,7 +30,7 @@ const STELLAR_PUBNET = "stellar:pubnet";
  * "USDC-GA5ZSEJYB37JRC5AVCIA5MOP4RHTM335X2KGX3IHOJAPP5RE34K4KZVN"); the
  * contract derived from that issuer with the SDK
  * (`new Asset("USDC", issuer).contractId(Networks.PUBLIC)`); and
- * `USDC_PUBNET_ADDRESS` of `@x402/stellar` 2.28.0. A test asserts all three.
+ * `USDC_PUBNET_ADDRESS` of `@x402/stellar` 2.28.0 (the same in 2.32.0, read 2026-11-29). A test asserts all three.
  */
 export const MAINNET_USDC = {
   network: STELLAR_PUBNET,
