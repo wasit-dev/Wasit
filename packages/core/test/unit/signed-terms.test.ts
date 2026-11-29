@@ -21,9 +21,11 @@ import { afterEach, beforeEach, describe, it } from "node:test";
 import { x402Client } from "@x402/core/client";
 import type { PaymentRequirements } from "@x402/core/types";
 import {
+  Account,
   Address,
   Horizon,
   Keypair,
+  MuxedAccount,
   Networks,
   SorobanDataBuilder,
   hash,
@@ -84,7 +86,12 @@ function invocation(spec: InvocationSpec = {}): xdr.SorobanAuthorizedInvocation 
 }
 
 function preimage(
-  spec: InvocationSpec & { readonly expiration?: number; readonly passphrase?: string; readonly withAddress?: boolean } = {},
+  spec: InvocationSpec & {
+    readonly expiration?: number;
+    readonly passphrase?: string;
+    readonly withAddress?: boolean;
+    readonly boundTo?: string;
+  } = {},
 ): string {
   const networkId = hash(Buffer.from(spec.passphrase ?? Networks.TESTNET));
   const fields = {
@@ -96,7 +103,7 @@ function preimage(
   const value =
     spec.withAddress === true
       ? xdr.HashIdPreimage.envelopeTypeSorobanAuthorizationWithAddress(
-          new xdr.HashIdPreimageSorobanAuthorizationWithAddress({ ...fields, address: new Address(PAYER).toScAddress() }),
+          new xdr.HashIdPreimageSorobanAuthorizationWithAddress({ ...fields, address: new Address(spec.boundTo ?? PAYER).toScAddress() }),
         )
       : xdr.HashIdPreimage.envelopeTypeSorobanAuthorization(new xdr.HashIdPreimageSorobanAuthorization(fields));
   return value.toXDR("base64");
@@ -113,7 +120,11 @@ function refusedSignedTerms(pattern: RegExp): (error: unknown) => boolean {
 
 describe("signed terms: the preimage check", () => {
   it("passes the transfer that was checked, at the latest expiration allowed", () => {
-    checkStellarPreimage(preimage({ expiration: 1014 }), terms());
+    assert.equal(checkStellarPreimage(preimage({ expiration: 1014 }), terms()), "address");
+  });
+
+  it("passes the same transfer in the address-bound form (CAP-71-02, the SDK 17 default), bound to the payer", () => {
+    assert.equal(checkStellarPreimage(preimage({ withAddress: true, expiration: 1014 }), terms()), "address-v2");
   });
 
   const refused: ReadonlyArray<[string, string, RegExp]> = [
@@ -136,7 +147,33 @@ describe("signed terms: the preimage check", () => {
     ],
     ["a sub-invocation", preimage({ subInvocations: [invocation({ contract: OTHER_CONTRACT })] }), /further call/],
     ["one ledger past the bound", preimage({ expiration: 1015 }), /ledger 1015/],
-    ["the address-bound form", preimage({ withAddress: true }), /form/],
+    ["the address-bound form bound to another address", preimage({ withAddress: true, boundTo: ATTACKER }), /binds the signature/],
+    ["the address-bound form bound to a contract", preimage({ withAddress: true, boundTo: OTHER_CONTRACT }), /binds the signature/],
+    [
+      "the address-bound form bound to the payer's own muxed address",
+      preimage({ withAddress: true, boundTo: new MuxedAccount(new Account(PAYER, "0"), "1").accountId() }),
+      /binds the signature/,
+    ],
+    ["the address-bound form, another network", preimage({ withAddress: true, passphrase: Networks.PUBLIC }), /network/],
+    ["the address-bound form, to another address", preimage({ withAddress: true, to: ATTACKER }), /pays/],
+    ["the address-bound form, one base unit more", preimage({ withAddress: true, amount: 10_001n }), /base units/],
+    [
+      "the address-bound form, a sub-invocation",
+      preimage({ withAddress: true, subInvocations: [invocation({ contract: OTHER_CONTRACT })] }),
+      /further call/,
+    ],
+    ["the address-bound form, one ledger past the bound", preimage({ withAddress: true, expiration: 1015 }), /ledger 1015/],
+    [
+      "another kind of preimage (an operation id)",
+      xdr.HashIdPreimage.envelopeTypeOpId(
+        new xdr.HashIdPreimageOperationId({
+          sourceAccount: Keypair.fromPublicKey(PAYER).xdrAccountId(),
+          seqNum: xdr.Int64.fromString("1"),
+          opNum: 0,
+        }),
+      ).toXDR("base64"),
+      /form/,
+    ],
   ];
   for (const [name, value, pattern] of refused) {
     it(`refuses ${name}`, () => {
@@ -226,16 +263,24 @@ interface StandIn {
   signatures: number;
 }
 
-function entry(spec: InvocationSpec & { readonly nonce?: string } = {}): xdr.SorobanAuthorizationEntry {
+function entry(
+  spec: InvocationSpec & { readonly nonce?: string; readonly v2?: boolean; readonly delegated?: boolean } = {},
+): xdr.SorobanAuthorizationEntry {
+  const fields = new xdr.SorobanAddressCredentials({
+    address: new Address(PAYER).toScAddress(),
+    nonce: xdr.Int64.fromString(spec.nonce ?? "7"),
+    signatureExpirationLedger: 0,
+    signature: xdr.ScVal.scvVoid(),
+  });
   return new xdr.SorobanAuthorizationEntry({
-    credentials: xdr.SorobanCredentials.sorobanCredentialsAddress(
-      new xdr.SorobanAddressCredentials({
-        address: new Address(PAYER).toScAddress(),
-        nonce: xdr.Int64.fromString(spec.nonce ?? "7"),
-        signatureExpirationLedger: 0,
-        signature: xdr.ScVal.scvVoid(),
-      }),
-    ),
+    credentials:
+      spec.delegated === true
+        ? xdr.SorobanCredentials.sorobanCredentialsAddressWithDelegates(
+            new xdr.SorobanAddressCredentialsWithDelegates({ addressCredentials: fields, delegates: [] }),
+          )
+        : spec.v2 === true
+          ? xdr.SorobanCredentials.sorobanCredentialsAddressV2(fields)
+          : xdr.SorobanCredentials.sorobanCredentialsAddress(fields),
     rootInvocation: invocation(spec),
   });
 }
@@ -332,11 +377,40 @@ describe("signed terms: through the x402 Stellar client", () => {
     stellarChain.signedTerms?.bind(payload.payload, gate);
   });
 
+  it("a simulation that records V2 credentials (as SDK 17 does): signs the address-bound payload once, and binds", async () => {
+    standIn.state.entries = [entry({ v2: true })];
+    const gate = new SigningGate();
+    gate.arm(terms());
+    const payload = await signThroughSdk(gate);
+    assert.equal(standIn.state.signatures, 1);
+    assert.equal(simulations(standIn.state), 2);
+    assert.equal(xdr.HashIdPreimage.fromXDR(gate.signed!.preimage, "base64").switch().name, "envelopeTypeSorobanAuthorizationWithAddress");
+    stellarChain.signedTerms?.bind(payload.payload, gate);
+  });
+
+  it("a simulation that records a delegated credential: the key signs (its payload is the V2 one), bind refuses it as signed and not sent", async () => {
+    // WITH_DELEGATES signs the same WithAddress payload as V2, so the signer cannot tell them apart:
+    // the payer's signature is the one an honest V2 entry would carry (one transfer, once, in the
+    // cap). What is sent is held to the signed form, and a delegated credential is not sent.
+    standIn.state.entries = [entry({ delegated: true })];
+    const gate = new SigningGate();
+    gate.arm(terms());
+    const payload = await signThroughSdk(gate);
+    assert.equal(standIn.state.signatures, 1);
+    assert.equal(xdr.HashIdPreimage.fromXDR(gate.signed!.preimage, "base64").switch().name, "envelopeTypeSorobanAuthorizationWithAddress");
+    assert.throws(
+      () => stellarChain.signedTerms?.bind(payload.payload, gate),
+      (error: unknown) => refusedSignedTerms(/form/)(error) && /signed and discarded/.test((error as Error).message),
+    );
+  });
+
   const hostile: ReadonlyArray<[string, () => xdr.SorobanAuthorizationEntry[], RegExp]> = [
     ["pays another address", () => [entry({ to: ATTACKER })], /pays/],
     ["asks for twice the amount", () => [entry({ amount: 20_000n })], /base units/],
     ["calls another contract", () => [entry({ contract: OTHER_CONTRACT })], /contract/],
     ["adds a sub-invocation", () => [entry({ subInvocations: [invocation({ contract: OTHER_CONTRACT })] })], /further call/],
+    ["pays another address, in V2 credentials", () => [entry({ v2: true, to: ATTACKER })], /pays/],
+    ["asks for twice the amount, in V2 credentials", () => [entry({ v2: true, amount: 20_000n })], /base units/],
   ];
   for (const [name, entries, pattern] of hostile) {
     it(`a simulation that ${name}: no signature, and nothing reaches the RPC again`, async () => {
@@ -415,7 +489,8 @@ describe("signed terms: what is sent is what was signed", () => {
   });
   afterEach(() => standIn.undo());
 
-  async function signed() {
+  async function signed(v2 = false) {
+    if (v2) standIn.state.entries = [entry({ v2: true })];
     const gate = new SigningGate();
     gate.arm(terms());
     const payload = await signThroughSdk(gate);
@@ -496,6 +571,39 @@ describe("signed terms: what is sent is what was signed", () => {
     const { gate, transaction } = await signed();
     const other = rewrite(transaction, (value) =>
       value.credentials(xdr.SorobanCredentials.sorobanCredentialsAddressV2(value.credentials().address())),
+    );
+    assert.throws(() => stellarChain.signedTerms?.bind({ transaction: other }, gate), refusedSignedTerms(/form/));
+  });
+
+  it("refuses a payload whose V2 credential was turned into a legacy one after signing", async () => {
+    const { gate, transaction } = await signed(true);
+    const other = rewrite(transaction, (value) =>
+      value.credentials(xdr.SorobanCredentials.sorobanCredentialsAddress(value.credentials().addressV2())),
+    );
+    assert.throws(() => stellarChain.signedTerms?.bind({ transaction: other }, gate), refusedSignedTerms(/form/));
+  });
+
+  it("refuses a payload whose V2 nonce, expiration or invocation was changed after signing", async () => {
+    const { gate, transaction } = await signed(true);
+    const changes: ReadonlyArray<[(value: xdr.SorobanAuthorizationEntry) => void, RegExp]> = [
+      [(value) => value.credentials().addressV2().nonce(xdr.Int64.fromString("99")), /nonce/],
+      [(value) => value.credentials().addressV2().signatureExpirationLedger(9_999_999), /expiration/],
+      [(value) => value.rootInvocation(invocation({ to: ATTACKER })), /invocation/],
+      [(value) => value.credentials().addressV2().signature(xdr.ScVal.scvVoid()), /signature/],
+    ];
+    for (const [change, pattern] of changes) {
+      assert.throws(() => stellarChain.signedTerms?.bind({ transaction: rewrite(transaction, change) }, gate), refusedSignedTerms(pattern));
+    }
+  });
+
+  it("refuses a payload that carries a delegated credential (WITH_DELEGATES signs the same payload as V2)", async () => {
+    const { gate, transaction } = await signed(true);
+    const other = rewrite(transaction, (value) =>
+      value.credentials(
+        xdr.SorobanCredentials.sorobanCredentialsAddressWithDelegates(
+          new xdr.SorobanAddressCredentialsWithDelegates({ addressCredentials: value.credentials().addressV2(), delegates: [] }),
+        ),
+      ),
     );
     assert.throws(() => stellarChain.signedTerms?.bind({ transaction: other }, gate), refusedSignedTerms(/form/));
   });
