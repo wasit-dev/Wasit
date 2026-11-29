@@ -29,6 +29,14 @@ reads `.env` from the directory you run it in — so on a machine already set up
 for a later suite, the first command in this README would settle a real testnet
 payment.
 
+### Windows
+
+Tested on Windows 11 with Node 24 in PowerShell (2026-11-29, `0.8.0-beta.2`), for the read-only run (`wasit run --read-only --start`); no other Windows version has been run.
+
+- PowerShell blocks `npm.ps1` and `npx.ps1` by default ("running scripts is disabled on this system"). Call the `.cmd` files instead: `npm.cmd install -g @wasit-dev/cli@beta`, `npx.cmd wasit --version`. Changing the policy (`Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`) also works, and is your choice.
+- Pressing Ctrl+C while `npx.cmd` runs `wasit` makes `cmd.exe` ask "Terminate batch job (Y/N)?" itself. To stop without that question, run Node on the CLI's file directly: `node .\node_modules\@wasit-dev\cli\dist\index.js run --start`.
+- The GitHub Action runs on Linux runners only.
+
 ## Quick start
 
 The default posture costs nothing — no keys required:
