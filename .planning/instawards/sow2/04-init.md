@@ -28,8 +28,8 @@ It never enables MPP-13.
 
 ## Acceptance criteria
 
-- [ ] `wasit init` on a fresh x402 project and on a fresh MPP project writes a config that the Action and a local run both accept.
-- [ ] Reading the 402 answer, including the paywall-off messages for 200, 500 and 503.
+- [~] `wasit init` on a fresh x402 project and on a fresh MPP project writes a config that the Action and a local run both accept. Partly: a local run accepted both configs (below); the Action has not yet run on a config `init` wrote.
+- [x] Reading the 402 answer, including the paywall-off messages for 200, 500 and 503: [the messages, run locally on 2026-11-29](week-4/copies/init-paywall-off/excerpts.txt).
 - [x] The test-network key setup, with an independent review of it.
 - [ ] A short recording of `init` on both projects, from the first question to the written config and a first read-only run.
 

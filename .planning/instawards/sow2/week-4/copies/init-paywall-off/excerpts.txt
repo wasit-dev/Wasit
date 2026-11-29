@@ -1,0 +1,10 @@
+`wasit init` against a route whose paywall is off (2026-11-29, a local stand-in that answers every request with one status on 127.0.0.1; no key, no payment).
+Command: wasit init --url http://127.0.0.1:4999/p --operated-by-me --config <file>
+
+answer 200:
+wasit init: init sent GET http://127.0.0.1:4999/p. The paywall is not switched on: the route answered 200 without asking for payment. Nothing was written. To write the route without reading it, run this again with --no-read.
+exit code 2; no config file written
+
+answer 500 (503 reads the same with its number):
+wasit init: init sent GET http://127.0.0.1:4999/p. The paywall is not switched on or is misconfigured: the route answered 500 instead of 402. A missing payee or facilitator setting often answers this way: check the service's payment settings and its log. Nothing was written. To write the route without reading it, run this again with --no-read.
+exit code 2 (checked for 200 and 503); no config file written

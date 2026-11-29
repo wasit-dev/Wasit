@@ -1,6 +1,6 @@
 # Job 02 — Network guard, payment tier, new check, opt-in, pre-release
 
-Status: 🟡 **IN PROGRESS** (payment tier and the new check shown on `main` of the example project; mainnet refused, 2026-11-16; the pre-release `0.8.0-beta.1` published, 2026-11-20) · Deliverable: **D2** · Week: **2** · Depends on: #0
+Status: ✅ **DONE** (payment tier and the new check shown on `main` of the example project; mainnet refused, 2026-11-16; the pre-release `0.8.0-beta.1` published, 2026-11-20) · Deliverable: **D2** · Week: **2** · Depends on: #0
 
 ## Goal
 
@@ -23,7 +23,7 @@ command line, without the opt-in, goes to beta testers at the end of the week.
 - [x] The payment tier in the Action, on `main`, with the payer key in the repository's secrets.
 - [x] The payment tier never runs on a pull request from a fork.
 - [x] The new check "rejected request does not settle" sends a valid payment with a request the service must refuse, then reads the chain to confirm that no transfer happened.
-- [ ] The opt-in switch: a flag on the run in the command line, an input on a run started by hand in the Action, and a start-up setting (never a tool argument) in the MCP server.
+- [x] The opt-in switch (shipped in `0.8.0-beta.2`, validated on 2026-11-23: [job 03](03-mpp-and-validation.md)): a flag on the run in the command line, an input on a run started by hand in the Action, and a start-up setting (never a tool argument) in the MCP server.
   In the pre-release the three switches exist and always refuse; the switch that allows waits for the validation (job 03).
 - [x] Independent review of the payment code, in writing.
 - [x] The pre-release tag, without the opt-in: it refuses every payment on mainnet.
