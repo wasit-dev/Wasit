@@ -23,7 +23,12 @@ import {
 import { CheckSetupError } from "../../errors.js";
 import { PaymentGuardRefusedError } from "../../guard/budget.js";
 import { isLiveOptIn } from "../../guard/optin.js";
-import { checkStellarPreimage, type SigningGate } from "../../guard/signed-terms.js";
+import {
+  checkStellarPreimage,
+  readStellarPreimage,
+  type SigningGate,
+  type StellarPreimageForm,
+} from "../../guard/signed-terms.js";
 import { networkPassphrase, resolveRpcUrl } from "../../mpp/network.js";
 import { readTransferData, verifySettlement } from "../../settlement.js";
 import type {
@@ -38,12 +43,32 @@ import type {
 const TRANSACTION_HASH = /^[0-9a-f]{64}$/i;
 
 /**
+ * The address credentials of an authorization entry, in the two forms Wasit
+ * signs (CAP-71-02): the legacy `SOROBAN_CREDENTIALS_ADDRESS` and
+ * `SOROBAN_CREDENTIALS_ADDRESS_V2`, which carries the same fields and differs
+ * only in the payload it is signed over. Undefined for any other form (the
+ * source account, and the delegated `..._WITH_DELEGATES`, which is not read).
+ */
+function addressCredentials(
+  credentials: xdr.SorobanCredentials,
+): { readonly form: StellarPreimageForm; readonly value: xdr.SorobanAddressCredentials } | undefined {
+  switch (credentials.switch().name) {
+    case "sorobanCredentialsAddress":
+      return { form: "address", value: credentials.address() };
+    case "sorobanCredentialsAddressV2":
+      return { form: "address-v2", value: credentials.addressV2() };
+    default:
+      return undefined;
+  }
+}
+
+/**
  * Corrupts the client's authorization signature, and nothing else.
  *
  * In the `exact` scheme on Stellar the client signs a Soroban authorization
  * entry, not the envelope: the facilitator signs the envelope later. So the
  * signature that proves the payer consented is the address credential's
- * `signature`, a `Vec<{ public_key, signature }>`. Flipping one byte of it
+ * `signature` (legacy or V2), a `Vec<{ public_key, signature }>`. Flipping one byte of it
  * leaves a transaction that still decodes, carries the same amount, payer and
  * recipient, and fails only signature verification. A target can refuse it
  * only by verifying the signature.
@@ -60,9 +85,9 @@ export function corruptAuthSignature(transaction: string): string {
   for (const operation of operations) {
     if (operation.body().switch().name !== "invokeHostFunction") continue;
     for (const entry of operation.body().invokeHostFunctionOp().auth()) {
-      const credentials = entry.credentials();
-      if (credentials.switch().name !== "sorobanCredentialsAddress") continue;
-      const signature = credentials.address().signature();
+      const credentials = addressCredentials(entry.credentials());
+      if (credentials === undefined) continue;
+      const signature = credentials.value.signature();
       if (signature.switch().name !== "scvVec") continue;
       for (const item of signature.vec() ?? []) {
         if (item.switch().name !== "scvMap") continue;
@@ -177,9 +202,17 @@ async function stellarTokenBalance(
 
 /**
  * X402-11 reads (D-032, spec B16.4): the authorization a payment carries, as
- * the payer signed it. Only an address credential is read; another form (the
- * newer `AddressV2`, one with delegates) is not, and gives no reading rather
- * than a guess, since its nonce handling was not read.
+ * the payer signed it. An address credential is read, legacy or V2: CAP-71-02
+ * gives V2 the same semantics as the legacy credential, with only the signed
+ * payload different, and the host stores and consumes the nonce of both the
+ * same way, as a TEMPORARY entry keyed by the credential's address and
+ * `LedgerKeyNonce { nonce }` (rs-soroban-env v27.0.1,
+ * `soroban-env-host/src/auth.rs`, `from_authorization_entry` and
+ * `consume_nonce`; read 2026-11-29), which is `nonceKey` below. A PASS of
+ * X402-11 also needs the second readings (no transfer to payTo, the payer's
+ * balance not fallen by it), so a nonce read the wrong way cannot pass on its
+ * own. A delegated credential is not read, and gives no reading rather than a
+ * guess.
  */
 export function decodeStellarAuthorization(payload: Record<string, unknown>): SignedAuthorization {
   const transaction = payload["transaction"];
@@ -199,13 +232,13 @@ export function decodeStellarAuthorization(payload: Record<string, unknown>): Si
     if (operation.body().switch().name !== "invokeHostFunction") continue;
     for (const entry of operation.body().invokeHostFunctionOp().auth()) {
       const credentials = entry.credentials();
-      const kind = credentials.switch().name;
-      if (kind === "sorobanCredentialsSourceAccount") continue;
-      if (kind !== "sorobanCredentialsAddress") {
+      if (credentials.switch().name === "sorobanCredentialsSourceAccount") continue;
+      const read = addressCredentials(credentials);
+      if (read === undefined) {
         otherForms += 1;
         continue;
       }
-      const address = credentials.address();
+      const address = read.value;
       found.push({
         payer: Address.fromScAddress(address.address()).toString(),
         nonce: address.nonce().toString(),
@@ -215,7 +248,7 @@ export function decodeStellarAuthorization(payload: Record<string, unknown>): Si
   }
   if (otherForms > 0) {
     throw new CheckSetupError(
-      "The payment's authorization uses a credential form this check does not read (it reads address credentials), " +
+      "The payment's authorization uses a credential form this check does not read (it reads address credentials, legacy and V2), " +
         "so whether it was used cannot be read.",
     );
   }
@@ -240,6 +273,56 @@ function rpcServer(rpcUrl: string): rpc.Server {
   return new rpc.Server(rpcUrl, { allowHttp: rpcUrl.startsWith("http://") });
 }
 
+/**
+ * X402-10's lifetime on Stellar, in seconds. The x402 client reads the latest
+ * ledger, signs for `maxTimeoutSeconds` past it, and simulates the payment
+ * again after signing. With a one-second lifetime (one ledger), a ledger that
+ * closed while the client built the payment ended that second simulation with
+ * `HostError: Error(Auth, InvalidInput)`, and X402-10 had no verdict: 3 of 5
+ * runs with @x402/stellar 2.32.0 on testnet (2026-11-29); the failing runs
+ * stopped 9 to 17 s in. 30 s is about five ledgers. The signature stays valid
+ * that long, as any payment's does (the RPC that simulates it sees it): it is
+ * counted in the run's cap like every signature, for the advertised amount to
+ * the checked payee, and Wasit holds it unsent until the chain is past it.
+ */
+export const EXPIRED_LIFETIME_SECONDS = 30;
+
+/** How long X402-10 waits for the chain to pass the payment's expiry: the lifetime and a minute more. */
+export const EXPIRED_WAIT_MS = (EXPIRED_LIFETIME_SECONDS + 60) * 1000;
+
+/**
+ * Resolves once `latest()` reads a ledger past `expiresAt`, where an
+ * authorization that expires at `expiresAt` can no longer be used. Throws a
+ * CheckSetupError (no verdict) if the chain is not there by `maxWaitMs`: the
+ * payment is then not sent, since it might still be valid.
+ */
+export async function waitPastLedger(
+  expiresAt: number,
+  latest: () => Promise<number>,
+  options: {
+    readonly maxWaitMs?: number;
+    readonly pollMs?: number;
+    readonly now?: () => number;
+    readonly sleep?: (ms: number) => Promise<void>;
+  } = {},
+): Promise<void> {
+  const now = options.now ?? Date.now;
+  const sleep = options.sleep ?? ((ms: number) => new Promise<void>((done) => setTimeout(done, ms)));
+  const maxWaitMs = options.maxWaitMs ?? EXPIRED_WAIT_MS;
+  const started = now();
+  for (;;) {
+    const ledger = await latest();
+    if (ledger > expiresAt) return;
+    if (now() - started >= maxWaitMs) {
+      throw new CheckSetupError(
+        `The chain was at ledger ${ledger} after ${Math.round(maxWaitMs / 1000)} s, not yet past ledger ${expiresAt}, ` +
+          `where the payment's authorization expires, so it was not sent: it might still have been valid.`,
+      );
+    }
+    await sleep(options.pollMs ?? 2_000);
+  }
+}
+
 /** The most events read for one X402-11 window: far more than one run makes. */
 const EVENTS_PAGE = 100;
 const EVENTS_MAX_PAGES = 20;
@@ -248,7 +331,7 @@ const stellarAuthorizations: AuthorizationWatch = {
   unit: "ledger",
   unitMs: 5_000,
   // The x402 Stellar client's own default (DEFAULT_ESTIMATED_LEDGER_SECONDS in
-  // @x402/stellar 2.28.0); it estimates from recent ledgers when it can.
+  // @x402/stellar 2.28.0, and still in 2.32.0); it estimates from recent ledgers when it can.
   unitSeconds: 5,
   decode: decodeStellarAuthorization,
   async read(_network, rpcUrl, authorizations) {
@@ -345,7 +428,7 @@ function notSent(message: string): PaymentGuardRefusedError {
 
 const stellarSignedTerms: SignedTermsBinding = {
   // The x402 Stellar client's fallback ledger close time (DEFAULT_ESTIMATED_LEDGER_SECONDS in
-  // @x402/stellar 2.28.0), and the shortest it assumes: a faster close only tightens the bound.
+  // @x402/stellar 2.28.0, and still in 2.32.0), and the shortest it assumes: a faster close only tightens the bound.
   unitSeconds: 5,
   async latestUnit(_network, rpcUrl) {
     return (await rpcServer(rpcUrl).getLatestLedger()).sequence;
@@ -355,7 +438,10 @@ const stellarSignedTerms: SignedTermsBinding = {
     if (signed === undefined) {
       throw new PaymentGuardRefusedError("signed-terms", "The x402 client built a payment without the signature Wasit checked.");
     }
-    const checked = xdr.HashIdPreimage.fromXDR(signed.preimage, "base64").sorobanAuthorization();
+    const checked = readStellarPreimage(signed.preimage);
+    if (checked === undefined) {
+      throw notSent("The signature Wasit recorded covers a preimage it cannot read back.");
+    }
     const transaction = payload["transaction"];
     let envelope: xdr.TransactionEnvelope;
     try {
@@ -366,30 +452,35 @@ const stellarSignedTerms: SignedTermsBinding = {
     }
     const payer = gate.terms?.payer;
     const operations = envelope.switch().name === "envelopeTypeTx" ? envelope.v1().tx().operations() : [];
-    const ours: xdr.SorobanAuthorizationEntry[] = [];
+    const ours: Array<{ readonly entry: xdr.SorobanAuthorizationEntry; readonly form: StellarPreimageForm; readonly value: xdr.SorobanAddressCredentials }> = [];
     for (const operation of operations) {
       if (operation.body().switch().name !== "invokeHostFunction") continue;
       for (const entry of operation.body().invokeHostFunctionOp().auth()) {
-        const kind = entry.credentials().switch().name;
-        if (kind === "sorobanCredentialsSourceAccount") continue;
-        if (kind !== "sorobanCredentialsAddress") {
+        if (entry.credentials().switch().name === "sorobanCredentialsSourceAccount") continue;
+        const read = addressCredentials(entry.credentials());
+        if (read === undefined) {
           throw notSent("The payment the x402 client built carries an authorization in a form Wasit did not sign.");
         }
-        if (Address.fromScAddress(entry.credentials().address().address()).toString() === payer) ours.push(entry);
+        if (Address.fromScAddress(read.value.address()).toString() === payer) ours.push({ entry, ...read });
       }
     }
     if (ours.length !== 1) {
       throw notSent(`The payment the x402 client built carries ${ours.length} authorizations for the payer; Wasit signed one.`);
     }
-    const entry = ours[0]!;
-    const credentials = entry.credentials().address();
-    if (entry.rootInvocation().toXDR("base64") !== checked.invocation().toXDR("base64")) {
+    const { entry, form, value: credentials } = ours[0]!;
+    // The credential must be the one the signed payload belongs to: a V2 payload
+    // under a legacy credential (or the reverse) is a signature the network
+    // would check against another payload than the one Wasit signed.
+    if (form !== checked.form) {
+      throw notSent("The payment the x402 client built carries an authorization in a form Wasit did not sign.");
+    }
+    if (entry.rootInvocation().toXDR("base64") !== checked.invocation.toXDR("base64")) {
       throw notSent("The payment the x402 client built names another invocation than the one Wasit checked and signed.");
     }
-    if (credentials.signatureExpirationLedger() !== checked.signatureExpirationLedger()) {
+    if (credentials.signatureExpirationLedger() !== checked.signatureExpirationLedger) {
       throw notSent("The payment the x402 client built carries another expiration ledger than the one signed.");
     }
-    if (credentials.nonce().toString() !== checked.nonce().toString()) {
+    if (credentials.nonce().toString() !== checked.nonce) {
       throw notSent("The payment the x402 client built carries another nonce than the one signed.");
     }
     const sent = credentialSignature(credentials.signature());
@@ -425,9 +516,14 @@ export const stellarChain: PaymentChain = {
     client.register("stellar:*", new ExactStellarClientScheme(gatedSigner(payerKey, network, gate), rpcConfig));
   },
   signedTerms: stellarSignedTerms,
-  // A one-second lifetime is one ledger (ceil(1 / 5)); ledgers close about
-  // every 5 to 6 seconds, so 20 seconds is three or more ledgers past it.
-  expiredSigning: async () => ({ terms: { maxTimeoutSeconds: 1 }, holdMs: 20_000 }),
+  // See EXPIRED_LIFETIME_SECONDS: signed to live long enough for the client to finish building it, then
+  // sent once the chain is past the ledger it expires at, read from the payload.
+  expiredSigning: async () => ({
+    terms: { maxTimeoutSeconds: EXPIRED_LIFETIME_SECONDS },
+    holdMs: 0,
+    untilExpired: async (payload, rpcUrl) =>
+      waitPastLedger(decodeStellarAuthorization(payload).expiresAt, async () => (await rpcServer(rpcUrl).getLatestLedger()).sequence),
+  }),
   payerAddress: (payerKey) => Keypair.fromSecret(payerKey).publicKey(),
   payerBalance: stellarTokenBalance,
   async assetDecimals(network, rpcUrl, asset) {

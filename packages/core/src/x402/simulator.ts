@@ -420,7 +420,7 @@ import { x402Client, x402HTTPClient } from "@x402/fetch";
 import type { PaymentRequirements } from "@x402/core/types";
 
 import { paymentChainFor, paymentNetworks, type PaymentChain } from "./chains/index.js";
-import type { AlteredSigning } from "./chains/types.js";
+import type { AlteredSigning, ExpiredSigning } from "./chains/types.js";
 import { stellarChain } from "./chains/stellar.js";
 
 export { corruptAuthSignature } from "./chains/stellar.js";
@@ -1576,22 +1576,26 @@ export function underpaymentVerdict(
  * rejected.
  *
  * Each chain says how the payment is made to expire (`expiredSigning`): on
- * Stellar and EVM it is signed with a one-second lifetime (the auth entry's
- * expiration ledger, or `validBefore`, both derived from `maxTimeoutSeconds`)
- * and held until that has passed; on Solana it is built on a blockhash already
- * past its lifetime. It is sent claiming the advertised terms. An expired
+ * EVM it is signed with a one-second lifetime (`validBefore`, derived from
+ * `maxTimeoutSeconds`) and held until that has passed; on Stellar with a
+ * lifetime long enough for the client to finish building it (the auth entry's
+ * expiration ledger), then held until the chain is past that ledger; on Solana
+ * it is built on a blockhash already past its lifetime. It is sent claiming the advertised terms. An expired
  * authorization cannot settle, so a target that serves it serves for nothing.
  */
 async function checkExpiredRejected(options: X402PaymentCheckOptions): Promise<CheckResult> {
   const chain = chainFor(options.network);
   const rpcUrl = chain.resolveRpcUrl(options.network, options.rpcUrl);
   let holdMs = 0;
+  let untilExpired: ExpiredSigning["untilExpired"];
   const { httpClient, paymentPayload, payUrl, entry } = await preparePayment(options, "X402-10", async (selected) => {
     const expired = await chain.expiredSigning(selected, rpcUrl);
     holdMs = expired.holdMs;
+    untilExpired = expired.untilExpired;
     return expired.terms;
   });
   await new Promise<void>((done) => setTimeout(done, holdMs));
+  if (untilExpired !== undefined) await untilExpired(paymentPayload.payload, rpcUrl);
   const response = await sendPayment(
     entry,
     payUrl,

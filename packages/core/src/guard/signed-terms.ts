@@ -101,18 +101,90 @@ export class SigningGate {
 }
 
 /**
- * The ledger a signature the gate let through expires at, decoded from the
- * preimage the key signed (spec B5: the expiry is read, never computed);
- * undefined when it does not decode as the address credential's preimage.
+ * The two forms of Soroban authorization preimage Wasit signs (CAP-71-02,
+ * final, protocol 27):
+ *
+ * - `address`: `ENVELOPE_TYPE_SOROBAN_AUTHORIZATION`, the payload of the
+ *   legacy address credential (`SOROBAN_CREDENTIALS_ADDRESS`);
+ * - `address-v2`: `ENVELOPE_TYPE_SOROBAN_AUTHORIZATION_WITH_ADDRESS`, the same
+ *   fields plus the signer's address, the payload of
+ *   `SOROBAN_CREDENTIALS_ADDRESS_V2`. The CAP gives V2 the same semantics as
+ *   the legacy credential; only the payload differs, and it binds the address.
+ *   `@stellar/stellar-sdk` 17 simulates with V2 by default (`useUpgradedAuth`).
+ *
+ * The delegated form (`SOROBAN_CREDENTIALS_ADDRESS_WITH_DELEGATES`) signs the
+ * same `address-v2` payload, and the preimage alone does not tell the two
+ * apart. So when the RPC's simulation hands the payer a delegated entry, the
+ * key does sign: the signature is the one an honest V2 entry for that same
+ * transfer would carry (one transfer of the checked amount to the checked
+ * payee, once by its nonce, within the expiry, and counted in the cap like
+ * every signature). What is sent is then held to the form the preimage names
+ * (`stellar.ts`, `bind`), and a delegated credential is refused there as
+ * signed and not sent.
  */
-export function expirationOfSigned(record: SignedRecord): number | undefined {
+export type StellarPreimageForm = "address" | "address-v2";
+
+export interface StellarPreimage {
+  readonly form: StellarPreimageForm;
+  readonly networkId: Buffer;
+  readonly nonce: string;
+  readonly signatureExpirationLedger: number;
+  readonly invocation: xdr.SorobanAuthorizedInvocation;
+  /** The signer's address the payload binds: only in the `address-v2` form; undefined if it does not decode. */
+  readonly address?: string | undefined;
+}
+
+/**
+ * The preimage `preimage` (base64 XDR), read in one of the two forms Wasit
+ * signs; undefined when it does not decode or is another form.
+ */
+export function readStellarPreimage(preimage: string): StellarPreimage | undefined {
+  let decoded: xdr.HashIdPreimage;
   try {
-    const decoded = xdr.HashIdPreimage.fromXDR(record.preimage, "base64");
-    if (decoded.switch().name !== "envelopeTypeSorobanAuthorization") return undefined;
-    return decoded.sorobanAuthorization().signatureExpirationLedger();
+    decoded = xdr.HashIdPreimage.fromXDR(preimage, "base64");
   } catch {
     return undefined;
   }
+  switch (decoded.switch().name) {
+    case "envelopeTypeSorobanAuthorization": {
+      const value = decoded.sorobanAuthorization();
+      return {
+        form: "address",
+        networkId: Buffer.from(value.networkId()),
+        nonce: value.nonce().toString(),
+        signatureExpirationLedger: value.signatureExpirationLedger(),
+        invocation: value.invocation(),
+      };
+    }
+    case "envelopeTypeSorobanAuthorizationWithAddress": {
+      const value = decoded.sorobanAuthorizationWithAddress();
+      let address: string | undefined;
+      try {
+        address = Address.fromScAddress(value.address()).toString();
+      } catch {
+        address = undefined;
+      }
+      return {
+        form: "address-v2",
+        networkId: Buffer.from(value.networkId()),
+        nonce: value.nonce().toString(),
+        signatureExpirationLedger: value.signatureExpirationLedger(),
+        invocation: value.invocation(),
+        address,
+      };
+    }
+    default:
+      return undefined;
+  }
+}
+
+/**
+ * The ledger a signature the gate let through expires at, decoded from the
+ * preimage the key signed (spec B5: the expiry is read, never computed);
+ * undefined when it does not decode as one of the two forms Wasit signs.
+ */
+export function expirationOfSigned(record: SignedRecord): number | undefined {
+  return readStellarPreimage(record.preimage)?.signatureExpirationLedger;
 }
 
 /**
@@ -169,27 +241,37 @@ function addressOf(value: xdr.ScVal): string | undefined {
  * `transfer(payer, payTo, amount)` on `asset`, on the run's network, with no
  * sub-invocation, expiring no later than `maxExpiration`.
  *
- * Only the address credential's preimage is signed: the address-bound form
- * (`AddressV2`, delegates) is refused, as is anything that does not decode.
+ * Two forms are signed (see {@link StellarPreimageForm}): the address
+ * credential's and the address-bound one, whose address must be the payer's.
+ * Any other form is refused, as is anything that does not decode.
  */
-export function checkStellarPreimage(preimage: string, terms: SigningTerms): void {
+export function checkStellarPreimage(preimage: string, terms: SigningTerms): StellarPreimageForm {
   let decoded: xdr.HashIdPreimage;
   try {
     decoded = xdr.HashIdPreimage.fromXDR(preimage, "base64");
   } catch {
     throw refuse(`${ASKED} does not decode as a Soroban authorization.`);
   }
-  if (decoded.switch().name !== "envelopeTypeSorobanAuthorization") {
-    throw refuse(`${ASKED} is a form of authorization Wasit does not sign (it signs the address credential only).`);
+  const authorization = readStellarPreimage(preimage);
+  if (authorization === undefined) {
+    throw refuse(
+      `${ASKED} is a form of authorization Wasit does not sign (${decoded.switch().name}; it signs the address ` +
+        `credential and the address-bound one only).`,
+    );
   }
-  const authorization = decoded.sorobanAuthorization();
+  if (authorization.form === "address-v2" && authorization.address !== terms.payer) {
+    throw refuse(
+      `${ASKED} binds the signature to ${authorization.address === undefined ? "an address that does not decode" : shown(authorization.address)}, ` +
+        `not to the payer.`,
+    );
+  }
 
   const networkId = hash(Buffer.from(networkPassphrase(terms.network)));
-  if (!Buffer.from(authorization.networkId()).equals(networkId)) {
+  if (!authorization.networkId.equals(networkId)) {
     throw refuse(`${ASKED} is for another network than this run's (${terms.network}).`);
   }
 
-  const invocation = authorization.invocation();
+  const invocation = authorization.invocation;
   const fn = invocation.function();
   if (fn.switch().name !== "sorobanAuthorizedFunctionTypeContractFn") {
     throw refuse(`${ASKED} is not a contract call.`);
@@ -240,11 +322,12 @@ export function checkStellarPreimage(preimage: string, terms: SigningTerms): voi
     throw refuse(`${ASKED} also authorizes ${further} further call${further === 1 ? "" : "s"} beside the transfer.`);
   }
 
-  const expiration = authorization.signatureExpirationLedger();
+  const expiration = authorization.signatureExpirationLedger;
   if (expiration > terms.maxExpiration) {
     throw refuse(
       `${ASKED} stays valid until ledger ${expiration}, past ledger ${terms.maxExpiration}, the latest this ` +
         `payment's lifetime allows.`,
     );
   }
+  return authorization.form;
 }
