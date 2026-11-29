@@ -181,7 +181,13 @@ describe("signed terms: the gate", () => {
     const gate = new SigningGate();
     gate.arm(terms());
     assert.equal(gate.take().amount, "10000");
-    assert.throws(() => gate.take(), refusedSignedTerms(/second signature/));
+    assert.throws(
+      () => gate.take(),
+      (error: unknown) =>
+        refusedSignedTerms(/second signature/)(error) &&
+        !/Nothing was signed/.test((error as Error).message) &&
+        /signed and discarded/.test((error as Error).message),
+    );
   });
 
   it("is armed once", () => {

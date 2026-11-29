@@ -80,8 +80,10 @@ export class SigningGate {
       throw refuse("The payer's key was asked to sign when Wasit expected no signature.");
     }
     if (this.#taken) {
+      // The first signature was made: the refusal must not say nothing was signed.
       throw refuse(
         "The x402 client asked the payer's key for a second signature in one payment; Wasit signs one per payment.",
+        { signed: true },
       );
     }
     this.#taken = true;
