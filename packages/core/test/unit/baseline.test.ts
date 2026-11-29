@@ -25,7 +25,7 @@ import {
   serializeBaseline,
   updateHistory,
 } from "../../src/baseline.js";
-import { buildEndpointReport, buildRunReport, skippedPaymentChecks, type RunReport } from "../../src/report.js";
+import { buildEndpointReport, buildRunReport, paymentChecksSkipped, skippedPaymentChecks, type RunReport } from "../../src/report.js";
 import { readToolVersions } from "../../src/versions.js";
 import { runExitCode } from "../../src/verdict.js";
 import type { ProtocolId } from "../../src/catalogue.js";
@@ -342,6 +342,55 @@ describe("diffReports", () => {
     }
   });
 
+  // An MPP endpoint has no check the read-only tier runs, so on a pull request every check of it is
+  // skipped for the tier and it has no verdict; main, which pays, grades it (D-021 amended, Najmi 2026-11-29).
+  const mppPaid = (protocol: "mpp-charge" | "mpp-channel"): CheckResult[] =>
+    skippedPaymentChecks(protocol, "read-only").map((result) => pass(result.id));
+
+  it("does not call an MPP endpoint a regression on a pull request that skipped every check of it for its tier", () => {
+    for (const protocol of ["mpp-charge", "mpp-channel"] as const) {
+      const main = report([endpoint("weather", paid()), endpoint("chat", mppPaid(protocol), protocol)]);
+      for (const kind of ["read-only", "needs-payer"] as const) {
+        const now = report([endpoint("weather", conformant()), endpoint("chat", skippedPaymentChecks(protocol, kind), protocol)]);
+        assert.equal(now.endpoints[1]!.outcome, "no-verdict");
+        assert.equal(main.endpoints[1]!.outcome, "conformant");
+        assert.deepEqual(diffReports(now, main), [], `${protocol}, ${kind}`);
+        assert.deepEqual(findRegressions(now, main), [], `${protocol}, ${kind}`);
+        assert.equal(runExitCode(now, main).code, 0, `${protocol}, ${kind}`);
+      }
+    }
+  });
+
+  it("still calls it a regression when the checks of the endpoint were skipped for another reason than the tier", () => {
+    const main = report([endpoint("chat", mppPaid("mpp-charge"), "mpp-charge")]);
+    const now = report([endpoint("chat", paymentChecksSkipped("mpp-charge", "unsupported", "the endpoint sends headers"), "mpp-charge")]);
+    assert.equal(now.endpoints[0]!.outcome, "unsupported");
+    assert.deepEqual(findRegressions(now, main), [{ endpoint: "chat", was: "conformant", now: "unsupported" }]);
+    assert.equal(runExitCode(now, main).code, 1);
+  });
+
+  it("still calls it a regression when one check was skipped for the tier and another for another reason", () => {
+    const main = report([endpoint("stream", mppPaid("mpp-channel"), "mpp-channel")]);
+    const [first, ...rest] = skippedPaymentChecks("mpp-channel", "read-only");
+    const now = report([endpoint("stream", [skipped(first!.id, first!.name, "resource consumed", "resource-consumed"), ...rest], "mpp-channel")]);
+    assert.equal(now.endpoints[0]!.outcome, "no-verdict");
+    assert.deepEqual(findRegressions(now, main), [{ endpoint: "stream", was: "conformant", now: "no-verdict" }]);
+  });
+
+  it("still calls it a regression when a check of the endpoint could not run", () => {
+    const main = report([endpoint("chat", mppPaid("mpp-charge"), "mpp-charge")]);
+    const errorResult: CheckResult = { id: "MPP-01", name: "x", pass: false, detail: "d", error: { kind: "unreachable", message: "m" } };
+    const now = report([endpoint("chat", [errorResult], "mpp-charge")]);
+    assert.deepEqual(findRegressions(now, main), [{ endpoint: "chat", was: "conformant", now: "no-verdict" }]);
+  });
+
+  it("still calls an endpoint with no results at all a regression: nothing says the tier skipped it", () => {
+    const main = report([endpoint("chat", mppPaid("mpp-charge"), "mpp-charge")]);
+    const now = report([endpoint("chat", [], "mpp-charge")]);
+    assert.equal(now.endpoints[0]!.outcome, "no-verdict");
+    assert.deepEqual(findRegressions(now, main), [{ endpoint: "chat", was: "conformant", now: "no-verdict" }]);
+  });
+
   it("does not show a FAIL on main as fixed by a pull request that did not run that check", () => {
     const main = report([endpoint("weather", [...CHALLENGE.map(pass), pass("X402-06"), fail("X402-07"), ...["X402-08", "X402-09", "X402-10"].map(pass)])]);
     const now = report([endpoint("weather", conformant())]);
@@ -420,7 +469,9 @@ describe("diffReports", () => {
 describe("findRegressions", () => {
   it("is a graded endpoint (conformant or non-conformant) that is now unsupported or without a verdict", () => {
     const before = report([endpoint("a", conformant()), endpoint("b", [fail("X402-01")]), endpoint("c", conformant())]);
-    const now = report([endpoint("a", v1()), endpoint("b", skippedPaymentChecks("x402", "read-only")), endpoint("c", conformant())]);
+    // No verdict for b because a check could not run (not because the tier skipped them all: that is no regression).
+    const errorResult: CheckResult = { id: "X402-01", name: "x", pass: false, detail: "d", error: { kind: "unreachable", message: "m" } };
+    const now = report([endpoint("a", v1()), endpoint("b", [errorResult]), endpoint("c", conformant())]);
     assert.deepEqual(findRegressions(now, before), [
       { endpoint: "a", was: "conformant", now: "unsupported" },
       { endpoint: "b", was: "non-conformant", now: "no-verdict" },

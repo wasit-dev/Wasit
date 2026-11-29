@@ -371,13 +371,22 @@ function statuses(endpoint: EndpointReport): Map<string, CheckStatus> {
   return map;
 }
 
+function skippedByTier(result: EndpointReport["results"][number]): boolean {
+  return result.status === "SKIP" && (result.skipKind === "read-only" || result.skipKind === "needs-payer");
+}
+
 /** The checks of an endpoint that its run skipped because of the tier: read-only, or no payer key. */
 function notRunByTier(endpoint: EndpointReport): Set<string> {
-  return new Set(
-    endpoint.results
-      .filter((result) => result.status === "SKIP" && (result.skipKind === "read-only" || result.skipKind === "needs-payer"))
-      .map((result) => result.id),
-  );
+  return new Set(endpoint.results.filter(skippedByTier).map((result) => result.id));
+}
+
+/**
+ * Whether the run skipped every check of the endpoint for its tier, so it says
+ * nothing about the service: an MPP endpoint on a pull request (no MPP check is
+ * read-only), or a run without the key. An endpoint with no results is not.
+ */
+function onlyNotRunByTier(endpoint: EndpointReport): boolean {
+  return endpoint.results.length > 0 && endpoint.results.every(skippedByTier);
 }
 
 /**
@@ -399,7 +408,9 @@ export function diffReports(report: RunReport, baseline: RunReport): Change[] {
     }
     const wasGraded = GRADED.includes(earlier.outcome);
     const isGraded = GRADED.includes(endpoint.outcome);
-    if (wasGraded && !isGraded) {
+    // Not graded now only because the tier skipped every check of it: no regression (D-021 as amended by
+    // Najmi, 2026-11-29). The checks are then all "not run by the tier" below, so no change is listed for it.
+    if (wasGraded && !isGraded && !onlyNotRunByTier(endpoint)) {
       changes.push({ kind: "regression", endpoint: endpoint.name, from: earlier.outcome, to: endpoint.outcome });
     } else if (!wasGraded && isGraded) {
       changes.push({ kind: "graded", endpoint: endpoint.name, from: earlier.outcome, to: endpoint.outcome });
