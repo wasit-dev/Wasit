@@ -29,9 +29,18 @@
  * route is asked anything. An existing config is added to, never overwritten
  * silently; `--force` replaces it. A route it already has exactly as given, in
  * the same environment, is left as it is, byte for byte, and the run goes on
- * (to the key setup): init can be run again on the same route. Mainnet is not written in this version, and
- * nothing that could hold a secret is: an endpoint's headers are not written (a
- * credential goes in `WASIT_HEADER_*`). What the service answered is data:
+ * (to the key setup): init can be run again on the same route. Nothing that
+ * could hold a secret is written: an endpoint's headers are not (a credential
+ * goes in `WASIT_HEADER_*`).
+ *
+ * Stellar mainnet (spec C3 and C7 #1, #5; SOW D3): a route whose 402 offers
+ * x402 on `stellar:pubnet` only is written, for the read-only checks and, with
+ * a pin, for the capped opt-in. init does not copy the receiving address from
+ * the challenge: it asks for the builder's own (`--pin-pay-to`, or a question at
+ * a terminal) and writes the pin only when the two are the same, and only to
+ * Circle's USDC; when they differ it stops and shows both. It never creates,
+ * funds, reads or asks for a mainnet key, never writes `WASIT_MAINNET_PAYER_SECRET`,
+ * never switches the opt-in on (it is not a config value), and explains it. What the service answered is data:
  * printed through the sanitiser, never followed or run.
  *
  * `executeInit` does not call `process.exit` and does not read the process:
@@ -45,7 +54,10 @@ import {
   ConfigError,
   ConfigWriteError,
   ConfigurationError,
+  MAINNET_PAYER_KEY_ENV,
+  MAINNET_USDC,
   NETWORK_CLASSES,
+  assertMainnetPin,
   chooseOffer,
   deniedEnvValues,
   describeOffer,
@@ -125,6 +137,11 @@ export interface InitCommandOptions {
   readonly force: boolean;
   /** Read the route's 402 (the default); false is `--no-read`: no request, x402 from the flags. */
   readonly read: boolean;
+  /**
+   * Stellar mainnet: the builder's own receiving address, compared with the one
+   * the route advertises; the pin is written only when they are the same (C7 #1).
+   */
+  readonly pinPayTo?: string;
   /**
    * The testnet key setup (C4): true is `--setup-keys`, false `--no-setup-keys`.
    * Undefined: asked at a terminal, else not done.
@@ -470,10 +487,10 @@ function wantedFlags(options: InitCommandOptions): { readonly protocol?: RoutePr
   }
   if (options.network !== undefined) {
     const kind = networkClass(options.network);
-    if (kind !== "test") {
+    if (kind !== "test" && kind !== "mainnet-optin") {
       refuse(
-        `--network ${shown(options.network)} is ${kind === "mainnet-optin" ? "Stellar mainnet, which init does not write in this version" : "not on Wasit's list of test networks"}. ` +
-          `init writes one of: ${testNetworks()}. Nothing was written.`,
+        `--network ${shown(options.network)} is not on Wasit's list of test networks, nor Stellar mainnet. ` +
+          `init writes one of: ${testNetworks()}, or stellar:pubnet (x402 only). Nothing was written.`,
       );
     }
   }
@@ -490,6 +507,9 @@ interface Route {
   readonly url: URL;
   readonly pin?: PinConfig;
   readonly channel?: string;
+  /** Stellar mainnet: what the route advertises, never written as it is (see mainnetPin). */
+  readonly advertised?: PinConfig;
+  readonly noPin?: string;
 }
 
 /** The network of an x402 route whose network was not read: the flag, the environment's, or the default. */
@@ -679,7 +699,8 @@ async function routeFromReading(
     ...reading.notes.map((note) => `note: ${note}`),
     `written: protocol ${choice.protocol}, network ${choice.network}`,
     ...(choice.channel === undefined ? [] : [`channel: ${choice.channel}`]),
-    ...(choice.noPin === undefined ? [] : [`no pin: ${choice.noPin}`]),
+    // On mainnet the pin is decided later, against the builder's own address (mainnetPin).
+    ...(choice.noPin === undefined || choice.mainnet === true ? [] : [`no pin: ${choice.noPin}`]),
   );
   return {
     protocol: choice.protocol,
@@ -687,7 +708,111 @@ async function routeFromReading(
     url: answered,
     ...(choice.pin === undefined ? {} : { pin: choice.pin }),
     ...(choice.channel === undefined ? {} : { channel: choice.channel }),
+    ...(choice.advertised === undefined ? {} : { advertised: choice.advertised }),
+    ...(choice.noPin === undefined ? {} : { noPin: choice.noPin }),
   };
+}
+
+/**
+ * Stellar mainnet (C7 #1): the pin, or none. The route's receiving address is
+ * never copied: the builder's own is asked for (`--pin-pay-to`, else a question
+ * at a terminal, else a refusal), and the pin is written only when the two are
+ * the same and the asset is Circle's USDC, the only asset the opt-in pays. When
+ * the addresses differ, init stops and shows both. No key is involved.
+ */
+async function mainnetPin(
+  options: InitCommandOptions,
+  context: InitContext,
+  route: Route,
+  account: Account,
+): Promise<{ readonly pin?: PinConfig; readonly line: string }> {
+  if (!options.read) {
+    if (options.pinPayTo !== undefined) {
+      refuse(
+        "--pin-pay-to is compared with the receiving address the route advertises: leave out --no-read so init reads " +
+          "it. Nothing was written.",
+      );
+    }
+    return {
+      line:
+        "no pin: on Stellar mainnet init writes a pin only from the route's challenge and your own address (without " +
+        "--no-read); the environment is for the read-only checks",
+    };
+  }
+  if (route.advertised !== undefined) {
+    account.read.push(
+      `the route advertises: payTo ${route.advertised.payTo}, asset ${route.advertised.asset} ` +
+        "(on mainnet init does not copy the receiving address: it compares it with yours)",
+    );
+  }
+  let mine = options.pinPayTo?.trim();
+  if (mine !== undefined) {
+    account.given.push(`your receiving address: ${mine} (--pin-pay-to)`);
+  } else if (context.ask !== undefined) {
+    try {
+      mine = (
+        await context.ask("Your own receiving address on Stellar mainnet (G... or C...), to compare with the one the route advertises: ")
+      ).trim();
+    } catch {
+      refuse("init was asking, and the input ended. Nothing was written.");
+    }
+    account.given.push(`your receiving address: ${mine} (your answer)`);
+  } else {
+    refuse(
+      "The route asks to be paid on Stellar mainnet: give your own receiving address with --pin-pay-to <G... or C...>. " +
+        "init compares it with the one the route advertises and writes the pin only when they are the same. " +
+        "Nothing was written.",
+    );
+  }
+  try {
+    assertMainnetPin({ payTo: mine, asset: MAINNET_USDC.asset }, undefined);
+  } catch {
+    refuse(`${shown(mine)} is not a Stellar address (G... or C...). Nothing was written.`);
+  }
+  if (route.advertised === undefined) {
+    return {
+      line: `no pin: ${route.noPin ?? "the route names no single receiving address and asset"}; the environment is for the read-only checks`,
+    };
+  }
+  if (route.advertised.payTo !== mine) {
+    refuse(
+      `The route advertises the receiving address ${route.advertised.payTo}, and your own is ${mine}. On Stellar ` +
+        "mainnet init writes the pin only when the two are the same: check the service's payee setting, or the " +
+        "address you gave. Nothing was written.",
+    );
+  }
+  if (route.advertised.asset !== MAINNET_USDC.asset) {
+    return {
+      line:
+        `no pin: the route asks for the asset ${route.advertised.asset}, and the mainnet opt-in pays only Circle's USDC ` +
+        `(${MAINNET_USDC.asset}); the environment is for the read-only checks`,
+    };
+  }
+  return {
+    pin: route.advertised,
+    line: `pinned: payTo ${route.advertised.payTo} (yours, the same as the route's), asset ${route.advertised.asset} (Circle's USDC): a mainnet run pays only these`,
+  };
+}
+
+/** What the builder needs to know about the mainnet opt-in, printed after a mainnet environment is written (C3). */
+function mainnetLines(pinned: boolean): string[] {
+  return [
+    "Mainnet (stellar:pubnet): init never creates, funds, reads or asks for a mainnet key, and never switches the mainnet opt-in on.",
+    "  The read-only checks (X402-01 to X402-05) run on it as on any network: wasit run --read-only.",
+    pinned
+      ? "  The payment checks pay on mainnet only with the opt-in, set for one run: wasit run --mainnet (in GitHub " +
+        "Actions, the mainnet input on a run started by hand). At most $1.00 a payment and $5.00 a run, in Circle's " +
+        "USDC, to the pinned address only. wasit run --dry-run prints the plan first and reads no key."
+      : "  The payment checks cannot pay on this environment: a paid mainnet run needs a pin to your own receiving " +
+        "address and Circle's USDC, which init did not write (see above).",
+    `  The payer: a dedicated mainnet account holding at most $10 of USDC, its secret in ${MAINNET_PAYER_KEY_ENV} ` +
+      "exported in your shell for that run, never in .env: a mainnet run reads it from the environment only.",
+    "  A paid mainnet run also needs an https RPC that serves stellar:pubnet: rpcUrl in this environment, or " +
+      "WASIT_RPC_URL. There is no default one.",
+    "  The checks that must be refused send payments your service has to refuse (a corrupted signature, a replay, " +
+      "an underpayment, an expired authorization): your own facilitator receives them.",
+    "  wasit run --help states every rule of the opt-in.",
+  ];
 }
 
 /** The shortest value of a secret variable the file check looks for: a shorter one would match by chance. */
@@ -942,7 +1067,18 @@ export async function executeInit(given: InitCommandOptions, context: InitContex
       account.notRead.push("a request this route must refuse: X402-11 runs only with one (--reject-header or --reject-body-file)");
     }
 
-    const { environment, path: endpointPath, pinLine } = environmentFor(environmentName, route.url, route.network, route.pin, existing);
+    const onMainnet = networkClass(route.network) === "mainnet-optin";
+    if (!onMainnet && options.pinPayTo !== undefined) {
+      refuse(`--pin-pay-to is for a route on Stellar mainnet, and this route is written on ${route.network}. Nothing was written.`);
+    }
+    let pin = route.pin;
+    if (onMainnet) {
+      const decided = await mainnetPin(options, context, route, account);
+      pin = decided.pin;
+      if (pin === undefined) account.read.push(decided.line);
+    }
+
+    const { environment, path: endpointPath, pinLine } = environmentFor(environmentName, route.url, route.network, pin, existing);
     if (pinLine !== undefined) account.read.push(pinLine);
     const endpoint: InitEndpointInput = {
       name,
@@ -1017,7 +1153,9 @@ export async function executeInit(given: InitCommandOptions, context: InitContex
     for (const line of lines) context.stdout(clean(line));
 
     // The config is written: from here on nothing refuses, and what the key setup could not do is a line (exit 0).
-    if (keyStep === undefined) {
+    if (onMainnet) {
+      for (const line of mainnetLines(environment.pinned !== undefined)) context.stdout(clean(line));
+    } else if (keyStep === undefined) {
       for (const line of otherNetworkLines(route.network, route.protocol)) context.stdout(clean(line));
     } else if (!keyStep.run || keys === undefined) {
       for (const line of notSetUpLines(route.protocol, keyStep.why)) context.stdout(clean(line));

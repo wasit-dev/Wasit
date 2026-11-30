@@ -6,8 +6,9 @@
  * validator `wasit run` and the Action read it with, so init can never write
  * a file they refuse. Every field is given: the writer has no defaults of its
  * own and guesses nothing. It writes an environment only for a service its
- * operator runs (`operatedByMe` true, literally) and, in this version, only on
- * a test network. It never writes a secret (the validator refuses one), a
+ * operator runs (`operatedByMe` true, literally), on a test network, or on
+ * Stellar mainnet with x402 endpoints only and, when it is pinned, a pin to
+ * Circle's USDC (the only asset the mainnet opt-in pays). It never writes a secret (the validator refuses one), a
  * header of the endpoint (a credential goes in `WASIT_HEADER_*`), the mainnet
  * opt-in (not a config value at all) or anything that enables MPP-13.
  *
@@ -25,6 +26,7 @@
 import type { ProtocolId } from "./catalogue.js";
 import { ConfigError, validateConfig, type JsonValue, type PinConfig, type ReadyConfig } from "./config.js";
 import { ConfigurationError } from "./errors.js";
+import { MAINNET_USDC } from "./guard/mainnet-plan.js";
 import { networkClass } from "./guard/networks.js";
 import { sanitizeText } from "./sanitize.js";
 
@@ -158,14 +160,27 @@ function assertCertain(input: ConfigWriteInput): void {
     );
   }
   const kind = networkClass(environment.network);
-  if (kind !== "test") {
+  if (kind !== "test" && kind !== "mainnet-optin") {
     throw new ConfigWriteError(
-      kind === "mainnet-optin"
-        ? `${shown(environment.network)} is Stellar mainnet: init writes test networks only in this version. Nothing was written.`
-        : `${shown(environment.network)} is not on Wasit's list of test networks, so init does not write it. Nothing was written.`,
+      `${shown(environment.network)} is not on Wasit's list of test networks, nor Stellar mainnet, so init does not write it. Nothing was written.`,
     );
   }
   if (endpoints.length === 0) throw new ConfigWriteError("init writes at least one endpoint. Nothing was written.");
+  if (kind === "mainnet-optin") {
+    const mpp = endpoints.find((endpoint) => endpoint.protocol !== "x402");
+    if (mpp !== undefined) {
+      throw new ConfigWriteError(
+        `${shown(mpp.name)} is an MPP endpoint, and Wasit's MPP checks pay on test networks only: init does not write it ` +
+          `on ${shown(environment.network)}. Nothing was written.`,
+      );
+    }
+    if (environment.pinned !== undefined && environment.pinned.asset !== MAINNET_USDC.asset) {
+      throw new ConfigWriteError(
+        `A mainnet environment is pinned to Circle's USDC only (${MAINNET_USDC.asset}), the only asset the mainnet ` +
+          `opt-in pays, not to ${shown(environment.pinned.asset)}. Nothing was written.`,
+      );
+    }
+  }
   const names = new Set<string>();
   for (const endpoint of endpoints) {
     if (names.has(endpoint.name)) {
