@@ -24,6 +24,7 @@ import {
 
 const TESTNET_USDC = "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA";
 const PUBNET_USDC = "CCW67TSZV3SSS2HXMBQ5JFGCKJNXKZM7UQUWUZPUTHXSTZLEO7SJMI75";
+const OTHER_PAY_TO = "GD6ROJBYLKQMOW3E7N4M2YBPUHMZD7PL65VRHRMO24BOVSBV5H3BQRSL";
 const CHANNEL = "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC";
 const PAY_TO = Keypair.random().publicKey();
 
@@ -197,10 +198,37 @@ describe("chooseOffer: the one way to pay init writes", () => {
     assert.deepEqual(choice.left.map((offer) => offer.network), ["stellar:pubnet"]);
   });
 
-  it("mainnet only: not written in this version", () => {
+  it("mainnet only, x402: chosen, with what it advertises and never as a pin", () => {
     const choice = chooseOffer([x402("stellar:pubnet")]);
+    assert.ok(choice.ok);
+    assert.equal(choice.protocol, "x402");
+    assert.equal(choice.network, "stellar:pubnet");
+    assert.equal(choice.mainnet, true);
+    assert.deepEqual(choice.advertised, { payTo: PAY_TO, asset: PUBNET_USDC });
+    assert.equal(choice.pin, undefined, "on mainnet the receiving address is never copied into a pin");
+  });
+
+  it("mainnet with two receiving addresses: chosen, nothing advertised, and why", () => {
+    const choice = chooseOffer([x402("stellar:pubnet"), x402("stellar:pubnet", { payTo: OTHER_PAY_TO })]);
+    assert.ok(choice.ok);
+    assert.equal(choice.mainnet, true);
+    assert.equal(choice.advertised, undefined);
+    assert.match(choice.noPin ?? "", /more than one receiving address or asset/);
+  });
+
+  it("MPP on mainnet: not written (MPP pays on test networks only)", () => {
+    const onMainnet: RouteOffer = { ...charge, network: "stellar:pubnet", asset: PUBNET_USDC };
+    const choice = chooseOffer([onMainnet]);
     assert.ok(!choice.ok);
-    assert.match(choice.reason, /stellar:pubnet \(mainnet\).*init writes test networks only in this version/);
+    assert.match(choice.reason, /stellar:pubnet \(mainnet\).*MPP checks pay on test networks only/);
+  });
+
+  it("x402 and MPP on mainnet: the x402 offer, the MPP one left out", () => {
+    const onMainnet: RouteOffer = { ...charge, network: "stellar:pubnet", asset: PUBNET_USDC };
+    const choice = chooseOffer([onMainnet, x402("stellar:pubnet")]);
+    assert.ok(choice.ok);
+    assert.equal(choice.protocol, "x402");
+    assert.deepEqual(choice.left.map((offer) => offer.protocol), ["mpp-charge"]);
   });
 
   it("a network Wasit does not know: not written", () => {

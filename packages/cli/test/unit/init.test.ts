@@ -15,6 +15,8 @@ import { afterEach, beforeEach, describe, it } from "node:test";
 
 import { readConfigFile, resolveRun } from "@wasit-dev/core";
 
+import { Keypair } from "@stellar/stellar-sdk";
+
 import { executeInit, type InitCommandOptions } from "../../src/init-command.js";
 
 /** The example project's config, `dzakwannajmi/x402-example-paywall` `wasit.config.json` at `a77a8b3` (read 2026-11-24). */
@@ -157,13 +159,26 @@ describe("wasit init: what it refuses (exit 2, nothing written)", () => {
     assert.match(stderr, /--operated-by-me\. Nothing was sent and nothing was written\./);
   });
 
-  it("a mainnet network, with the list of test networks it writes", async () => {
-    const stderr = await refused({ url: "http://127.0.0.1:3000/paid", network: "stellar:pubnet" }, /Stellar mainnet/);
-    assert.match(stderr, /stellar:testnet, eip155:84532, eip155:11155111, solana:/);
+  it("a network Wasit does not know, with the list of networks it writes", async () => {
+    const stderr = await refused({ url: "http://127.0.0.1:3000/paid", network: "stellar:futurenet" }, /not on Wasit's list of test networks, nor Stellar mainnet/);
+    assert.match(stderr, /stellar:testnet, eip155:84532, eip155:11155111, solana:.*or stellar:pubnet \(x402 only\)/);
   });
 
-  it("a network Wasit does not know", async () => {
-    await refused({ url: "http://127.0.0.1:3000/paid", network: "stellar:futurenet" }, /not on Wasit's list of test networks/);
+  it("Stellar mainnet without reading the route: written for the read-only checks, no pin, the opt-in explained", async () => {
+    const { code, stdout, stderr } = await init({ url: "https://api.example.com/paid", env: "mainnet", network: "stellar:pubnet" });
+    assert.equal(code, 0, stderr);
+    const config = (await written()) as { environments: Record<string, Record<string, unknown>> };
+    assert.deepEqual(config.environments["mainnet"], { baseUrl: "https://api.example.com", network: "stellar:pubnet", operatedByMe: true });
+    assert.match(stdout, /no pin: on Stellar mainnet init writes a pin only from the route's challenge and your own address/);
+    assert.match(stdout, /init never creates, funds, reads or asks for a mainnet key, and never switches the mainnet opt-in on/);
+    assert.match(stdout, /The payment checks cannot pay on this environment/);
+  });
+
+  it("--pin-pay-to without reading the route", async () => {
+    await refused(
+      { url: "https://api.example.com/paid", env: "mainnet", network: "stellar:pubnet", pinPayTo: Keypair.random().publicKey() },
+      /--pin-pay-to is compared with the receiving address the route advertises: leave out --no-read/,
+    );
   });
 
   it("a URL with credentials, without echoing them", async () => {

@@ -445,7 +445,11 @@ program
   .option("--body-file <file>", "A JSON file with the request body, written into the config as a JSON value (not with GET)")
   .option(
     "--network <id>",
-    "Choose this test network (CAIP-2) among the ones the route offers; with --no-read, the network written (default: stellar:testnet)",
+    "Choose this network (CAIP-2) among the ones the route offers: a test network, or stellar:pubnet (x402 only); with --no-read, the network written (default: stellar:testnet)",
+  )
+  .option(
+    "--pin-pay-to <address>",
+    "Stellar mainnet: your own receiving address (G... or C...). init writes the pin only when it is the one the route advertises",
   )
   .option("--protocol <name>", "Choose this protocol among the ones the route offers: x402, mpp-charge or mpp-channel")
   .option("--no-read", "Do not ask the route anything: write it as x402 from the flags alone")
@@ -476,6 +480,7 @@ Examples:
   $ wasit init --url http://127.0.0.1:3000/api/weather --operated-by-me --setup-keys
   $ wasit init --url http://127.0.0.1:3000/api/chat --method POST --body-file body.json --operated-by-me --start "npm start"
   $ wasit init --url http://127.0.0.1:3000/mpp/chat --operated-by-me --protocol mpp-charge
+  $ wasit init --url https://api.example.com/paid --env mainnet --operated-by-me --pin-pay-to G...
 
 init sends the route one unpaid request (its method and body, and the
 WASIT_HEADER_* headers wasit run sends), follows at most one redirect inside its
@@ -486,8 +491,8 @@ nothing: --no-read writes it from the flags alone, as x402.
 An existing config is added to (one more endpoint), never overwritten: --force
 replaces it. A route the config already has exactly as given, in the same
 environment, is left as it is, so init can run again (to set up its key, say).
-Mainnet is not written in this version, and neither is a header of
-the route: send a credential in a WASIT_HEADER_<NAME> variable. A URL whose query
+A header of the route is not written: send a credential in a WASIT_HEADER_<NAME>
+variable. A URL whose query
 has a parameter named like a credential (api_key, token, sig), given with --url or
 reached by the redirect, is refused. After writing, init prints what it read from
 your service, what you gave, what it filled in by default and what it did not read,
@@ -503,6 +508,15 @@ XLM for test USDC on the public test exchange, then prints a status table. For
 an MPP channel it makes no key: COMMITMENT_SECRET_HEX must be the key the
 channel was opened with. On other test networks it names the variable and the
 faucet. The key setup never changes the exit code.
+
+Stellar mainnet (a route that offers x402 on stellar:pubnet only): init writes the
+environment for the read-only checks and, when the pin can be written, for the
+capped opt-in. It does not copy the receiving address from the route: it asks for
+yours (--pin-pay-to, or a question at a terminal) and writes the pin only when the
+two are the same and the asset is Circle's USDC; when they differ it stops and shows
+both. It never creates, funds, reads or asks for a mainnet key, never switches the
+opt-in on (wasit run --mainnet, for one run), and prints its rules. MPP is never
+written on mainnet.
 Exit codes: 0 the config has the route (written now, or already there as
 given); 2 init refused, and nothing was written.`,
   )
@@ -535,6 +549,7 @@ given); 2 init refused, and nothing was written.`,
           force: opts.force === true,
           read: opts.read !== false,
           ...(typeof opts.setupKeys === "boolean" ? { setupKeys: opts.setupKeys } : {}),
+          ...(opts.pinPayTo === undefined ? {} : { pinPayTo: opts.pinPayTo as string }),
         },
         {
           env: process.env,

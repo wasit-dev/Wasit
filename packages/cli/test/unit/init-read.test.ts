@@ -422,10 +422,15 @@ describe("wasit init: a route that is not a paywall it can read (exit 2, nothing
     await refused({ "/paid": statusRoute(402) }, /answered 402, and init could not read how it asks to be paid:\n {2}The 402 carries no PAYMENT-REQUIRED header/);
   });
 
-  it("mainnet only: not written in this version", async () => {
+  it("MPP on Stellar mainnet only: not written", async () => {
     await refused(
-      { "/paid": x402Route(x402Header([option({ network: "stellar:pubnet", asset: PUBNET_USDC })])) },
-      /asks to be paid on stellar:pubnet \(mainnet\).*init writes test networks only in this version/,
+      {
+        "/paid": (_request, response) => {
+          response.writeHead(402, { "www-authenticate": channelHeader({ amount: "100", channel: CHANNEL, methodDetails: { network: "stellar:pubnet" } }) });
+          response.end();
+        },
+      },
+      /stellar:pubnet \(mainnet\).*MPP checks pay on test networks only/,
     );
   });
 
@@ -471,10 +476,119 @@ describe("wasit init: a route that is not a paywall it can read (exit 2, nothing
   });
 });
 
+describe("wasit init: Stellar mainnet (x402 only; spec C3, C7 #1 and #5)", () => {
+  const mainnetRoute = (overrides: Record<string, unknown> = {}): Route =>
+    x402Route(x402Header([option({ network: "stellar:pubnet", asset: PUBNET_USDC, ...overrides })]));
+  // A made-up value in the mainnet key's variable: it must never be read into a file or a printed line.
+  const CANARY = `S${"A".repeat(55)}`;
+
+  it("writes the pin when your address is the one the route advertises, never touches a key, and explains the opt-in", async () => {
+    const wall = await serve({ "/paid": mainnetRoute() });
+    const { code, stdout, stderr } = await init(
+      { url: `${wall.base}/paid`, env: "mainnet", pinPayTo: PAY_TO, setupKeys: true },
+      { WASIT_MAINNET_PAYER_SECRET: CANARY },
+    );
+    assert.equal(code, 0, stderr);
+    assert.equal(wall.received.length, 1, "one unpaid request, nothing else");
+    const config = await written();
+    assert.deepEqual(config["environments"]["mainnet"], {
+      baseUrl: wall.base,
+      network: "stellar:pubnet",
+      operatedByMe: true,
+      pinned: { payTo: PAY_TO, asset: PUBNET_USDC },
+    });
+    assert.deepEqual(config["endpoints"], [{ name: "paid", protocol: "x402", path: "/paid", method: "GET" }]);
+    const text = `${stdout}\n${stderr}\n${JSON.stringify(config)}`;
+    assert.ok(!text.includes(CANARY), "the mainnet key's value reached a printed line or the file");
+    assert.doesNotMatch(JSON.stringify(config), /WASIT_MAINNET|optin|"mainnet":\s*true/i);
+    assert.ok(stdout.includes(`your receiving address: ${PAY_TO} (--pin-pay-to)`));
+    assert.match(stdout, /the route advertises: payTo .* \(on mainnet init does not copy the receiving address: it compares it with yours\)/);
+    assert.match(stdout, /init never creates, funds, reads or asks for a mainnet key, and never switches the mainnet opt-in on/);
+    assert.match(stdout, /At most \$1\.00 a payment and \$5\.00 a run, in Circle's USDC, to the pinned address only/);
+    assert.match(stdout, /WASIT_MAINNET_PAYER_SECRET exported in your shell for that run, never in \.env/);
+    assert.match(stdout, /your own facilitator receives them/);
+    assert.match(stdout, /key setup: --setup-keys \(init sets up keys on stellar:testnet only\)/);
+    assert.doesNotMatch(stdout, /Test key|Friendbot|STELLAR_PRIVATE_KEY/);
+    assert.ok(!existsSync(path.join(dir, ".env")), "a .env was written");
+  });
+
+  it("asks for your address at a terminal when --pin-pay-to is not given", async () => {
+    const wall = await serve({ "/paid": mainnetRoute() });
+    const asked: string[] = [];
+    const out: string[] = [];
+    const code = await executeInit(
+      { url: `${wall.base}/paid`, env: "mainnet", operatedByMe: true, method: "GET", rejectHeader: [], config: "wasit.config.json", force: false, read: true },
+      {
+        env: {},
+        stdout: (line) => out.push(line),
+        stderr: (line) => out.push(line),
+        cwd: dir,
+        ask: async (question) => {
+          asked.push(question);
+          return question.startsWith("Your own receiving address") ? PAY_TO : "";
+        },
+      },
+    );
+    assert.equal(code, 0, out.join("\n"));
+    assert.ok(asked.some((question) => question.startsWith("Your own receiving address on Stellar mainnet")));
+    assert.ok(out.join("\n").includes(`your receiving address: ${PAY_TO} (your answer)`));
+    assert.deepEqual((await written())["environments"]["mainnet"]["pinned"], { payTo: PAY_TO, asset: PUBNET_USDC });
+  });
+
+  it("stops and shows both addresses when yours is not the one the route advertises", async () => {
+    const wall = await serve({ "/paid": mainnetRoute() });
+    const { code, stdout, stderr } = await init({ url: `${wall.base}/paid`, env: "mainnet", pinPayTo: OTHER_PAY_TO });
+    assert.equal(code, 2, stdout);
+    assert.ok(stderr.includes(`advertises the receiving address ${PAY_TO}, and your own is ${OTHER_PAY_TO}`));
+    assert.match(stderr, /Nothing was written\.$/);
+    assert.ok(!existsSync(configFile()));
+  });
+
+  it("without a terminal, needs --pin-pay-to", async () => {
+    const wall = await serve({ "/paid": mainnetRoute() });
+    const { code, stderr } = await init({ url: `${wall.base}/paid`, env: "mainnet" });
+    assert.equal(code, 2);
+    assert.match(stderr, /give your own receiving address with --pin-pay-to <G\.\.\. or C\.\.\.>/);
+    assert.ok(!existsSync(configFile()));
+  });
+
+  it("refuses an address that is not a Stellar address", async () => {
+    const wall = await serve({ "/paid": mainnetRoute() });
+    const { code, stderr } = await init({ url: `${wall.base}/paid`, env: "mainnet", pinPayTo: "0x000000000000000000000000000000000000dEaD" });
+    assert.equal(code, 2);
+    assert.match(stderr, /is not a Stellar address \(G\.\.\. or C\.\.\.\)/);
+    assert.ok(!existsSync(configFile()));
+  });
+
+  it("another asset than Circle's USDC: written for the read-only checks only, without a pin", async () => {
+    const wall = await serve({ "/paid": mainnetRoute({ asset: TESTNET_USDC }) });
+    const { code, stdout, stderr } = await init({ url: `${wall.base}/paid`, env: "mainnet", pinPayTo: PAY_TO });
+    assert.equal(code, 0, stderr);
+    assert.equal((await written())["environments"]["mainnet"]["pinned"], undefined);
+    assert.match(stdout, /no pin: the route asks for the asset .*, and the mainnet opt-in pays only Circle's USDC/);
+    assert.match(stdout, /The payment checks cannot pay on this environment/);
+  });
+
+  it("--pin-pay-to on a route that is not on mainnet", async () => {
+    const wall = await serve({ "/paid": x402Route(x402Header([option()])) });
+    const { code, stderr } = await init({ url: `${wall.base}/paid`, pinPayTo: PAY_TO });
+    assert.equal(code, 2);
+    assert.match(stderr, /--pin-pay-to is for a route on Stellar mainnet, and this route is written on stellar:testnet/);
+    assert.ok(!existsSync(configFile()));
+  });
+
+  it("a test network beside mainnet is still chosen first, and no address is asked for", async () => {
+    const wall = await serve({ "/paid": x402Route(x402Header([option({ network: "stellar:pubnet", asset: PUBNET_USDC }), option()])) });
+    const { code, stderr } = await init({ url: `${wall.base}/paid` });
+    assert.equal(code, 0, stderr);
+    assert.equal((await written())["environments"]["local"]["network"], "stellar:testnet");
+  });
+});
+
 describe("wasit init: nothing is sent before every flag is checked", () => {
   const cases: Array<[string, Partial<InitCommandOptions>]> = [
     ["not operated by me", { operatedByMe: false }],
-    ["a mainnet --network", { network: "stellar:pubnet" }],
+    ["an unknown --network", { network: "eip155:1" }],
     ["an unknown --protocol", { protocol: "lightning" }],
     ["a bad --name", { name: "-x" }],
     ["--ready-url without --start", { readyUrl: "http://127.0.0.1:1/" }],

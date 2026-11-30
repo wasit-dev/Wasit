@@ -336,8 +336,16 @@ export type OfferChoice =
       readonly offers: readonly RouteOffer[];
       /** The other offers, not written. */
       readonly left: readonly RouteOffer[];
-      /** x402 and MPP charge: the receiving address and asset, when the offers agree on one of each. */
+      /** x402 and MPP charge: the receiving address and asset, when the offers agree on one of each. Never on mainnet. */
       readonly pin?: PinConfig;
+      /**
+       * Stellar mainnet (x402 only): the route's offers are on `stellar:pubnet`. Their receiving address and asset
+       * are in `advertised`, never in `pin`: on mainnet init writes a pin only once the builder's own address equals
+       * the advertised one (spec C7 #1, D-021).
+       */
+      readonly mainnet?: true;
+      /** Mainnet: the receiving address and asset the offers advertise, when they agree on one of each. */
+      readonly advertised?: PinConfig;
       /** Why there is no pin, when there could have been one. */
       readonly noPin?: string;
       /** MPP channel: the channel contract. */
@@ -388,12 +396,35 @@ export function chooseOffer(offers: readonly RouteOffer[], wanted: OfferWanted =
     };
   }
   if (testWays.length === 0) {
-    const mainnet = matching.every((offer) => networkClass(offer.network) === "mainnet-optin");
+    const onMainnet = matching.filter((offer) => networkClass(offer.network) === "mainnet-optin");
+    if (onMainnet.length === 0) {
+      return {
+        ok: false,
+        reason: `The route asks to be paid on ${ways(matching).join("; ")}, and none is a test network Wasit knows (${testNetworks()}).`,
+      };
+    }
+    // Stellar mainnet: x402 only. MPP pays on test networks only, so an MPP offer there is not written.
+    const x402 = onMainnet.filter((offer) => offer.protocol === "x402");
+    if (x402.length === 0) {
+      return {
+        ok: false,
+        reason:
+          `The route asks to be paid on stellar:pubnet (mainnet) with ${ways(onMainnet).join("; ")}. Wasit's MPP checks ` +
+          `pay on test networks only, so init does not write it.`,
+      };
+    }
+    const network = x402[0]!.network;
+    const chosen = x402.filter((offer) => offer.network === network);
+    const read = pinOf(chosen, network);
     return {
-      ok: false,
-      reason: mainnet
-        ? `The route asks to be paid on stellar:pubnet (mainnet): ${ways(matching).join("; ")}. init writes test networks only in this version.`
-        : `The route asks to be paid on ${ways(matching).join("; ")}, and none is a test network Wasit knows (${testNetworks()}).`,
+      ok: true,
+      protocol: "x402",
+      network,
+      offers: chosen,
+      left: offers.filter((offer) => !chosen.includes(offer)),
+      mainnet: true,
+      ...(read.pin === undefined ? {} : { advertised: read.pin }),
+      ...(read.noPin === undefined ? {} : { noPin: read.noPin }),
     };
   }
 
@@ -417,23 +448,28 @@ export function chooseOffer(offers: readonly RouteOffer[], wanted: OfferWanted =
     return { ...base, channel };
   }
 
+  const read = pinOf(chosen, first.network);
+  return read.pin === undefined ? { ...base, noPin: read.noPin! } : { ...base, pin: read.pin };
+}
+
+/** The receiving address and asset the offers agree on, or why there is none (the same rules on every network). */
+function pinOf(chosen: readonly RouteOffer[], network: string): { readonly pin?: PinConfig; readonly noPin?: string } {
   const payTos = [...new Set(chosen.map((offer) => offer.payTo))];
   const assets = [...new Set(chosen.map((offer) => offer.asset))];
   const payTo = payTos[0];
   const asset = assets[0];
   if (payTos.length > 1 || assets.length > 1) {
-    return { ...base, noPin: `the route offers more than one receiving address or asset on ${brief(first.network)}` };
+    return { noPin: `the route offers more than one receiving address or asset on ${brief(network)}` };
   }
   if (payTo === undefined || asset === undefined || !PIN_ADDRESS.test(payTo) || !PIN_ADDRESS.test(asset)) {
-    return { ...base, noPin: "the challenge's receiving address or asset is missing or is not an address" };
+    return { noPin: "the challenge's receiving address or asset is missing or is not an address" };
   }
   if (STELLAR_SECRET_SHAPE.test(payTo) || STELLAR_SECRET_SHAPE.test(asset)) {
     return {
-      ...base,
       noPin:
         "the challenge's receiving address or asset is shaped like a Stellar secret key, so init does not write it " +
         "(if it is a real key, the service is giving it away: rotate it)",
     };
   }
-  return { ...base, pin: { payTo, asset } };
+  return { pin: { payTo, asset } };
 }

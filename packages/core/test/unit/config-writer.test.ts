@@ -13,6 +13,10 @@ import { describe, it } from "node:test";
 
 import { parseConfig, validateConfig } from "../../src/config.js";
 import { ConfigWriteError, writeConfigText, type ConfigWriteInput } from "../../src/config-writer.js";
+import { MAINNET_USDC, assertMainnetPin } from "../../src/guard/mainnet-plan.js";
+
+/** A well-formed Stellar account address, the payee of the mainnet environments below. */
+const MAINNET_PAYEE = "GDVEU3DD4KOFECV66VIHWEZOYX4ZKR3WV27L464SIIPOU2IUI3JCZA57";
 
 /** The example project's config, `dzakwannajmi/x402-example-paywall` `wasit.config.json` at `a77a8b3` (read 2026-11-24). */
 const EXAMPLE = {
@@ -56,6 +60,30 @@ function refusal(run: () => unknown): ConfigWriteError {
   }
   assert.fail("expected the writer to refuse");
 }
+
+describe("writeConfigText: Stellar mainnet", () => {
+  it("writes an x402 environment on stellar:pubnet, pinned to Circle's USDC, that the loader and the mainnet pin rules accept", () => {
+    const input: ConfigWriteInput = {
+      environment: { name: "mainnet", baseUrl: "https://api.example.com", network: "stellar:pubnet", operatedByMe: true, pinned: { payTo: MAINNET_PAYEE, asset: MAINNET_USDC.asset } },
+      endpoints: [{ name: "paid", protocol: "x402", path: "/paid", method: "GET" }],
+    };
+    const result = writeConfigText(input);
+    const written = parseConfig(result.text);
+    assert.equal(written.environments["mainnet"]?.network, "stellar:pubnet");
+    assert.deepEqual(written.environments["mainnet"]?.pinned, { payTo: MAINNET_PAYEE, asset: MAINNET_USDC.asset });
+    assertMainnetPin(written.environments["mainnet"]?.pinned, undefined);
+    assert.doesNotMatch(result.text, /mainnet":\s*true|optin|WASIT_MAINNET/i, "the opt-in and its key are never in the file");
+  });
+
+  it("writes a mainnet environment without a pin, for the read-only checks", () => {
+    const input: ConfigWriteInput = {
+      environment: { name: "mainnet", baseUrl: "https://api.example.com", network: "stellar:pubnet", operatedByMe: true },
+      endpoints: [{ name: "paid", protocol: "x402", path: "/paid", method: "GET" }],
+    };
+    const written = parseConfig(writeConfigText(input).text);
+    assert.equal(written.environments["mainnet"]?.pinned, undefined);
+  });
+});
 
 describe("writeConfigText: a new file", () => {
   it("writes the example project's config from the same answers, in a fixed key order, ending in one line break", () => {
@@ -112,13 +140,19 @@ describe("writeConfigText: what it refuses, writing nothing", () => {
     }
   });
 
-  it("Stellar mainnet, and a network that is not on Wasit's list", () => {
-    const pubnet = { ...EXAMPLE_INPUT, environment: { ...EXAMPLE_INPUT.environment, network: "stellar:pubnet" } };
-    assert.match(refusal(() => writeConfigText(pubnet)).message, /is Stellar mainnet: init writes test networks only/);
+  it("a network that is not on Wasit's list (Stellar mainnet is written: see below)", () => {
     for (const network of ["eip155:1", "stellar:futurenet", "not a network"]) {
       const other = { ...EXAMPLE_INPUT, environment: { ...EXAMPLE_INPUT.environment, network } };
-      assert.match(refusal(() => writeConfigText(other)).message, /not on Wasit's list of test networks/);
+      assert.match(refusal(() => writeConfigText(other)).message, /not on Wasit's list of test networks, nor Stellar mainnet/);
     }
+  });
+
+  it("Stellar mainnet pinned to another asset than Circle's USDC, or with an MPP endpoint", () => {
+    const base = { ...EXAMPLE_INPUT.environment, network: "stellar:pubnet" };
+    const otherAsset = { ...EXAMPLE_INPUT, environment: { ...base, pinned: { payTo: MAINNET_PAYEE, asset: "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA" } } };
+    assert.match(refusal(() => writeConfigText(otherAsset)).message, /pinned to Circle's USDC only/);
+    const withMpp = { ...EXAMPLE_INPUT, environment: base, endpoints: [CHAT] };
+    assert.match(refusal(() => writeConfigText(withMpp)).message, /MPP endpoint.*test networks only/);
   });
 
   it("no endpoint, and an endpoint name given twice", () => {
