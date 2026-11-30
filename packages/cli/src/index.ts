@@ -19,6 +19,7 @@ import { executeCiReport } from "./ci-report-command.js";
 import { note, report } from "./output.js";
 import { liveX402Test } from "./test-live.js";
 import { colorDepth, colorEnabled, lineWidth, styler } from "./style.js";
+import { runDemo } from "./demo.js";
 import { finish } from "./exit.js";
 import { executeRun } from "./run.js";
 import { DEFAULT_CONFIG_FILE, executeInit } from "./init-command.js";
@@ -115,6 +116,8 @@ Full check catalogue (every check ID, spec reference, pass criteria):
 program.hook("preAction", (_program, action) => {
   const name = action.name();
   if (name === "ci-report") return;
+  // The demo reads no key and no project: it must not read a `.env` either.
+  if (name === "demo") return;
   if (name === "run" && (inCi(process.env) || action.opts()["mainnet"] === true)) return;
   loadDotenv();
 });
@@ -668,6 +671,31 @@ Examples:
       console.log("  Nothing is settled or forwarded; no funds move. Ctrl+C to stop.\n");
     });
     process.on("SIGINT", () => server.close(() => process.exit(0)));
+  });
+
+program
+  .command("demo")
+  .description("See what Wasit's checks say, against paywalls that ship with it. No wallet, key or project needed")
+  .addHelpText(
+    "after",
+    `
+Starts three small paywalls on this machine (one conformant, one with a challenge
+header that cannot be decoded, one that sends x402 version 1), runs Wasit's read-only
+x402 checks (X402-01 to X402-05) against each, prints the results as wasit test
+does, and stops. Nothing is paid or signed, no .env or project is read, and nothing
+leaves this machine. Always exits 0: the demo is not a verdict on anything.
+
+The checks that pay (X402-06 to X402-11) need a payer key and a service of yours:
+wasit init --url <your paid route> --operated-by-me, then wasit run.`,
+  )
+  .action(async () => {
+    await runDemo({
+      out: (line) => console.log(line),
+      report: (results) => {
+        report(results, false, terminalStyle(false));
+      },
+    });
+    finish(0);
   });
 
 program
