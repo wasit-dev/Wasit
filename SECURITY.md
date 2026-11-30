@@ -156,8 +156,16 @@ invoke a tool it cannot see.
 Wasit signs with keys you supply. It needs them to do its job, and it does the
 minimum with them.
 
-- **Keys are read from the process environment only.** Never from a command
-  argument, never from a config file committed to a repository.
+- **Keys are read from environment variables.** Never from a config file:
+  `wasit.config.json` is committed and the loader refuses a secret in it.
+  `wasit run`, the Action and the MCP server take keys from the environment
+  only. The older commands `wasit test`, `wasit mpp-charge` and
+  `wasit mpp-channel` also accept `--payer-key` and `--commitment-key`; a key
+  on a command line stays in your shell history and is visible in the process
+  list, so prefer the environment variable. The CLI loads a `.env` file from the
+  folder it runs in into its environment, except `wasit run` in CI and with
+  `--mainnet` (whose key comes from `WASIT_MAINNET_PAYER_SECRET` in the shell
+  only) and `wasit ci-report`.
 - **Keys are never accepted as MCP tool arguments.** Every tool reads what it
   needs from the server's own environment, so an agent never handles a key and
   a key can never end up in a conversation transcript. A missing key returns an
@@ -170,6 +178,39 @@ minimum with them.
 
 Use a dedicated testnet account with only as much balance as the run needs. Do
 not reuse a key that has any other purpose.
+
+## Install-time guarantees
+
+What installing and starting Wasit does, as of `0.8.0-beta.3` (npm tag `beta`),
+each with how it was checked. They are statements about what these packages
+do, not promises about a later version: the section changes when the facts do.
+
+- **No install scripts.** `@wasit-dev/core`, `@wasit-dev/cli` and
+  `@wasit-dev/server` declare no `preinstall`, `install` or `postinstall`
+  script, and neither does any package they pull in. Checked on 2026-11-30 on a
+  clean `npm install @wasit-dev/cli@beta @wasit-dev/server@beta` (287 packages):
+  a walk of the installed tree found none, and no package marked for a native build (gypfile). The only
+  hook of the three packages is `prepack` in `@wasit-dev/server`, which copies
+  `docs/CHECKS.md` when the maintainer builds the package, not when you
+  install it.
+- **No telemetry.** Wasit's code has no analytics, tracking or crash reporting
+  (a search of the published code for the usual names found none, 2026-11-30)
+  and sends nothing to us. It contacts the service you point it at; the chain
+  endpoints its checks read (the public ones of the test networks by default,
+  the RPC you set on mainnet); and, for the key setup of `wasit init` and
+  `wasit wallet` on Stellar testnet, Friendbot and Horizon. The x402 client's
+  payments go to the facilitator of the service you test.
+- **Secrets come from the environment.** See Key handling above for the exact
+  rule, including the `--payer-key` flags and the `.env` file the CLI loads.
+  Keys are never accepted as MCP tool arguments, and `wasit init` never writes a
+  secret into the config or prints one.
+- **The destructive tool is behind an explicit opt-in.** `MPP-13` needs two
+  things and has its own MCP tool, registered only when the opt-in is present
+  at start (Destructive checks above).
+- **The mainnet opt-in is off by default and capped.** It needs a switch set for
+  one run, never a config value or an MCP tool argument; it signs at most $1.00 a
+  payment and $5.00 a run, with the builder's own dedicated key in
+  `WASIT_MAINNET_PAYER_SECRET` (Mainnet opt-in above).
 
 ## Reporting and disclosure
 

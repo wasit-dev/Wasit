@@ -166,6 +166,7 @@ export const DOCS_NAV: DocNavEntry[] = [
       { title: "Checks that spend money", slug: ["security", "spend-money"] },
       { title: "Destructive checks", slug: ["security", "destructive-checks"] },
       { title: "Key handling", slug: ["security", "key-handling"] },
+      { title: "Install-time guarantees", slug: ["security", "install-guarantees"] },
       { title: "Reporting and disclosure", slug: ["security", "disclosure"] },
       { title: "Known advisories in a clean install", slug: ["security", "known-advisories"] },
       { title: "Supported versions", slug: ["security", "supported-versions"] },
