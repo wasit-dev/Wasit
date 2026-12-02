@@ -185,7 +185,7 @@ export default function Home() {
         <div className="lp-cta-wrap lp-pad">
           <div className="lp-cta" data-rv="zoom">
             <div aria-hidden="true" className="lp-cta-bg" />
-            <Silk className="lp-silk lp-silk-cta" />
+            <Silk className="lp-silk lp-silk-cta" dark />
             <div aria-hidden="true" className="lp-cta-veil" />
             <div className="lp-cta-in">
               <h2 className="serif">Run your first check today</h2>

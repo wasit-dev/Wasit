@@ -12,7 +12,7 @@ import { useEffect, useRef } from "react";
 const VERT = `attribute vec2 p;varying vec2 vUv;void main(){vUv=p*.5+.5;gl_Position=vec4(p,0.,1.);}`;
 const FRAG = `precision mediump float;
 varying vec2 vUv;
-uniform float uTime,uAspect,uGlow,uNoise;
+uniform float uTime,uAspect,uGlow,uNoise,uLight;
 uniform vec3 uColor;
 uniform vec2 uMouse;
 float noise(vec2 t){float G=2.71828;vec2 r=G*sin(G*t);return fract(r.x*r.y*(1.+t.x));}
@@ -25,7 +25,18 @@ void main(){
   float pat=.6+.4*sin(5.*(tex.x+tex.y+cos(3.*tex.x+5.*tex.y)+.02*t)+sin(20.*(tex.x+tex.y-.1*t)));
   float sheen=pow(max(pat,0.),6.)*.5;
   vec3 c=uColor*pow(pat,2.2)+vec3(.55,.75,1.)*sheen*.3+uColor*uGlow*.3;
-  c-=rnd/15.*uNoise;
+  if(uLight>.5){
+    // Light theme: the same folds, shaded from deep blue (shadow) through
+    // bright blue to white (highlight), so the satin keeps its detail.
+    float t=smoothstep(.2,1.,pat);
+    vec3 deep=vec3(.08,.38,.92),mid=vec3(.42,.72,1.),hi=vec3(.97,.985,1.);
+    c=mix(deep,mid,smoothstep(0.,.5,t));
+    c=mix(c,hi,smoothstep(.45,.98,t));
+    c+=vec3(.5,.7,1.)*sheen*.12;
+    c-=rnd/15.*uNoise*.55;
+  } else {
+    c-=rnd/15.*uNoise;
+  }
   gl_FragColor=vec4(clamp(c,0.,1.),1.);
 }`;
 
@@ -34,7 +45,7 @@ function hex(h: string): [number, number, number] {
   return [(n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
 }
 
-export function Silk({ className, color = "#2a8dff", glow = 0.35, speed = 0.9 }: { className?: string; color?: string; glow?: number; speed?: number }) {
+export function Silk({ className, color = "#2a8dff", glow = 0.35, speed = 0.9, dark = false }: { className?: string; color?: string; glow?: number; speed?: number; dark?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -65,6 +76,12 @@ export function Silk({ className, color = "#2a8dff", glow = 0.35, speed = 0.9 }:
     gl.uniform3fv(U("uColor"), hex(color));
     gl.uniform1f(U("uGlow"), glow);
     gl.uniform1f(U("uNoise"), 3.4);
+    // Follows the page theme (a dark-only surface passes `dark`).
+    const root = document.documentElement;
+    const setLight = () => gl.uniform1f(U("uLight"), !dark && root.dataset.lpTheme === "light" ? 1 : 0);
+    setLight();
+    const mo = new MutationObserver(setLight);
+    mo.observe(root, { attributes: true, attributeFilter: ["data-lp-theme"] });
     const mouse = { x: -1, y: -1 };
 
     const resize = () => {
@@ -111,11 +128,12 @@ export function Silk({ className, color = "#2a8dff", glow = 0.35, speed = 0.9 }:
 
     return () => {
       cancelAnimationFrame(raf);
+      mo.disconnect();
       ro.disconnect();
       io.disconnect();
       window.removeEventListener("pointermove", onMove);
     };
-  }, [color, glow, speed]);
+  }, [color, glow, speed, dark]);
 
   return <canvas ref={ref} className={className} aria-hidden="true" style={{ opacity: 0, transition: "opacity 1.2s ease" }} />;
 }

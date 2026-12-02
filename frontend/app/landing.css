@@ -292,9 +292,8 @@ html[data-rv="on"] .lp [data-rv].is-in { opacity: 1; transform: none; filter: no
 /* Light theme: the silk itself is made pale (inverted, hue kept) and softly
    blurred, so it melts into the white page; the hero text turns dark.
    The call to action keeps its dark card. */
-html[data-lp-theme="light"] .lp .lp-top .lp-silk { inset: -16px; width: calc(100% + 32px); height: calc(100% + 32px); filter: invert(1) hue-rotate(180deg) saturate(1.5) contrast(1.2) brightness(0.98) blur(4px); }
 html[data-lp-theme="light"] .lp .lp-top .lp-hero-bg { background: none; }
-html[data-lp-theme="light"] .lp .lp-hero-veil { background: linear-gradient(90deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0.12) 45%, rgba(255,255,255,0) 70%); }
+html[data-lp-theme="light"] .lp .lp-hero-veil { background: linear-gradient(90deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0.14) 42%, rgba(255,255,255,0) 66%); }
 html[data-lp-theme="light"] .lp .lp-hero-art { -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%); mask-image: linear-gradient(to bottom, #000 82%, transparent 100%); }
 html[data-lp-theme="light"] .lp .lp-nav { color: var(--fg); }
 html[data-lp-theme="light"] .lp .lp-nav-links { color: rgba(0,0,0,0.78); }
@@ -339,4 +338,4 @@ html[data-lp-theme="light"] .lp .lp-star { color: #111; }
 
 /* Light theme grain: the shader's own noise is blurred away by the pale
    filter, so the grain is a separate speckle layer on top. */
-html[data-lp-theme="light"] .lp .lp-hero-art::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.55; mix-blend-mode: multiply; background-size: 220px 220px; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.05  0 0 0 0 0.2  0 0 0 0 0.5  0 0 0 1.6 -0.55'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"); }
+html[data-lp-theme="light"] .lp .lp-hero-art::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.35; mix-blend-mode: multiply; background-size: 220px 220px; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.05  0 0 0 0 0.2  0 0 0 0 0.5  0 0 0 1.6 -0.55'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"); }
