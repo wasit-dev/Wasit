@@ -20,9 +20,9 @@ export function DocsNav() {
         </svg>
       </Link>
       <Link href="/docs/overview/wasit" aria-label="Docs" className="dx-pill">
-        <svg width="62" height="30" viewBox="0 0 62 30" role="img" aria-label="Docs">
-          <rect className="dx-pill-bg" width="62" height="30" rx="15" />
-          <text className="dx-pill-tx" x="31" y="20.2" textAnchor="middle">Docs</text>
+        <svg width="60" height="26" viewBox="0 0 60 26" role="img" aria-label="Docs">
+          <rect className="dx-pill-bg" width="60" height="26" rx="7" />
+          <text className="dx-pill-tx" x="30" y="18.3" textAnchor="middle">DOCS</text>
         </svg>
       </Link>
       <span className="dx-sp" />

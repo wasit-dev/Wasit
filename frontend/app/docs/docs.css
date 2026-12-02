@@ -676,7 +676,7 @@ html[data-lp-theme="light"] body:has(.dx) { background: #fff; }
 .dx-logo { display: block; line-height: 0; color: var(--fg); }
 .dx-pill { display: inline-flex; line-height: 0; }
 .dx-pill-bg { fill: var(--fg); }
-.dx-pill-tx { fill: var(--bg); font-family: var(--font-inter), system-ui, sans-serif; font-size: 15px; font-weight: 600; }
+.dx-pill-tx { fill: var(--bg); font-family: var(--font-inter), system-ui, sans-serif; font-size: 14px; font-weight: 800; letter-spacing: 0.01em; }
 .dx-sp { margin-left: auto; }
 .dx .nav-search { display: flex; align-items: center; gap: 10px; width: 300px; height: 42px; padding: 0 10px 0 14px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--muted); font-family: inherit; font-size: 15px; cursor: pointer; }
 .dx .nav-search:hover { color: var(--fg); background: var(--surface); }
