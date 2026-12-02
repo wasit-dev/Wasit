@@ -13,7 +13,7 @@ export function DocsNav() {
   return (
     <header className="dx-top">
       <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
-      <span aria-hidden="true" dangerouslySetInnerHTML={{ __html: LOGO_SPRITE }} />
+      <span aria-hidden="true" className="dx-sprite" dangerouslySetInnerHTML={{ __html: LOGO_SPRITE }} />
       <Link href="/" aria-label="Wasit Labs, home" className="dx-logo">
         <svg width="114" height="38" viewBox="0 0 336 112" role="img" aria-label="Wasit Labs">
           <use href="#wl-logo" />
