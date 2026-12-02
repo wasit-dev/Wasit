@@ -336,3 +336,7 @@ html[data-lp-theme="light"] .lp .lp-star { color: #111; }
 .lp-who-item[aria-pressed="true"] .lp-who-desc { animation: lp-desc 0.9s var(--ease) both; }
 @keyframes lp-desc { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .lp .lp-line-in { transform: none; opacity: 1; transition: none; } .lp-who-item[aria-pressed="true"] .lp-who-desc { animation: none; } }
+
+/* Light theme grain: the shader's own noise is blurred away by the pale
+   filter, so the grain is a separate speckle layer on top. */
+html[data-lp-theme="light"] .lp .lp-hero-art::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.55; mix-blend-mode: multiply; background-size: 220px 220px; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.05  0 0 0 0 0.2  0 0 0 0 0.5  0 0 0 1.6 -0.55'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"); }
