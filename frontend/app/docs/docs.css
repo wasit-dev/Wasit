@@ -736,3 +736,13 @@ html[data-lp-theme="light"] body:has(.dx) { background: #fff; }
 .dx .doc-code-lang { text-transform: none; font-family: var(--font-inter), sans-serif; font-size: 13px; letter-spacing: 0; color: var(--dim); }
 .dx .doc-code pre { font-size: 14px; line-height: 1.75; padding: 20px 22px; }
 .dx .typeset-docs :not(pre) > code { font-size: 0.9em; padding: 2px 7px; }
+
+/* Legal pages in the same shell. */
+.dx-legal { max-width: 1100px; margin: 0 auto; padding: 48px clamp(20px, 4vw, 40px) 88px; }
+.dx-legal-row { display: flex; align-items: flex-start; justify-content: center; gap: 56px; }
+.dx-legal-row article { width: 100%; max-width: 70ch; min-width: 0; }
+.dx .legal-toc { position: sticky; top: calc(var(--nav-h) + 24px); width: 220px; flex-shrink: 0; padding-top: 12px; }
+@media (max-width: 1000px) { .dx .legal-toc { display: none; } }
+.lp-footer-flat { padding-top: 64px; }
+.dx .typeset-docs :is(h1, h2, h3) { text-transform: none; }
+.dx .legal-typeset h1 { margin-top: 0; }
