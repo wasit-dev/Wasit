@@ -681,7 +681,7 @@ html[data-lp-theme="light"] body:has(.dx) { background: #fff; }
 .dx .nav-search svg { width: 18px; height: 18px; flex: none; }
 .dx .nav-search span { flex: 1; text-align: left; }
 .dx .nav-search kbd { font-family: inherit; font-size: 12px; font-weight: 500; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--border-strong); color: var(--fg); background: transparent; }
-.dx .lp-icon-btn { width: 42px; height: 42px; background: transparent; border: 1px solid var(--border-strong); color: var(--fg); }
+.dx .lp-icon-btn { width: 42px; height: 42px; border-radius: 10px; background: transparent; border: 1px solid var(--border-strong); color: var(--fg); }
 .dx .lp-icon-btn:hover { background: var(--surface); }
 @media (max-width: 900px) {
   .dx-top { gap: 14px; }
