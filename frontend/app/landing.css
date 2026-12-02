@@ -344,10 +344,12 @@ html[data-lp-theme="light"] .lp .lp-hero-art::after { content: ""; position: abs
 
 /* Magic Bento hover (see components/landing/Bento.tsx): blue spotlight and border glow
    follow the pointer, particles drift while hovering, click ripples. */
-.lp .lp-card, .lp .lp-dev-card { --mx: 50%; --my: 50%; --gi: 0; position: relative; overflow: hidden; isolation: isolate; transition: border-color 0.3s ease, box-shadow 0.3s ease; }
-.lp .lp-card:hover, .lp .lp-dev-card:hover { border-color: rgba(var(--bento), 0.45); box-shadow: 0 0 40px -12px rgba(var(--bento), 0.45); }
-.lp .lp-card::before, .lp .lp-dev-card::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit; opacity: var(--gi); transition: opacity 0.35s ease; background: radial-gradient(420px circle at var(--mx) var(--my), rgba(var(--bento), 0.16), transparent 62%); }
-.lp .lp-card::after, .lp .lp-dev-card::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit; padding: 1.5px; opacity: var(--gi); transition: opacity 0.35s ease; background: radial-gradient(300px circle at var(--mx) var(--my), rgba(var(--bento), 1), rgba(var(--bento), 0.25) 45%, transparent 70%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.lp .lp-dev-card { --mx: 50%; --my: 50%; --gi: 0; position: relative; overflow: hidden; isolation: isolate; transition: border-color 0.3s ease, box-shadow 0.3s ease; }
+.lp .lp-dev-card:hover { border-color: rgba(var(--bento), 0.45); box-shadow: 0 0 40px -12px rgba(var(--bento), 0.45); }
+.lp .lp-dev-card::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit; opacity: var(--gi); transition: opacity 0.35s ease; background: radial-gradient(420px circle at var(--mx) var(--my), rgba(var(--bento), 0.16), transparent 62%); }
+.lp .lp-dev-card::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit; padding: 1.5px; opacity: var(--gi); transition: opacity 0.35s ease; background: radial-gradient(300px circle at var(--mx) var(--my), rgba(var(--bento), 1), rgba(var(--bento), 0.25) 45%, transparent 70%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
 .lp-bento-p { position: absolute; z-index: 2; pointer-events: none; border-radius: 50%; background: rgb(var(--bento)); box-shadow: 0 0 8px 1px rgba(var(--bento), 0.8); opacity: 0; }
 .lp-bento-rip { position: absolute; z-index: 2; pointer-events: none; border-radius: 50%; background: radial-gradient(circle, rgba(var(--bento), 0.35) 0%, rgba(var(--bento), 0.15) 40%, transparent 70%); }
-@media (prefers-reduced-motion: reduce) { .lp .lp-card::before, .lp .lp-card::after, .lp .lp-dev-card::before, .lp .lp-dev-card::after { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .lp .lp-dev-card::before, .lp .lp-dev-card::after { transition: none; } }
+/* The illustrations' own halo is gone from the developer cards: the bento hover is their glow now. */
+.lp .lp-dev-art .gl, .lp .lp-dev-art .gl2 { display: none; }

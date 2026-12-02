@@ -12,7 +12,7 @@ import { useEffect } from "react";
  *
  * Skipped for reduced motion and for touch-only devices.
  */
-const SELECTOR = ".lp-card, .lp-dev-card";
+const SELECTOR = ".lp-dev-card";
 const PARTICLES = 12;
 
 export function Bento() {
