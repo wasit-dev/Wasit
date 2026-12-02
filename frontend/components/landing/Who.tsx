@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ART_AGENT, ART_PR, ART_X402 } from "./art";
 
 const ITEMS = [
@@ -17,11 +17,62 @@ const ITEMS = [
  */
 export function Who() {
   const [rot, setRot] = useState(0);
+  const [pinned, setPinned] = useState(false);
+  const track = useRef<HTMLDivElement>(null);
   const sel = ((rot % 3) + 3) % 3;
-  const pick = (n: number) => setRot(rot + (((n - sel + 4) % 3) - 1));
   const base = ((rot % 6) + 6) % 6;
 
+  // Wide screens without reduced motion: the section is pinned and the
+  // prism follows the scroll, one item per third of the track, so the
+  // page does not move on until the last item has been shown.
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 900px) and (prefers-reduced-motion: no-preference)");
+    const apply = () => setPinned(mq.matches);
+    apply();
+    mq.addEventListener("change", apply);
+    return () => mq.removeEventListener("change", apply);
+  }, []);
+
+  useEffect(() => {
+    if (!pinned) return;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const el = track.current;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const span = Math.max(1, r.height - window.innerHeight);
+      const p = Math.min(1, Math.max(0, -r.top / span));
+      setRot(Math.min(ITEMS.length - 1, Math.floor(p * ITEMS.length)));
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [pinned]);
+
+  const pick = (n: number) => {
+    const el = track.current;
+    if (pinned && el) {
+      const top = el.getBoundingClientRect().top + window.scrollY;
+      const span = el.offsetHeight - window.innerHeight;
+      window.scrollTo({ top: top + (n / ITEMS.length + 0.01) * span, behavior: "smooth" });
+    } else {
+      setRot(rot + (((n - sel + 4) % 3) - 1));
+    }
+  };
+
   return (
+    <div ref={track} className={pinned ? "lp-who-track" : undefined}>
+    <div className={pinned ? "lp-who-sticky" : undefined}>
+    <p className="lp-eyebrow" data-rv="fade">Who we build for</p>
     <div className="lp-who">
       <div className="lp-who-text">
         <h2 className="serif" data-rv="rise">Built for the people building what&rsquo;s next.</h2>
@@ -58,6 +109,8 @@ export function Who() {
           </div>
         </div>
       </div>
+    </div>
+    </div>
     </div>
   );
 }

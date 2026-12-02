@@ -98,7 +98,6 @@ export default function Home() {
         </section>
 
         <section id="about" className="lp-section lp-pad">
-          <p className="lp-eyebrow" data-rv="fade">Who we build for</p>
           <Who />
         </section>
 
