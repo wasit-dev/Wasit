@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Effects } from "@/components/landing/Effects";
 import { Networks } from "@/components/landing/Networks";
 import { THEME_SCRIPT, ThemeToggle } from "@/components/landing/ThemeToggle";
+import { Silk } from "@/components/landing/Silk";
 import { Who } from "@/components/landing/Who";
 import { ART_ACTIONS, ART_CLI, ART_MCP, ART_PRODUCT, LOGO_SPRITE } from "@/components/landing/art";
 import { DocsSearch } from "@/components/DocsSearch";
@@ -63,6 +64,7 @@ export default function Home() {
       <div className="lp" id="top">
         <div aria-hidden="true" dangerouslySetInnerHTML={{ __html: LOGO_SPRITE }} />
         <div aria-hidden="true" className="lp-hero-bg" />
+        <Silk className="lp-silk" />
         <div aria-hidden="true" className="lp-hero-veil" />
 
         <header className="lp-nav lp-pad">
@@ -176,6 +178,7 @@ export default function Home() {
         <div className="lp-cta-wrap lp-pad">
           <div className="lp-cta" data-rv="zoom">
             <div aria-hidden="true" className="lp-cta-bg" />
+            <Silk className="lp-silk lp-silk-cta" />
             <div aria-hidden="true" className="lp-cta-veil" />
             <div className="lp-cta-in">
               <h2 className="serif">Run your first check today</h2>
