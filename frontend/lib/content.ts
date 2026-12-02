@@ -457,9 +457,9 @@ export function getAboutMarkdown(): string {
     .replace(/\n+---\s*$/, "")
     .trim();
 
-  return `![Wasit](/logo-light.svg)
+  return `![Wasit Labs](/wasit-labs-logo.svg)
 
-# Wasit
+# Introduction
 
 Wasit is an independent protocol-compliance tester for two agentic-payment
 protocols, **x402** and **MPP**, on Stellar testnet. It runs the real payment flow
@@ -512,7 +512,7 @@ export function resolveDocMarkdown(slug: string[]): { title: string; markdown: s
   // lib/docs-pages.ts, except the two that reuse a named README section
   // so they cannot drift from the README's own wording.
   if (groupKey === "overview") {
-    if (pageSlug === "wasit") return { title: "Wasit", markdown: getAboutMarkdown() };
+    if (pageSlug === "wasit") return { title: "Introduction", markdown: getAboutMarkdown() };
     if (pageSlug === "why") {
       // getWhyItExistsMarkdown() returns the body without a heading,
       // since it was written for a standalone page that supplied its own.

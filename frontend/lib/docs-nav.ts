@@ -60,7 +60,7 @@ export const DOCS_NAV: DocNavEntry[] = [
     title: "Overview",
     icon: Info,
     pages: [
-      { title: "Wasit", slug: ["overview", "wasit"] },
+      { title: "Introduction", slug: ["overview", "wasit"] },
       { title: "Why Wasit Exists", slug: ["overview", "why"] },
       { title: "How It Works", slug: ["overview", "how-it-works"] },
     ],

@@ -128,10 +128,12 @@
    Keyed on the file rather than a class because the image comes from
    markdown, which carries no class — rename the asset and this rule
    stops applying, which is the failure mode everyone notices at once. */
-.typeset-docs img[src$="logo-light.svg"] {
-  width: min(24rem, 85%);
-  margin: 0.6em auto 1.8em;
+.typeset-docs img[src$="wasit-labs-logo.svg"] {
+  width: min(15rem, 70%);
+  margin: 0.6em 0 1.8em;
 }
+/* The file is white; the light theme shows it black. */
+html[data-lp-theme="light"] .typeset-docs img[src$="wasit-labs-logo.svg"] { filter: invert(1); }
 
 /* Callouts. Written in the source as a plain blockquote opening with a
    bolded word — `> **Note** — ...` — so they stay readable as markdown
