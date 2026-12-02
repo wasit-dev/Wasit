@@ -68,11 +68,14 @@ export function Silk({ className, color = "#2a8dff", glow = 0, speed = 0.9, dark
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     const U = (n: string) => gl.getUniformLocation(prog, n);
     gl.uniform3fv(U("uColor"), hex(color));
-    gl.uniform1f(U("uNoise"), 3);
     gl.uniform3f(U("uClick"), 0, 0, -99);
     // Follows the page theme (a dark-only surface passes `dark`).
     const root = document.documentElement;
-    const setLight = () => gl.uniform1f(U("uGlow"), !dark && root.dataset.lpTheme === "light" ? 1 : glow);
+    const setLight = () => {
+      const light = !dark && root.dataset.lpTheme === "light";
+      gl.uniform1f(U("uGlow"), light ? 1 : glow);
+      gl.uniform1f(U("uNoise"), light ? 1.9 : 3); // a little less grain on the light theme
+    };
     setLight();
     const mo = new MutationObserver(setLight);
     mo.observe(root, { attributes: true, attributeFilter: ["data-lp-theme"] });
