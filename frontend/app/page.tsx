@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Bento } from "@/components/landing/Bento";
 import { Effects } from "@/components/landing/Effects";
 import { Networks } from "@/components/landing/Networks";
 import { THEME_SCRIPT, ThemeToggle } from "@/components/landing/ThemeToggle";
@@ -233,6 +234,7 @@ export default function Home() {
         </footer>
       </div>
       <Effects />
+      <Bento />
     </>
   );
 }

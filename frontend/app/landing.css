@@ -12,6 +12,7 @@
   --border: #26262b;
   --surface: #070709;
   --link: #2a8dff;
+  --bento: 42, 141, 255;
   --card-bg: #000000;
   --face-border: #4a4a52;
   --silk: url("/landing/silk-dark.webp");
@@ -46,6 +47,7 @@ html[data-lp-theme="light"] .lp {
   --border: #e4e4e7;
   --surface: #fafafa;
   --link: #1565d8;
+  --bento: 21, 101, 216;
   --card-bg: #f3f6fb;
   --face-border: #d5dbe5;
   --silk: url("/landing/silk-blue.webp");
@@ -339,3 +341,13 @@ html[data-lp-theme="light"] .lp .lp-star { color: #111; }
 /* Light theme grain: the shader's own noise is blurred away by the pale
    filter, so the grain is a separate speckle layer on top. */
 html[data-lp-theme="light"] .lp .lp-hero-art::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.35; mix-blend-mode: multiply; background-size: 220px 220px; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.05  0 0 0 0 0.2  0 0 0 0 0.5  0 0 0 1.6 -0.55'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"); }
+
+/* Magic Bento hover (see components/landing/Bento.tsx): blue spotlight and border glow
+   follow the pointer, particles drift while hovering, click ripples. */
+.lp .lp-card, .lp .lp-dev-card { --mx: 50%; --my: 50%; --gi: 0; position: relative; overflow: hidden; isolation: isolate; transition: border-color 0.3s ease, box-shadow 0.3s ease; }
+.lp .lp-card:hover, .lp .lp-dev-card:hover { border-color: rgba(var(--bento), 0.45); box-shadow: 0 0 40px -12px rgba(var(--bento), 0.45); }
+.lp .lp-card::before, .lp .lp-dev-card::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit; opacity: var(--gi); transition: opacity 0.35s ease; background: radial-gradient(420px circle at var(--mx) var(--my), rgba(var(--bento), 0.16), transparent 62%); }
+.lp .lp-card::after, .lp .lp-dev-card::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit; padding: 1.5px; opacity: var(--gi); transition: opacity 0.35s ease; background: radial-gradient(300px circle at var(--mx) var(--my), rgba(var(--bento), 1), rgba(var(--bento), 0.25) 45%, transparent 70%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.lp-bento-p { position: absolute; z-index: 2; pointer-events: none; border-radius: 50%; background: rgb(var(--bento)); box-shadow: 0 0 8px 1px rgba(var(--bento), 0.8); opacity: 0; }
+.lp-bento-rip { position: absolute; z-index: 2; pointer-events: none; border-radius: 50%; background: radial-gradient(circle, rgba(var(--bento), 0.35) 0%, rgba(var(--bento), 0.15) 40%, transparent 70%); }
+@media (prefers-reduced-motion: reduce) { .lp .lp-card::before, .lp .lp-card::after, .lp .lp-dev-card::before, .lp .lp-dev-card::after { transition: none; } }
