@@ -94,13 +94,9 @@ export default function Home() {
               Explore Wasit
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M12 3v17M5 13l7 7 7-7" /></svg>
             </a>
-            <Link href="/docs/overview/wasit" className="lp-star">
-              <span aria-hidden="true" className="lp-star-b" />
-              <span aria-hidden="true" className="lp-star-t" />
-              <span className="lp-star-in">
-                Read the docs
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" /></svg>
-              </span>
+            <Link href="/docs/overview/wasit" className="lp-glass">
+              Read the docs
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" /></svg>
             </Link>
           </div>
         </section>

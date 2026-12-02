@@ -301,8 +301,7 @@ html[data-lp-theme="light"] .lp .lp-nav-links { color: rgba(0,0,0,0.78); }
 html[data-lp-theme="light"] .lp .lp-hero { color: var(--fg); }
 html[data-lp-theme="light"] .lp .nav-search, html[data-lp-theme="light"] .lp .lp-icon-btn { background: rgba(255,255,255,0.65); border-color: rgba(0,0,0,0.16); color: #111; }
 html[data-lp-theme="light"] .lp .nav-search kbd { border-color: rgba(0,0,0,0.2); color: #111; }
-html[data-lp-theme="light"] .lp .lp-star-in { background: rgba(255,255,255,0.75); border-color: rgba(0,0,0,0.2); color: #111; }
-html[data-lp-theme="light"] .lp .lp-star { color: #111; }
+html[data-lp-theme="light"] .lp .lp-glass { color: #0b1b33; border-color: rgba(255,255,255,0.75); background: linear-gradient(180deg, rgba(255,255,255,0.55), rgba(255,255,255,0.22)); box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 8px 24px -12px rgba(8,40,110,0.45); }
 
 /* Pinned "who we build for": the track is three screens tall, the sticky
    child holds one screen and the prism turns with the scroll. */
@@ -316,16 +315,9 @@ html[data-lp-theme="light"] .lp .lp-star { color: #111; }
 .lp-who-sticky .lp-who-title { font-size: clamp(22px, min(2.6vw, 4.4vh), 32px); }
 .lp-who-sticky .lp-who-desc { font-size: 16px; }
 
-/* Star border for the secondary hero button: two soft stars travel along the
-   top and bottom edges (the idea of React Bits' StarBorder, in plain CSS). */
-.lp-star { --star: #2a8dff; position: relative; display: inline-block; overflow: hidden; padding: 1px 0; border-radius: 14px; color: #fff; }
-.lp-star-b, .lp-star-t { position: absolute; width: 300%; height: 50%; border-radius: 50%; opacity: 0.8; z-index: 0; background: radial-gradient(circle, var(--star), transparent 10%); animation-duration: 6s; animation-timing-function: linear; animation-iteration-count: infinite; animation-direction: alternate; }
-.lp-star-b { bottom: -11px; right: -250%; animation-name: lp-star-b; }
-.lp-star-t { top: -10px; left: -250%; animation-name: lp-star-t; }
-.lp-star-in { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 28px; border: 1px solid rgba(255,255,255,0.28); border-radius: 14px; background: rgba(0,0,0,0.55); font-weight: 500; font-size: 16px; }
-@keyframes lp-star-b { 0% { transform: translate(0, 0); opacity: 1; } 100% { transform: translate(-100%, 0); opacity: 0; } }
-@keyframes lp-star-t { 0% { transform: translate(0, 0); opacity: 1; } 100% { transform: translate(100%, 0); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .lp-star-b, .lp-star-t { animation: none; opacity: 0.35; } }
+/* Glass button (secondary hero action): translucent fill, backdrop blur, a bright top edge. */
+.lp-glass { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 28px; border: 1px solid rgba(255,255,255,0.3); border-radius: 14px; color: #fff; font-weight: 500; font-size: 16px; background: linear-gradient(180deg, rgba(255,255,255,0.2), rgba(255,255,255,0.07)); -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%); box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 8px 24px -10px rgba(0,0,0,0.5); transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease; }
+.lp-glass:hover { background: linear-gradient(180deg, rgba(255,255,255,0.28), rgba(255,255,255,0.12)); border-color: rgba(255,255,255,0.45); opacity: 1; }
 
 /* Line-by-line rise (components/landing/LineReveal.tsx) */
 .lp .lp-line { display: block; overflow: hidden; }
