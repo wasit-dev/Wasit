@@ -228,7 +228,6 @@ html[data-lp-theme="light"] .lp .lp-footer-glow { opacity: 0.35; }
 .lp-social a { display: inline-flex; color: var(--fg); }
 .lp-footer-word { margin-top: clamp(24px, 4vw, 56px); height: clamp(150px, 20vw, 290px); overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, #000 25%, transparent 100%); mask-image: linear-gradient(to bottom, #000 25%, transparent 100%); }
 .lp-footer-word span { display: block; text-align: center; font-weight: 600; font-size: clamp(150px, 27vw, 400px); line-height: 0.85; letter-spacing: -0.04em; color: var(--fg); opacity: 0.09; user-select: none; }
-.lp-note { margin-top: 20px; font-size: 13px; color: var(--muted); }
 
 /* ---------- Scroll reveal (React Bits Animated Content look, no library) ---------- */
 html[data-rv="on"] .lp [data-rv] { opacity: 0; transition: opacity 0.8s var(--ease), transform 0.8s var(--ease), filter 0.8s var(--ease); transition-delay: var(--rv-d, 0s); will-change: opacity, transform; }

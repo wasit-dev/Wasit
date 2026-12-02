@@ -163,7 +163,6 @@ export default function Home() {
             ))}
           </div>
           <Networks />
-          <p className="lp-note">Logos belong to their owners.</p>
         </section>
 
         <section id="developers" className="lp-section lp-dev lp-pad">
