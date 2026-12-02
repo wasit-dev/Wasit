@@ -86,10 +86,13 @@ html[data-lp-theme="light"] .lp .only-light { display: block; }
 .lp-head p { flex: 0 1 380px; min-width: 0; padding-top: 12px; font-size: 18px; line-height: 1.6; color: var(--muted); }
 
 /* ---------- Hero ---------- */
-.lp-hero-bg { position: absolute; left: 0; right: 0; top: 0; height: 833px; background: var(--silk) center/cover no-repeat; }
-.lp .lp-silk { position: absolute; left: 0; right: 0; top: 0; height: 833px; width: 100%; z-index: 0; mix-blend-mode: normal; }
+/* The hero artwork fades into the page colour instead of ending in a hard edge. */
+.lp-top { position: relative; min-height: min(100svh, 860px); }
+.lp-hero-art { position: absolute; inset: 0; z-index: 0; -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%); mask-image: linear-gradient(to bottom, #000 72%, transparent 100%); }
+.lp-hero-bg { position: absolute; inset: 0; background: var(--silk) center/cover no-repeat; }
+.lp .lp-silk { position: absolute; inset: 0; height: 100%; width: 100%; z-index: 0; mix-blend-mode: normal; }
 .lp .lp-silk-cta { height: 100%; }
-.lp-hero-veil { z-index: 0; position: absolute; left: 0; right: 0; top: 0; height: 833px; background: linear-gradient(to bottom, rgba(0,0,0,0.45) 0, rgba(0,0,0,0) 150px), linear-gradient(90deg, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.42) 50%, rgba(0,0,0,0.05) 85%); }
+.lp-hero-veil { z-index: 0; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.45) 0, rgba(0,0,0,0) 150px), linear-gradient(90deg, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.42) 50%, rgba(0,0,0,0.05) 85%); }
 @media (prefers-reduced-motion: no-preference) {
   .lp-hero-bg { animation: lp-silk 28s ease-in-out infinite alternate; }
 }
@@ -299,3 +302,14 @@ html[data-lp-theme="light"] .lp .lp-silk { filter: brightness(1.3) saturate(1.1)
 .lp-who-sticky .lp-who-item { padding: 10px 0; }
 .lp-who-sticky .lp-who-title { font-size: clamp(22px, min(2.6vw, 4.4vh), 32px); }
 .lp-who-sticky .lp-who-desc { font-size: 16px; }
+
+/* Star border for the secondary hero button: two soft stars travel along the
+   top and bottom edges (the idea of React Bits' StarBorder, in plain CSS). */
+.lp-star { --star: #2a8dff; position: relative; display: inline-block; overflow: hidden; padding: 1px 0; border-radius: 14px; color: #fff; }
+.lp-star-b, .lp-star-t { position: absolute; width: 300%; height: 50%; border-radius: 50%; opacity: 0.8; z-index: 0; background: radial-gradient(circle, var(--star), transparent 10%); animation-duration: 6s; animation-timing-function: linear; animation-iteration-count: infinite; animation-direction: alternate; }
+.lp-star-b { bottom: -11px; right: -250%; animation-name: lp-star-b; }
+.lp-star-t { top: -10px; left: -250%; animation-name: lp-star-t; }
+.lp-star-in { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 28px; border: 1px solid rgba(255,255,255,0.28); border-radius: 14px; background: rgba(0,0,0,0.55); font-weight: 500; font-size: 16px; }
+@keyframes lp-star-b { 0% { transform: translate(0, 0); opacity: 1; } 100% { transform: translate(-100%, 0); opacity: 0; } }
+@keyframes lp-star-t { 0% { transform: translate(0, 0); opacity: 1; } 100% { transform: translate(100%, 0); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .lp-star-b, .lp-star-t { animation: none; opacity: 0.35; } }

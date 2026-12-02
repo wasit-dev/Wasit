@@ -63,9 +63,12 @@ export default function Home() {
       <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       <div className="lp" id="top">
         <div aria-hidden="true" dangerouslySetInnerHTML={{ __html: LOGO_SPRITE }} />
-        <div aria-hidden="true" className="lp-hero-bg" />
-        <Silk className="lp-silk" />
-        <div aria-hidden="true" className="lp-hero-veil" />
+        <div className="lp-top">
+        <div aria-hidden="true" className="lp-hero-art">
+          <div className="lp-hero-bg" />
+          <Silk className="lp-silk" />
+          <div className="lp-hero-veil" />
+        </div>
 
         <header className="lp-nav lp-pad">
           <a href="#top" aria-label="Wasit Labs, home" className="lp-nav-logo"><Lockup w={114} h={38} /></a>
@@ -90,12 +93,17 @@ export default function Home() {
               Explore Wasit
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M12 3v17M5 13l7 7 7-7" /></svg>
             </a>
-            <Link href="/docs/overview/wasit" className="lp-btn lp-btn-ghost">
-              Read the docs
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" /></svg>
+            <Link href="/docs/overview/wasit" className="lp-star">
+              <span aria-hidden="true" className="lp-star-b" />
+              <span aria-hidden="true" className="lp-star-t" />
+              <span className="lp-star-in">
+                Read the docs
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7" /></svg>
+              </span>
             </Link>
           </div>
         </section>
+        </div>
 
         <section id="about" className="lp-section lp-pad">
           <Who />
