@@ -12,31 +12,25 @@ import { useEffect, useRef } from "react";
 const VERT = `attribute vec2 p;varying vec2 vUv;void main(){vUv=p*.5+.5;gl_Position=vec4(p,0.,1.);}`;
 const FRAG = `precision mediump float;
 varying vec2 vUv;
-uniform float uTime,uAspect,uGlow,uNoise,uLight;
-uniform vec3 uColor;
+uniform float uTime,uAspect,uGlow,uNoise;
+uniform vec3 uColor,uClick;
 uniform vec2 uMouse;
 float noise(vec2 t){float G=2.71828;vec2 r=G*sin(G*t);return fract(r.x*r.y*(1.+t.x));}
 void main(){
   float rnd=noise(gl_FragCoord.xy);
-  vec2 uv=vec2(vUv.x*uAspect,vUv.y)*0.9;
+  vec2 uv=vec2(vUv.x*uAspect,vUv.y)*0.8;
   float t=uTime;
+  // pointer pushes the folds a little; a click sends one ring across them
   vec2 d=vUv-uMouse; float m=exp(-dot(d,d)*18.)*.12;
-  vec2 tex=uv; tex.y+=0.03*sin(8.*tex.x-t)+m;
+  vec2 cd=(vUv-uClick.xy)*vec2(uAspect,1.); float age=t-uClick.z;
+  float ring=age>0.&&age<4.?sin(26.*(length(cd)-age*.35))*exp(-length(cd)*3.-age*1.2)*.05:0.;
+  vec2 tex=uv; tex.y+=0.04*sin(8.*tex.x-t)+m+ring;
   float pat=.6+.4*sin(5.*(tex.x+tex.y+cos(3.*tex.x+5.*tex.y)+.02*t)+sin(20.*(tex.x+tex.y-.1*t)));
-  float sheen=pow(max(pat,0.),6.)*.5;
-  vec3 c=uColor*pow(pat,2.2)+vec3(.55,.75,1.)*sheen*.3+uColor*uGlow*.3;
-  if(uLight>.5){
-    // Light theme: the same folds, shaded from deep blue (shadow) through
-    // bright blue to white (highlight), so the satin keeps its detail.
-    float t=smoothstep(.2,1.,pat);
-    vec3 deep=vec3(.08,.38,.92),mid=vec3(.42,.72,1.),hi=vec3(.97,.985,1.);
-    c=mix(deep,mid,smoothstep(0.,.5,t));
-    c=mix(c,hi,smoothstep(.45,.98,t));
-    c+=vec3(.5,.7,1.)*sheen*.12;
-    c-=rnd/15.*uNoise*.55;
-  } else {
-    c-=rnd/15.*uNoise;
-  }
+  // Satin as set in the React Bits BG Studio: sheen colour black (no white
+  // highlight), deep black valleys, glow 0. A higher uGlow lifts the valleys
+  // toward the base colour (the light theme runs it at the maximum).
+  vec3 c=uColor*pow(pat,2.2)+uColor*uGlow*.6;
+  c-=rnd/15.*uNoise;
   gl_FragColor=vec4(clamp(c,0.,1.),1.);
 }`;
 
@@ -45,7 +39,7 @@ function hex(h: string): [number, number, number] {
   return [(n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
 }
 
-export function Silk({ className, color = "#2a8dff", glow = 0.35, speed = 0.9, dark = false }: { className?: string; color?: string; glow?: number; speed?: number; dark?: boolean }) {
+export function Silk({ className, color = "#2a8dff", glow = 0, speed = 0.9, dark = false }: { className?: string; color?: string; glow?: number; speed?: number; dark?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -74,11 +68,11 @@ export function Silk({ className, color = "#2a8dff", glow = 0.35, speed = 0.9, d
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     const U = (n: string) => gl.getUniformLocation(prog, n);
     gl.uniform3fv(U("uColor"), hex(color));
-    gl.uniform1f(U("uGlow"), glow);
-    gl.uniform1f(U("uNoise"), 3.4);
+    gl.uniform1f(U("uNoise"), 3);
+    gl.uniform3f(U("uClick"), 0, 0, -99);
     // Follows the page theme (a dark-only surface passes `dark`).
     const root = document.documentElement;
-    const setLight = () => gl.uniform1f(U("uLight"), !dark && root.dataset.lpTheme === "light" ? 1 : 0);
+    const setLight = () => gl.uniform1f(U("uGlow"), !dark && root.dataset.lpTheme === "light" ? 1 : glow);
     setLight();
     const mo = new MutationObserver(setLight);
     mo.observe(root, { attributes: true, attributeFilter: ["data-lp-theme"] });
@@ -105,18 +99,26 @@ export function Silk({ className, color = "#2a8dff", glow = 0.35, speed = 0.9, d
       mouse.y = 1 - (e.clientY - r.top) / r.height;
     };
     window.addEventListener("pointermove", onMove, { passive: true });
+    const onDown = (e: PointerEvent) => {
+      const r = cv.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return;
+      gl.uniform3f(U("uClick"), (e.clientX - r.left) / r.width, 1 - (e.clientY - r.top) / r.height, tNow);
+    };
+    window.addEventListener("pointerdown", onDown, { passive: true });
 
     let visible = true;
     const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
     io.observe(cv);
 
     let raf = 0;
+    let tNow = 0;
     let shown = false;
     const t0 = performance.now();
     const frame = (now: number) => {
       raf = requestAnimationFrame(frame);
       if (!visible || document.hidden) return;
-      gl.uniform1f(U("uTime"), ((now - t0) / 1000) * speed * 1.6);
+      tNow = ((now - t0) / 1000) * speed * 1.6;
+      gl.uniform1f(U("uTime"), tNow);
       gl.uniform2f(U("uMouse"), mouse.x, mouse.y);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       if (!shown) {
@@ -132,6 +134,7 @@ export function Silk({ className, color = "#2a8dff", glow = 0.35, speed = 0.9, d
       ro.disconnect();
       io.disconnect();
       window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerdown", onDown);
     };
   }, [color, glow, speed, dark]);
 
