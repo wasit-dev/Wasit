@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { LineReveal } from "./LineReveal";
 import { ART_AGENT, ART_PR, ART_X402 } from "./art";
 
 const ITEMS = [
@@ -76,7 +77,7 @@ export function Who() {
     <div className="lp-who">
       <div className="lp-who-text">
         <h2 className="serif" data-rv="rise">Built for the people building what&rsquo;s next.</h2>
-        <p className="lp-who-lead" data-rv="rise">Tools for developers, AI systems, and teams building the next generation of digital services.</p>
+        <LineReveal className="lp-who-lead" text="Tools for developers, AI systems, and teams building the next generation of digital services." />
         <div className="lp-who-list" data-rv-group data-rv="fade">
           {ITEMS.map((it, i) => (
             <button key={it.title} type="button" className="lp-who-item" aria-pressed={sel === i} onClick={() => pick(i)}>
