@@ -24,7 +24,7 @@ void main(){
   vec2 tex=uv; tex.y+=0.03*sin(8.*tex.x-t)+m;
   float pat=.6+.4*sin(5.*(tex.x+tex.y+cos(3.*tex.x+5.*tex.y)+.02*t)+sin(20.*(tex.x+tex.y-.1*t)));
   float sheen=pow(max(pat,0.),6.)*.5;
-  vec3 c=uColor*pow(pat,2.2)+vec3(1.)*sheen*.35+uColor*uGlow*.35;
+  vec3 c=uColor*pow(pat,2.2)+vec3(.55,.75,1.)*sheen*.3+uColor*uGlow*.3;
   c-=rnd/15.*uNoise;
   gl_FragColor=vec4(clamp(c,0.,1.),1.);
 }`;
