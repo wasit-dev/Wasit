@@ -672,7 +672,7 @@ body:has(.dx) { background: #000; }
 html[data-lp-theme="light"] body:has(.dx) { background: #fff; }
 
 .dx a:hover { color: inherit; }
-.dx-top { display: flex; align-items: center; gap: 28px; height: var(--nav-h); padding: 0 clamp(20px, 3vw, 40px); border-bottom: 1px solid var(--border); background: var(--bg); }
+.dx-top { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 28px; height: var(--nav-h); padding: 0 clamp(20px, 3vw, 40px); border-bottom: 1px solid var(--border); background: var(--bg); }
 .dx-logo { display: block; line-height: 0; color: var(--fg); }
 .dx-pill { display: inline-flex; line-height: 0; margin-left: -6px; }
 .dx-pill-bg { fill: var(--fg); }
