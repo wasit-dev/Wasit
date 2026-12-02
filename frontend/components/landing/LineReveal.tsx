@@ -63,12 +63,11 @@ export function LineReveal({ text, className }: { text: string; className?: stri
     if (!el || reduced) return;
     const io = new IntersectionObserver(
       ([e]) => {
-        if (e.isIntersecting) {
-          setShown(true);
-          io.disconnect();
-        }
+        // Plays again each time the paragraph comes back into view.
+        if (e.intersectionRatio >= 0.2) setShown(true);
+        else if (!e.isIntersecting) setShown(false);
       },
-      { threshold: 0.2 },
+      { threshold: [0, 0.2] },
     );
     io.observe(el);
     return () => io.disconnect();

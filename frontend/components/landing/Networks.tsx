@@ -64,12 +64,10 @@ export function Networks() {
     }
     const io = new IntersectionObserver(
       ([e]) => {
-        if (e.isIntersecting) {
-          setSeen(true);
-          io.disconnect();
-        }
+        if (e.intersectionRatio >= 0.15) setSeen(true);
+        else if (!e.isIntersecting) setSeen(false);
       },
-      { threshold: 0.15 },
+      { threshold: [0, 0.15] },
     );
     io.observe(el);
     return () => io.disconnect();

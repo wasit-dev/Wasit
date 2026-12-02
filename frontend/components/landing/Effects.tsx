@@ -5,7 +5,7 @@ import { useEffect } from "react";
 /**
  * Scroll reveal for the landing page. The look follows React Bits'
  * Animated Content (rise, fade, blur, zoom; one easing, 0.8 s, stagger
- * 0.08 s, once) but is done with one IntersectionObserver and CSS
+ * 0.08 s, replaying on scroll up and down) but is done with one IntersectionObserver and CSS
  * transitions, so no animation library is shipped.
  *
  * - `data-rv="rise|fade|blur|zoom"` marks an element.
@@ -37,17 +37,18 @@ export function Effects() {
     }
     root.dataset.rv = "on";
 
+    // Not "once": an element is shown while it is on screen and reset when it
+    // has left, so the reveal plays again on the way back up as well.
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
-          if (!e.isIntersecting) continue;
-          e.target.classList.add("is-in");
-          io.unobserve(e.target);
+          if (e.intersectionRatio >= 0.1) e.target.classList.add("is-in");
+          else if (!e.isIntersecting) e.target.classList.remove("is-in");
         }
       },
-      { threshold: 0.1 },
+      { threshold: [0, 0.1] },
     );
-    for (const el of els) if (!el.classList.contains("is-in")) io.observe(el);
+    for (const el of els) io.observe(el);
 
     return () => {
       io.disconnect();
