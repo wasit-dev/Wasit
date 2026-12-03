@@ -662,10 +662,10 @@ html[data-lp-theme="light"] .dx {
   --dim: #6b6b72;
   --border: #e4e4e7;
   --border-strong: #d5dbe5;
-  --accent: #1565d8;
+  --accent: #2a8dff;
   --accent-deep: #0a3d9e;
   --on-accent: #ffffff;
-  --sidebar-accent: rgba(21, 101, 216, 0.1);
+  --sidebar-accent: rgba(42, 141, 255, 0.12);
 }
 html[data-lp-theme="light"] .dx .tok-string { color: #1a7f37; }
 html[data-lp-theme="light"] .dx .tok-number { color: #9a6700; }

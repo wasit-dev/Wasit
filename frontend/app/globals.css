@@ -281,8 +281,8 @@ html[data-lp-theme="light"] .search-overlay {
   --sm-muted: #404040;
   --sm-dim: #6b6b72;
   --sm-line: #e4e4e7;
-  --sm-hover: rgba(21, 101, 216, 0.1);
-  --sm-accent: #1565d8;
+  --sm-hover: rgba(42, 141, 255, 0.12);
+  --sm-accent: #2a8dff;
   background: rgb(255 255 255 / 0.5);
 }
 .search-panel {
