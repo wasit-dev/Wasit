@@ -93,12 +93,12 @@ export function ProductBento() {
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><circle cx="6" cy="5.5" r="2.2" /><circle cx="6" cy="18.5" r="2.2" /><circle cx="18" cy="18.5" r="2.2" /><path d="M6 7.7v8.6M18 16.3V11a3 3 0 0 0-3-3h-3.5m0 0 2.2-2.2M11.5 8l2.2 2.2" /></svg>
             </span>
             <span className="pb-pr-t"><b>Pull request</b><small>Wasit conformance</small></span>
-            <span className="pb-pr-pill"><span className="pb-pr-run">running</span><span className="pb-pr-done">conformant</span></span>
+            <span className="pb-pr-pill"><span className="pb-pr-run"><i className="pb-mini-spin" />running</span><span className="pb-pr-done">conformant</span></span>
           </div>
           <ul className="pb-steps">
             {CHECKS.map((c, i) => (
-              <li key={c} style={{ ["--d" as string]: `${0.3 + i * 0.55}s` }}>
-                <span className="pb-dot"><svg viewBox="0 0 16 16" width="16" height="16"><circle cx="8" cy="8" r="7.5" className="pb-dot-bg" />{TICK}</svg></span>
+              <li key={c} style={{ ["--d" as string]: `${0.3 + i * 0.9}s` }}>
+                <span className="pb-dot"><svg viewBox="0 0 16 16" width="16" height="16"><circle cx="8" cy="8" r="7.5" className="pb-dot-bg" />{TICK}<circle cx="8" cy="8" r="6.4" className="pb-spin" /></svg></span>
                 <span>{c.split(" · ")[1]}</span>
               </li>
             ))}

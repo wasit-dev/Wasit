@@ -3,11 +3,11 @@
 import { useEffect } from "react";
 
 /**
- * The pointer's light on the product bento: while the pointer is over the grid
- * (or just outside it), every tile's border glows around the point under it,
- * so the tiles next to the pointer light up together. It only sets CSS
- * variables (--mx, --my on each tile, --on on the grid); the look is in
- * landing.css. Skipped for reduced motion and touch-only devices.
+ * The pointer's light on the product bento: each tile's border glows around
+ * the point under the pointer, and the nearer the pointer is to a tile the
+ * brighter and thicker that glow gets; a tile out of reach stays dark. It only
+ * sets CSS variables on each tile (--near from 0 to 1, --mx, --my); the look
+ * is in landing.css. Skipped for reduced motion and touch-only devices.
  */
 export function ProductGlow() {
   useEffect(() => {
@@ -19,25 +19,29 @@ export function ProductGlow() {
     let frame = 0;
     let last: PointerEvent | null = null;
 
+    const RADIUS = 230; // how far from a tile's edge the pointer still reaches it
+
     const apply = () => {
       frame = 0;
       if (!last) return;
-      const g = grid.getBoundingClientRect();
-      const m = 90;
-      const inside = last.clientX > g.left - m && last.clientX < g.right + m && last.clientY > g.top - m && last.clientY < g.bottom + m;
-      grid.style.setProperty("--on", inside ? "1" : "0");
-      if (!inside) return;
+      const x = last.clientX;
+      const y = last.clientY;
       for (const t of tiles) {
         const r = t.getBoundingClientRect();
-        t.style.setProperty("--mx", `${last.clientX - r.left}px`);
-        t.style.setProperty("--my", `${last.clientY - r.top}px`);
+        // Distance from the pointer to the tile (0 when the pointer is inside it).
+        const dx = Math.max(r.left - x, 0, x - r.right);
+        const dy = Math.max(r.top - y, 0, y - r.bottom);
+        const near = Math.max(0, 1 - Math.hypot(dx, dy) / RADIUS);
+        t.style.setProperty("--near", near.toFixed(3));
+        t.style.setProperty("--mx", `${x - r.left}px`);
+        t.style.setProperty("--my", `${y - r.top}px`);
       }
     };
     const onMove = (e: PointerEvent) => {
       last = e;
       if (!frame) frame = requestAnimationFrame(apply);
     };
-    const onLeave = () => grid.style.setProperty("--on", "0");
+    const onLeave = () => tiles.forEach((t) => t.style.setProperty("--near", "0"));
 
     document.addEventListener("pointermove", onMove, { passive: true });
     document.documentElement.addEventListener("pointerleave", onLeave);
