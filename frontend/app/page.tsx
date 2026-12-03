@@ -2,10 +2,11 @@ import Link from "next/link";
 import { Bento } from "@/components/landing/Bento";
 import { Effects } from "@/components/landing/Effects";
 import { Networks } from "@/components/landing/Networks";
+import { ProductBento } from "@/components/landing/ProductBento";
 import { THEME_SCRIPT, ThemeToggle } from "@/components/landing/ThemeToggle";
 import { Silk } from "@/components/landing/Silk";
 import { Who } from "@/components/landing/Who";
-import { ART_ACTIONS, ART_CLI, ART_MCP, ART_PRODUCT, LOGO_SPRITE } from "@/components/landing/art";
+import { ART_ACTIONS, ART_CLI, ART_MCP, LOGO_SPRITE } from "@/components/landing/art";
 import { DocsSearch } from "@/components/DocsSearch";
 import "./landing.css";
 
@@ -107,38 +108,17 @@ export default function Home() {
         </section>
 
         <section id="products" className="lp-section lp-pad">
-          <div className="lp-product" data-rv="rise">
-            <span aria-hidden="true" className="lp-rim" />
-            <div className="lp-product-main">
-              <div className="lp-product-top">
-                <span>Product / Wasit</span>
-                <span className="lp-pill">By Wasit Labs</span>
-              </div>
-              <h2 className="serif">Verify payments. Trust settlement.</h2>
-              <p className="lp-product-lead">An independent payment verification tool for x402 and MPP services, validating payment flows against on-chain settlement records.</p>
-              <div className="lp-feats">
-                <div className="lp-feat">
-                  <span aria-hidden="true" className="lp-feat-ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="16" rx="3" /><polyline points="8 10 11 12.5 8 15" /><line x1="13" y1="15" x2="16" y2="15" /></svg></span>
-                  <div>
-                    <h3>Real-world payment flows</h3>
-                    <p>Execute payment flows against your service using real client interactions on supported networks.</p>
-                    <Link href="/docs/cli/overview" className="lp-link">Explore CLI documentation<Arrow /></Link>
-                  </div>
-                </div>
-                <div className="lp-feat">
-                  <span aria-hidden="true" className="lp-feat-ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5" /><rect x="13" y="3" width="8" height="8" rx="1.5" /><rect x="3" y="13" width="8" height="8" rx="1.5" /><path d="M17 13v8M13 17h8" /></svg></span>
-                  <div>
-                    <h3>On-chain settlement verification</h3>
-                    <p>Validate settlement using network records, independently of your service response.</p>
-                    <Link href="/docs/overview/how-it-works" className="lp-link">How verification works<Arrow /></Link>
-                  </div>
-                </div>
-              </div>
-              <Link href="/docs/overview/wasit" className="lp-btn-solid">Explore Wasit Docs</Link>
+          <div className="lp-pb-head" data-rv="rise">
+            <div className="lp-product-top">
+              <span>Product / Wasit</span>
+              <span className="lp-pill">By Wasit Labs</span>
             </div>
-            <div className="lp-product-art">
-              <div className="lp-art-frame" dangerouslySetInnerHTML={{ __html: ART_PRODUCT }} />
-            </div>
+            <h2 className="serif">Verify payments. Trust settlement.</h2>
+            <p className="lp-product-lead">Wasit is an independent tester for x402 and MPP services. It runs the real payment flow against your service, from your terminal, your AI client or your pull requests, and checks settlement on the chain.</p>
+          </div>
+          <ProductBento />
+          <div className="lp-pb-cta" data-rv="fade">
+            <Link href="/docs/overview/wasit" className="lp-btn-solid">Explore Wasit Docs</Link>
           </div>
         </section>
 
