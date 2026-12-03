@@ -10,7 +10,7 @@ import { useEffect, useRef, useState } from "react"
  */
 export function DocsPageActions({ slug }: { slug: string[] }) {
   const [open, setOpen] = useState(false)
-  const [state, setState] = useState<"idle" | "copied" | "failed">("idle")
+  const [state, setState] = useState<"idle" | "copying" | "copied" | "failed">("idle")
   const box = useRef<HTMLDivElement>(null)
   const mdHref = `/docs-md/${slug.join("/")}`
 
@@ -29,25 +29,31 @@ export function DocsPageActions({ slug }: { slug: string[] }) {
   }, [open])
 
   async function copy() {
+    if (state === "copying") return
     setOpen(false)
+    setState("copying")
+    // "Copying..." shows for one second at least, even when the copy is instant.
+    const minimum = new Promise((r) => setTimeout(r, 1000))
+    let next: "copied" | "failed" = "copied"
     try {
       const res = await fetch(mdHref)
       if (!res.ok) throw new Error(String(res.status))
       await navigator.clipboard.writeText(await res.text())
-      setState("copied")
     } catch {
-      setState("failed")
+      next = "failed"
     }
+    await minimum
+    setState(next)
     setTimeout(() => setState("idle"), 1800)
   }
 
-  const label = state === "copied" ? "Copied" : state === "failed" ? "Could not copy" : "Copy page"
+  const label = state === "copying" ? "Copying..." : state === "copied" ? "Copied" : state === "failed" ? "Could not copy" : "Copy page"
 
   return (
     <div className="dx-pa" ref={box}>
       <div className="dx-pa-bar">
-        <button type="button" className="dx-pa-main" onClick={copy}>
-          {state === "copied" ? <CheckIcon /> : <CopyIcon />}
+        <button type="button" className="dx-pa-main" onClick={copy} aria-live="polite">
+          {state === "copied" ? <CheckIcon /> : state === "copying" ? <Spinner /> : <CopyIcon />}
           <span>{label}</span>
         </button>
         <button type="button" className="dx-pa-chev" aria-label="More page actions" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
@@ -77,6 +83,11 @@ const S = { width: 18, height: 18, viewBox: "0 0 24 24", fill: "none", stroke: "
 function CopyIcon() {
   return (
     <svg {...S}><rect x="9" y="9" width="12" height="12" rx="2.5" /><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15" /></svg>
+  )
+}
+function Spinner() {
+  return (
+    <svg {...S} className="dx-pa-spin"><path d="M12 3a9 9 0 1 0 9 9" /></svg>
   )
 }
 function CheckIcon() {
