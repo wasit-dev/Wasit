@@ -5,8 +5,7 @@ import type { ClientMark } from "@/components/ClientLogo"
 
 /** Which mark each tab carries; a tab with none (Other clients) gets a plug. */
 const MARK_BY_TAB: Record<string, ClientMark> = {
-  "claude-code": "claude",
-  "claude-desktop": "claude",
+  claude: "claude",
   codex: "openai",
   cursor: "cursor",
   "vs-code": "vscode",

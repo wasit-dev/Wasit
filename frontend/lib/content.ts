@@ -627,5 +627,17 @@ export function getAiIntegrations(): { intro: string; tabs: { id: string; name: 
       markdown: part.slice(newline + 1).trim(),
     };
   });
+  // Claude Code and Claude Desktop are one tab, "Claude", with a part each.
+  const code = tabs.findIndex((t) => t.name === "Claude Code");
+  const desktop = tabs.findIndex((t) => t.name === "Claude Desktop");
+  if (code !== -1 && desktop === code + 1) {
+    const demote = (md: string) => md.replace(/^### /gm, "#### ");
+    const merged = {
+      id: "claude",
+      name: "Claude",
+      markdown: `### Claude Code\n\n${demote(tabs[code].markdown)}\n\n### Claude Desktop\n\n${demote(tabs[desktop].markdown)}`,
+    };
+    tabs.splice(code, 2, merged);
+  }
   return { intro: intro.trim(), tabs };
 }

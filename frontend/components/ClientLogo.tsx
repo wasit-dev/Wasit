@@ -20,8 +20,8 @@ export type McpClient = { name: string; mark: ClientMark; href: string }
 
 /** Every client the MCP guide gives a config for, in the guide's order. */
 export const MCP_CLIENTS: McpClient[] = [
-  { name: "Claude Code", mark: "claude", href: "/docs/mcp/ai-integrations#claude-code" },
-  { name: "Claude Desktop", mark: "claude", href: "/docs/mcp/ai-integrations#claude-desktop" },
+  { name: "Claude Code", mark: "claude", href: "/docs/mcp/ai-integrations#claude" },
+  { name: "Claude Desktop", mark: "claude", href: "/docs/mcp/ai-integrations#claude" },
   { name: "Codex", mark: "openai", href: "/docs/mcp/ai-integrations#codex" },
   { name: "Cursor", mark: "cursor", href: "/docs/mcp/ai-integrations#cursor" },
   { name: "VS Code", mark: "vscode", href: "/docs/mcp/ai-integrations#vs-code" },

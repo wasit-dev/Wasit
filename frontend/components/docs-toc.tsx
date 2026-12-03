@@ -42,16 +42,15 @@ export function DocsToc({
   contentSelector: string
   className?: string
   /**
-   * For a page laid out as tabs (AI Integrations): the rail lists the tabs
-   * instead of scanning headings, follows the URL hash, and a click picks the
-   * tab (the page's tab row listens for the same hash).
+   * For a page laid out as tabs (AI Integrations): the rail follows the URL
+   * hash to the open tab and lists only that tab's headings.
    */
   tabs?: { id: string; text: string }[]
 }) {
   const [headings, setHeadings] = React.useState<Heading[]>([])
   const [activeId, setActiveId] = React.useState<string | null>(null)
-  // Tabs mode only: the sub-headings inside the open tab's panel.
-  const [subs, setSubs] = React.useState<Heading[]>([])
+  // Tabs mode only: which tab is open (it follows the URL hash).
+  const [tabId, setTabId] = React.useState<string | null>(null)
 
   const listRef = React.useRef<HTMLUListElement>(null)
   const itemRefs = React.useRef<(HTMLLIElement | null)[]>([])
@@ -110,33 +109,44 @@ export function DocsToc({
     rafRef.current = requestAnimationFrame(runFrameRef.current)
   }, [])
 
+  // Tabs mode: follow the hash to know which tab is open.
   React.useEffect(() => {
     if (!tabs) return
     const fromHash = () => {
       const id = decodeURIComponent(window.location.hash.slice(1))
-      setActiveId(tabs.some((t) => t.id === id) ? id : tabs[0].id)
+      setTabId(tabs.some((t) => t.id === id) ? id : tabs[0].id)
     }
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setHeadings(tabs.map((t) => ({ id: t.id, text: t.text, level: 2 as const })))
     fromHash()
     window.addEventListener("hashchange", fromHash)
     return () => window.removeEventListener("hashchange", fromHash)
   }, [tabs])
 
+  // The rail lists the headings of what is on screen: the page, or in tabs
+  // mode only the open tab's panel (its h3 as items, its h4 as sub-items), so
+  // each tab shows its own contents and a tab with none shows no rail.
   React.useEffect(() => {
-    if (tabs) return
-    const root = document.querySelector(contentSelector)
+    let root: Element | null
+    let selector: string
+    if (tabs) {
+      if (!tabId) return
+      root = document.getElementById(`panel-${tabId}`)
+      selector = "h3, h4"
+    } else {
+      root = document.querySelector(contentSelector)
+      selector = "h2, h3"
+    }
     if (!root) return
 
-    const found: Heading[] = Array.from(root.querySelectorAll<HTMLHeadingElement>("h2, h3"))
+    const top = tabs ? "H3" : "H2"
+    const found: Heading[] = Array.from(root.querySelectorAll<HTMLHeadingElement>(selector))
       .filter((h) => h.id)
-      .map((h) => ({ id: h.id, text: h.textContent ?? "", level: h.tagName === "H2" ? 2 : 3 }))
+      .map((h) => ({ id: h.id, text: h.textContent ?? "", level: h.tagName === top ? 2 : 3 }))
 
     // react-hooks/set-state-in-effect false positive: `found` can only be
-    // known by reading the DOM (contentSelector's actual rendered h2/h3s),
-    // which doesn't exist until after this component mounts — there is no
-    // render-time value to derive it from, so this is exactly the
-    // "reading from the DOM" exception the rule's own docs describe
+    // known by reading the DOM (the rendered headings), which doesn't exist
+    // until after this component mounts — there is no render-time value to
+    // derive it from, so this is exactly the "reading from the DOM"
+    // exception the rule's own docs describe
     // (react.dev/reference/eslint-plugin-react-hooks/lints/set-state-in-effect).
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setHeadings(found)
@@ -157,29 +167,12 @@ export function DocsToc({
     })
 
     return () => observer.disconnect()
-  }, [contentSelector, tabs])
-
-  // Tabs mode: the open tab lists its own sub-headings right under it, and a
-  // tab with none lists nothing. Read from the open panel's rendered h3s.
-  React.useEffect(() => {
-    if (!tabs || !activeId) return
-    const panel = document.getElementById(`panel-${activeId}`)
-    const found: Heading[] = panel
-      ? Array.from(panel.querySelectorAll<HTMLHeadingElement>("h3[id]")).map((h) => ({ id: h.id, text: h.textContent ?? "", level: 3 as const }))
-      : []
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setSubs(found)
-  }, [tabs, activeId])
-
-  const shown: Heading[] = React.useMemo(
-    () => (tabs ? headings.flatMap((h) => (h.id === activeId ? [h, ...subs] : [h])) : headings),
-    [tabs, headings, activeId, subs]
-  )
+  }, [contentSelector, tabs, tabId])
 
   React.useEffect(() => {
-    activeIndexRef.current = activeId ? shown.findIndex((h) => h.id === activeId) : null
+    activeIndexRef.current = activeId ? headings.findIndex((h) => h.id === activeId) : null
     startLoop()
-  }, [activeId, shown, startLoop])
+  }, [activeId, headings, startLoop])
 
   React.useEffect(
     () => () => {
@@ -216,13 +209,8 @@ export function DocsToc({
 
   const jumpTo = (id: string) => (e: React.MouseEvent) => {
     e.preventDefault()
-    if (tabs && tabs.some((t) => t.id === id)) {
-      history.replaceState(null, "", `#${id}`)
-      window.dispatchEvent(new Event("hashchange"))
-      return
-    }
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" })
-    if (tabs) return // a sub-heading of the open tab: scroll only, the hash keeps naming the tab
+    if (tabs) return // inside a tab: scroll only, the hash keeps naming the tab
     history.replaceState(null, "", `#${id}`)
     setActiveId(id)
   }
@@ -248,14 +236,14 @@ export function DocsToc({
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
       >
-        {shown.map((h, i) => (
+        {headings.map((h, i) => (
           <li
             key={h.id}
             ref={(el) => {
               itemRefs.current[i] = el
             }}
             className={["line-toc__item", h.level === 3 ? "line-toc__item--sub" : ""].filter(Boolean).join(" ")}
-            aria-current={activeId === h.id && h.level === 2 ? "true" : undefined}
+            aria-current={activeId === h.id ? "true" : undefined}
           >
             <span className="line-toc__marker" aria-hidden="true" />
             <a href={`#${h.id}`} onClick={jumpTo(h.id)} className="line-toc__link">

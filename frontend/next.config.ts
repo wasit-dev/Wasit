@@ -29,7 +29,7 @@ const nextConfig: NextConfig = {
       { source: "/docs/security/service-findings", destination: "/docs/security/disclosure", permanent: true },
       { source: "/docs/security/sdk-findings", destination: "/docs/security/disclosure", permanent: true },
       // The two MCP client pages became one tabbed page, "AI Integrations".
-      { source: "/docs/mcp/claude-code", destination: "/docs/mcp/ai-integrations#claude-code", permanent: true },
+      { source: "/docs/mcp/claude-code", destination: "/docs/mcp/ai-integrations#claude", permanent: true },
       { source: "/docs/mcp/other-clients", destination: "/docs/mcp/ai-integrations#codex", permanent: true },
       // Merged into one "MPP modes" page in the Core Guide.
       { source: "/docs/core/mpp-charge", destination: "/docs/core/mpp-modes", permanent: true },
