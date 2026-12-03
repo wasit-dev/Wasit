@@ -336,11 +336,11 @@ html[data-lp-theme="light"] .lp .lp-glass { color: #0b1b33; border-color: rgba(2
 .lp-pb-head .lp-product-lead { margin-bottom: 0; }
 .lp-pb-cta { margin-top: clamp(24px, 3vw, 36px); display: flex; }
 .lp-pb-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 340px; gap: 20px; }
-.lp-pb { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; padding: 24px; overflow: hidden; border: 1px solid var(--border); border-radius: 24px; background: var(--surface); color: var(--fg); transition: border-color 0.25s ease; }
+.lp-pb { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; padding: 24px; overflow: hidden; border: 1px solid var(--border); border-radius: 24px; background: var(--surface); color: var(--fg); transition: border-color 0.25s ease; }
 .lp-pb:hover { border-color: color-mix(in srgb, var(--link) 45%, var(--border)); opacity: 1; }
 .pb-cli { grid-column: 3 / span 2; grid-row: 1 / span 2; }
 .pb-ci { grid-column: 1 / span 2; grid-row: 2 / span 2; }
-.pb-art { flex: 1; display: grid; place-items: end center; min-height: 0; }
+.pb-art { flex: 1; display: grid; place-items: center; min-height: 0; }
 .pb-text { display: flex; flex-direction: column; gap: 6px; }
 .pb-text b { font-size: 22px; font-weight: 500; line-height: 1.2; }
 .pb-text span { font-size: 16px; line-height: 1.5; color: var(--muted); }
@@ -369,15 +369,15 @@ html[data-lp-theme="light"] .lp .lp-glass { color: #0b1b33; border-color: rgba(2
 @keyframes pb-bar { 0% { transform: scaleY(0.25); } 100% { transform: scaleY(1); } }
 
 /* CLI: the terminal prints its lines again */
-.pb-term { width: 100%; max-width: 640px; border: 1px solid var(--border); border-radius: 16px; background: var(--card-bg); overflow: hidden; font-family: var(--font-jbmono, ui-monospace, monospace); }
-.pb-term-bar { display: flex; align-items: center; gap: 8px; padding: 16px 20px; border-bottom: 1px solid var(--border); }
+.pb-term { width: 100%; max-width: 560px; border: 1px solid var(--border); border-radius: 16px; background: var(--card-bg); overflow: hidden; font-family: var(--font-jbmono, ui-monospace, monospace); }
+.pb-term-bar { display: flex; align-items: center; gap: 7px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
 .pb-term-bar i { width: 10px; height: 10px; border-radius: 50%; background: color-mix(in srgb, var(--fg) 22%, transparent); }
 .pb-term-bar span { margin-left: 8px; font-size: 12px; color: var(--muted); }
-.pb-term-body { padding: 26px 26px 30px; display: grid; gap: 12px; }
-.pb-term-body p { margin: 0; font-size: 16px; line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pb-term-body { padding: 18px 20px 22px; display: grid; gap: 7px; }
+.pb-term-body p { margin: 0; font-size: 14px; line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pb-prompt { color: var(--link); margin-right: 6px; }
 .pb-ok { color: rgb(var(--bento)); margin-right: 6px; }
-.pb-verdict { margin-top: 10px !important; color: var(--link); font-weight: 600; }
+.pb-verdict { margin-top: 6px !important; color: var(--link); font-weight: 600; }
 .pb-caret { display: inline-block; width: 8px; height: 16px; margin-left: 6px; vertical-align: -3px; background: var(--fg); opacity: 0; }
 .lp-pb:hover .pb-line { animation: pb-line 0.4s ease both; animation-delay: var(--d); }
 .lp-pb:hover .pb-caret { animation: pb-caret 1s steps(1) infinite 2.2s; }
@@ -385,29 +385,29 @@ html[data-lp-theme="light"] .lp .lp-glass { color: #0b1b33; border-color: rgba(2
 @keyframes pb-caret { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
 
 /* CI: the pull request's checks tick one by one */
-.pb-pr { width: 100%; max-width: 560px; display: grid; gap: 16px; }
-.pb-pr-head { display: flex; align-items: center; gap: 16px; padding: 18px 20px; border: 1px solid var(--border); border-radius: 14px; background: var(--card-bg); }
+.pb-pr { width: 100%; max-width: 520px; display: grid; gap: 14px; }
+.pb-pr-head { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--card-bg); }
 .pb-pr-ic { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: color-mix(in srgb, var(--fg) 8%, transparent); color: var(--link); }
 .pb-pr-t { display: flex; flex-direction: column; flex: 1; min-width: 0; }
-.pb-pr-t b { font-size: 18px; font-weight: 500; }
+.pb-pr-t b { font-size: 16px; font-weight: 500; }
 .pb-pr-t small { font-size: 13px; color: var(--muted); }
 .pb-pr-pill { position: relative; display: inline-grid; padding: 5px 12px; border-radius: 999px; background: rgba(var(--bento), 0.16); color: var(--link); font-size: 13px; font-weight: 600; }
 .pb-pr-pill > span { grid-area: 1 / 1; text-align: center; }
 .pb-pr-run { opacity: 0; }
-.lp-pb:hover .pb-pr-run { animation: pb-run 1.25s ease both; }
-.lp-pb:hover .pb-pr-done { animation: pb-done 1.25s ease both; }
+.lp-pb:hover .pb-pr-run { animation: pb-run 3.8s ease both; }
+.lp-pb:hover .pb-pr-done { animation: pb-done 3.8s ease both; }
 @keyframes pb-run { 0%, 88% { opacity: 1; } 96%, 100% { opacity: 0; } }
 @keyframes pb-done { 0%, 88% { opacity: 0; } 96%, 100% { opacity: 1; } }
-.lp .pb-steps { list-style: none; margin: 0; padding: 18px 22px; display: grid; gap: 0; border: 1px solid var(--border); border-radius: 14px; background: var(--card-bg); }
-.pb-steps li { position: relative; display: flex; align-items: center; gap: 14px; padding: 13px 0; font-size: 17px; }
-.pb-steps li + li::before { content: ""; position: absolute; left: 7.5px; top: -13px; height: 26px; width: 1px; background: var(--border); }
+.lp .pb-steps { list-style: none; margin: 0; padding: 12px 16px; display: grid; gap: 0; border: 1px solid var(--border); border-radius: 14px; background: var(--card-bg); }
+.pb-steps li { position: relative; display: flex; align-items: center; gap: 12px; padding: 9px 0; font-size: 15px; }
+.pb-steps li + li::before { content: ""; position: absolute; left: 7.5px; top: -9px; height: 18px; width: 1px; background: var(--border); }
 .pb-dot { display: grid; place-items: center; width: 16px; height: 16px; color: #fff; }
 .pb-dot-bg { fill: var(--fg); }
 .pb-dot { color: var(--bg); }
 .pb-tick { stroke-dasharray: 1; stroke-dashoffset: 0; }
-.lp-pb:hover .pb-steps li .pb-dot-bg { animation: pb-dot 0.2s ease both; animation-delay: var(--d); }
-.lp-pb:hover .pb-steps li .pb-tick { animation: pb-draw 0.2s ease both; animation-delay: calc(var(--d) + 0.06s); }
-.lp-pb:hover .pb-steps li > span:last-child { animation: pb-step 0.2s ease both; animation-delay: var(--d); }
+.lp-pb:hover .pb-steps li .pb-dot-bg { animation: pb-dot 0.5s ease both; animation-delay: var(--d); }
+.lp-pb:hover .pb-steps li .pb-tick { animation: pb-draw 0.5s ease both; animation-delay: calc(var(--d) + 0.15s); }
+.lp-pb:hover .pb-steps li > span:last-child { animation: pb-step 0.5s ease both; animation-delay: var(--d); }
 @keyframes pb-dot { from { fill: transparent; stroke: var(--border); stroke-width: 1; } to { fill: var(--fg); } }
 @keyframes pb-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes pb-step { from { opacity: 0.35; } to { opacity: 1; } }
@@ -445,3 +445,8 @@ html[data-lp-theme="light"] .lp .lp-glass { color: #0b1b33; border-color: rgba(2
 @keyframes pb-set { 0%, 50% { opacity: 0; } 58%, 92% { opacity: 1; } 100% { opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) { .lp-pb * { animation: none !important; } }
+
+/* Glass surfaces: some of the pictures' own objects are frosted glass, lit from the top edge. */
+.lp-pb { background: linear-gradient(155deg, color-mix(in srgb, var(--link) 9%, var(--surface)), var(--surface) 62%); }
+.pb-pr-head, .pb-row, .pb-hub-c, .pb-hub-n, .pb-node { background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04)); border-color: rgba(255, 255, 255, 0.14); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 10px 26px -14px rgba(0, 0, 0, 0.7); }
+html[data-lp-theme="light"] .lp .pb-pr-head, html[data-lp-theme="light"] .lp .pb-row, html[data-lp-theme="light"] .lp .pb-hub-c, html[data-lp-theme="light"] .lp .pb-hub-n, html[data-lp-theme="light"] .lp .pb-node { background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.55)); border-color: rgba(10, 40, 100, 0.12); box-shadow: inset 0 1px 0 #fff, 0 10px 26px -14px rgba(10, 40, 100, 0.35); }

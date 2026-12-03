@@ -88,7 +88,7 @@ export function ProductBento() {
           </div>
           <ul className="pb-steps">
             {CHECKS.map((c, i) => (
-              <li key={c} style={{ ["--d" as string]: `${0.1 + i * 0.16}s` }}>
+              <li key={c} style={{ ["--d" as string]: `${0.3 + i * 0.55}s` }}>
                 <span className="pb-dot"><svg viewBox="0 0 16 16" width="16" height="16"><circle cx="8" cy="8" r="7.5" className="pb-dot-bg" />{TICK}</svg></span>
                 <span>{c.split(" · ")[1]}</span>
               </li>
