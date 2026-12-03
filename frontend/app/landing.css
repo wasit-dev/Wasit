@@ -46,8 +46,8 @@ html[data-lp-theme="light"] .lp {
   --dim: #a3a3a0;
   --border: #e8e7e3;
   --surface: #ffffff;
-  --link: #1456f0;
-  --bento: 20, 86, 240;
+  --link: #2a8dff;
+  --bento: 42, 141, 255;
   --card-bg: #f4f4f2;
   --face-border: #dcdad5;
   --silk: url("/landing/silk-blue.webp");
@@ -59,7 +59,7 @@ html[data-lp-theme="light"] .lp {
   --g2: #6b7280;
   --lb2: #5b6472;
   --xx: #111827;
-  --bl: #1565d8;
+  --bl: #2a8dff;
   --fh: #0a3d9e;
   --pc: #ffffff;
 }
