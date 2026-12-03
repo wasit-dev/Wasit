@@ -362,8 +362,8 @@ html[data-lp-theme="light"] .lp .lp-glass { background: rgba(255, 255, 255, 0.62
 
 /* MPP: many small payments */
 .pb-bars { display: flex; align-items: flex-end; justify-content: center; gap: 9px; width: 100%; height: 150px; }
-.pb-bars i { flex: 1; max-width: 26px; height: var(--h); border-radius: 7px; background: color-mix(in srgb, var(--fg) 14%, transparent); transform-origin: bottom; }
-.pb-bars i.pb-hot { background: var(--fg); }
+.pb-bars i { flex: 1; max-width: 26px; height: var(--h); border-radius: 7px; background: rgba(var(--bento), 0.2); transform-origin: bottom; }
+.pb-bars i.pb-hot { background: var(--link); box-shadow: 0 0 18px -2px rgba(var(--bento), 0.55); }
 .lp-pb:hover .pb-bars i { animation: pb-bar 1.5s ease-in-out infinite alternate; animation-delay: calc(var(--i) * 0.11s); }
 @keyframes pb-bar { 0% { transform: scaleY(0.25); } 100% { transform: scaleY(1); } }
 
