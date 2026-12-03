@@ -491,6 +491,6 @@ html[data-lp-theme="light"] .lp .lp-section::before, html[data-lp-theme="light"]
 
 /* Gradient text on the hero's second line (the idea of React Bits' Gradient Text): a slow drift of light across the words. */
 .lp-gtext { background-image: linear-gradient(90deg, #ffffff 0%, #a9d2ff 25%, #2a8dff 50%, #a9d2ff 75%, #ffffff 100%); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; animation: lp-gtext 9s ease-in-out infinite alternate; }
-html[data-lp-theme="light"] .lp .lp-gtext { background-image: linear-gradient(90deg, #171717 0%, #14337a 28%, #0a45ad 50%, #14337a 72%, #171717 100%); }
+html[data-lp-theme="light"] .lp .lp-gtext { background-image: linear-gradient(90deg, #111111 0%, #0b3fb0 28%, #1b6dff 50%, #0b3fb0 72%, #111111 100%); filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.75)) drop-shadow(0 0 2px rgba(255, 255, 255, 0.7)); }
 @keyframes lp-gtext { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
 @media (prefers-reduced-motion: reduce) { .lp-gtext { animation: none; background-position: 50% 50%; } }
