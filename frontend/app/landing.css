@@ -118,7 +118,7 @@ html[data-lp-theme="light"] .lp .only-light { display: block; }
 .lp-hero p { max-width: 620px; margin-bottom: 44px; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.55; }
 .lp-btns { display: flex; flex-wrap: wrap; gap: 16px; }
 .lp-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 28px; font-weight: 500; font-size: 16px; border-radius: 12px; }
-.lp-btn-primary { background: #2a8dff; color: #000; font-weight: 600; border-radius: 15px; }
+.lp-btn-primary { background: #2a8dff; color: #000; font-weight: 600; border-radius: 14px; }
 .lp-btn-ghost { border: 1px solid #fff; border-radius: 8px; color: #fff; }
 
 /* ---------- About: who we build for ---------- */
@@ -290,7 +290,7 @@ html[data-lp-theme="light"] .lp .lp-nav-links { color: rgba(0,0,0,0.78); }
 html[data-lp-theme="light"] .lp .lp-hero { color: var(--fg); }
 html[data-lp-theme="light"] .lp .nav-search, html[data-lp-theme="light"] .lp .lp-icon-btn { background: rgba(255,255,255,0.65); border-color: rgba(0,0,0,0.16); color: #111; }
 html[data-lp-theme="light"] .lp .nav-search kbd { border-color: rgba(0,0,0,0.2); color: #111; }
-html[data-lp-theme="light"] .lp .lp-glass { background: rgba(255, 255, 255, 0.62); border: 1px solid rgba(255, 255, 255, 0.85); color: #171717; border-radius: 999px; -webkit-backdrop-filter: blur(12px) saturate(150%); backdrop-filter: blur(12px) saturate(150%); box-shadow: 0 8px 22px -14px rgba(10, 40, 100, 0.45); }
+html[data-lp-theme="light"] .lp .lp-glass { background: rgba(255, 255, 255, 0.62); border: 1px solid rgba(255, 255, 255, 0.85); color: #171717; -webkit-backdrop-filter: blur(12px) saturate(150%); backdrop-filter: blur(12px) saturate(150%); box-shadow: 0 8px 22px -14px rgba(10, 40, 100, 0.45); }
 
 /* Pinned "who we build for": the track is three screens tall, the sticky
    child holds one screen and the prism turns with the scroll. */
@@ -305,7 +305,7 @@ html[data-lp-theme="light"] .lp .lp-glass { background: rgba(255, 255, 255, 0.62
 .lp-who-sticky .lp-who-desc { font-size: 16px; }
 
 /* Glass button (secondary hero action): translucent fill, backdrop blur, a bright top edge. */
-.lp-glass { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 0 28px; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 14px; color: #fff; font-weight: 500; font-size: 16px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.05)); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 10px 26px -14px rgba(0, 0, 0, 0.7); transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease; }
+.lp-glass { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 28px; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 14px; color: #fff; font-weight: 500; font-size: 16px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.05)); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 10px 26px -14px rgba(0, 0, 0, 0.7); transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease; }
 .lp-glass:hover { background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.08)); border-color: rgba(var(--bento), 0.7); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 0 22px -4px rgba(var(--bento), 0.55); opacity: 1; }
 
 /* Line-by-line rise (components/landing/LineReveal.tsx) */
@@ -480,9 +480,8 @@ html[data-lp-theme="light"] .lp .pb-pr-head, html[data-lp-theme="light"] .lp .pb
 /* ---------- Light theme, after Varial's site: warm off-white, near-black text, white cards with soft shadows,
    black pill buttons, blue labels, and no halos (the hero keeps the silk). ---------- */
 html[data-lp-theme="light"] .lp .lp-eyebrow, html[data-lp-theme="light"] .lp .lp-product-top span:first-child { color: var(--link); font-weight: 600; letter-spacing: 0.18em; }
-html[data-lp-theme="light"] .lp .lp-nav-links { gap: 30px; padding: 11px 28px; border: 1px solid #eceae6; border-radius: 999px; background: rgba(255, 255, 255, 0.92); box-shadow: 0 8px 24px -16px rgba(23, 23, 23, 0.3); color: #171717; }
-html[data-lp-theme="light"] .lp .lp-btn-primary, html[data-lp-theme="light"] .lp .lp-btn-solid { background: #171717; color: #fff; border-radius: 999px; }
-html[data-lp-theme="light"] .lp .lp-glass { background: rgba(255, 255, 255, 0.62); border: 1px solid rgba(255, 255, 255, 0.85); color: #171717; border-radius: 999px; -webkit-backdrop-filter: blur(12px) saturate(150%); backdrop-filter: blur(12px) saturate(150%); box-shadow: 0 8px 22px -14px rgba(10, 40, 100, 0.45); }
+html[data-lp-theme="light"] .lp .lp-btn-primary, html[data-lp-theme="light"] .lp .lp-btn-solid { background: #171717; color: #fff; }
+html[data-lp-theme="light"] .lp .lp-glass { background: rgba(255, 255, 255, 0.62); border: 1px solid rgba(255, 255, 255, 0.85); color: #171717; -webkit-backdrop-filter: blur(12px) saturate(150%); backdrop-filter: blur(12px) saturate(150%); box-shadow: 0 8px 22px -14px rgba(10, 40, 100, 0.45); }
 html[data-lp-theme="light"] .lp .lp-glass:hover { background: rgba(255, 255, 255, 0.9); border-color: #fff; }
 html[data-lp-theme="light"] .lp .lp-pb, html[data-lp-theme="light"] .lp .lp-card, html[data-lp-theme="light"] .lp .lp-dev-card { background: #fff; box-shadow: 0 14px 34px -22px rgba(23, 23, 23, 0.28); }
 html[data-lp-theme="light"] .lp .lp-pb { background-clip: padding-box; }
