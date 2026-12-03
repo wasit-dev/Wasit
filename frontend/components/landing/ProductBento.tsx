@@ -77,7 +77,7 @@ export function ProductBento() {
       </Tile>
 
       {/* CI: what a pull request shows. */}
-      <Tile href={ACTION_URL} external className="pb-ci" title="CI workflow" desc="A check and one updated comment on every pull request.">
+      <Tile href={ACTION_URL} external className="pb-ci" title="CI workflow" desc="Automate payment checks and surface verification results on every pull request.">
         <div className="pb-pr" aria-hidden="true">
           <div className="pb-pr-head">
             <span className="pb-pr-ic">
@@ -88,7 +88,7 @@ export function ProductBento() {
           </div>
           <ul className="pb-steps">
             {CHECKS.map((c, i) => (
-              <li key={c} style={{ ["--d" as string]: `${0.2 + i * 0.35}s` }}>
+              <li key={c} style={{ ["--d" as string]: `${0.1 + i * 0.16}s` }}>
                 <span className="pb-dot"><svg viewBox="0 0 16 16" width="16" height="16"><circle cx="8" cy="8" r="7.5" className="pb-dot-bg" />{TICK}</svg></span>
                 <span>{c.split(" · ")[1]}</span>
               </li>
