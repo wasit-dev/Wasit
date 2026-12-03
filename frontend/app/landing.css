@@ -290,7 +290,7 @@ html[data-lp-theme="light"] .lp .lp-nav-links { color: rgba(0,0,0,0.78); }
 html[data-lp-theme="light"] .lp .lp-hero { color: var(--fg); }
 html[data-lp-theme="light"] .lp .nav-search, html[data-lp-theme="light"] .lp .lp-icon-btn { background: rgba(255,255,255,0.65); border-color: rgba(0,0,0,0.16); color: #111; }
 html[data-lp-theme="light"] .lp .nav-search kbd { border-color: rgba(0,0,0,0.2); color: #111; }
-html[data-lp-theme="light"] .lp .lp-glass { color: #0b1b33; border-color: rgba(255,255,255,0.75); background: linear-gradient(180deg, rgba(255,255,255,0.55), rgba(255,255,255,0.22)); box-shadow: inset 0 1px 0 rgba(255,255,255,0.9), 0 8px 24px -12px rgba(8,40,110,0.45); }
+html[data-lp-theme="light"] .lp .lp-glass { background: rgba(255, 255, 255, 0.62); border: 1px solid rgba(255, 255, 255, 0.85); color: #171717; border-radius: 999px; -webkit-backdrop-filter: blur(12px) saturate(150%); backdrop-filter: blur(12px) saturate(150%); box-shadow: 0 8px 22px -14px rgba(10, 40, 100, 0.45); }
 
 /* Pinned "who we build for": the track is three screens tall, the sticky
    child holds one screen and the prism turns with the scroll. */
@@ -478,18 +478,12 @@ html[data-lp-theme="light"] .lp .pb-pr-head, html[data-lp-theme="light"] .lp .pb
 .lp-who-sticky::before { background: radial-gradient(760px 560px at 74% 52%, rgba(42, 141, 255, 0.12), transparent 70%), radial-gradient(520px 380px at 8% 85%, rgba(42, 141, 255, 0.07), transparent 70%); }
 
 /* ---------- Light theme, after Varial's site: warm off-white, near-black text, white cards with soft shadows,
-   black pill buttons, blue labels, and a soft blue halo behind the picture instead of the silk. ---------- */
+   black pill buttons, blue labels, and no halos (the hero keeps the silk). ---------- */
 html[data-lp-theme="light"] .lp .lp-eyebrow, html[data-lp-theme="light"] .lp .lp-product-top span:first-child { color: var(--link); font-weight: 600; letter-spacing: 0.18em; }
 html[data-lp-theme="light"] .lp .lp-nav-links { gap: 30px; padding: 11px 28px; border: 1px solid #eceae6; border-radius: 999px; background: rgba(255, 255, 255, 0.92); box-shadow: 0 8px 24px -16px rgba(23, 23, 23, 0.3); color: #171717; }
 html[data-lp-theme="light"] .lp .lp-btn-primary, html[data-lp-theme="light"] .lp .lp-btn-solid { background: #171717; color: #fff; border-radius: 999px; }
-html[data-lp-theme="light"] .lp .lp-glass { background: transparent; border: 1px solid #d6d4cf; color: #171717; border-radius: 999px; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
-html[data-lp-theme="light"] .lp .lp-glass:hover { background: #fff; border-color: #bdbab3; box-shadow: 0 8px 22px -14px rgba(23, 23, 23, 0.35); }
+html[data-lp-theme="light"] .lp .lp-glass { background: rgba(255, 255, 255, 0.62); border: 1px solid rgba(255, 255, 255, 0.85); color: #171717; border-radius: 999px; -webkit-backdrop-filter: blur(12px) saturate(150%); backdrop-filter: blur(12px) saturate(150%); box-shadow: 0 8px 22px -14px rgba(10, 40, 100, 0.45); }
+html[data-lp-theme="light"] .lp .lp-glass:hover { background: rgba(255, 255, 255, 0.9); border-color: #fff; }
 html[data-lp-theme="light"] .lp .lp-pb, html[data-lp-theme="light"] .lp .lp-card, html[data-lp-theme="light"] .lp .lp-dev-card { background: #fff; box-shadow: 0 14px 34px -22px rgba(23, 23, 23, 0.28); }
 html[data-lp-theme="light"] .lp .lp-pb { background-clip: padding-box; }
-/* The hero: no silk, a soft blue glow on the right, like the halo behind Varial's phone. */
-html[data-lp-theme="light"] .lp .lp-hero-art .lp-hero-bg, html[data-lp-theme="light"] .lp .lp-hero-art .lp-silk, html[data-lp-theme="light"] .lp .lp-hero-veil { display: none; }
-html[data-lp-theme="light"] .lp .lp-hero-art { background: radial-gradient(560px 520px at 76% 48%, rgba(70, 120, 255, 0.5), rgba(120, 160, 255, 0.24) 46%, transparent 72%), radial-gradient(980px 640px at 72% 42%, rgba(176, 200, 255, 0.4), transparent 70%); }
-html[data-lp-theme="light"] .lp #products::before { background: radial-gradient(640px 460px at 12% 18%, rgba(80, 130, 255, 0.2), transparent 70%), radial-gradient(560px 420px at 92% 82%, rgba(80, 130, 255, 0.16), transparent 70%); }
-html[data-lp-theme="light"] .lp #ecosystem::before { background: radial-gradient(700px 480px at 86% 20%, rgba(80, 130, 255, 0.18), transparent 70%); }
-html[data-lp-theme="light"] .lp #developers::before { background: radial-gradient(760px 520px at 16% 46%, rgba(80, 130, 255, 0.18), transparent 70%); }
-html[data-lp-theme="light"] .lp .lp-who-sticky::before { background: radial-gradient(820px 700px at 74% 52%, rgba(76, 125, 255, 0.5), rgba(120, 160, 255, 0.2) 50%, transparent 74%); }
+html[data-lp-theme="light"] .lp .lp-section::before, html[data-lp-theme="light"] .lp .lp-who-sticky::before { display: none; }

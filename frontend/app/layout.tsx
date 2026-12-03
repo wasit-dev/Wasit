@@ -38,7 +38,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${archivo.variable} ${jetbrainsMono.variable} ${inter.variable} ${lora.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${archivo.variable} ${jetbrainsMono.variable} ${inter.variable} ${lora.variable}`}>
       <body>
         {children}
         {/* Cookieless page-view counts; see /legal/privacy. */}
