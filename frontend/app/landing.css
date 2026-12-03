@@ -39,19 +39,19 @@
   -webkit-font-smoothing: antialiased;
 }
 html[data-lp-theme="light"] .lp {
-  --bg: #ffffff;
-  --alt: #ffffff;
-  --fg: #000000;
-  --muted: #404040;
-  --dim: #a1a1a8;
-  --border: #e4e4e7;
-  --surface: #fafafa;
-  --link: #1565d8;
-  --bento: 21, 101, 216;
-  --card-bg: #f3f6fb;
-  --face-border: #d5dbe5;
+  --bg: #f6f6f5;
+  --alt: #f6f6f5;
+  --fg: #171717;
+  --muted: #6a6a68;
+  --dim: #a3a3a0;
+  --border: #e8e7e3;
+  --surface: #ffffff;
+  --link: #1456f0;
+  --bento: 20, 86, 240;
+  --card-bg: #f4f4f2;
+  --face-border: #dcdad5;
   --silk: url("/landing/silk-blue.webp");
-  --cb: #f3f6fb;
+  --cb: #f4f4f2;
   --st: #6b7280;
   --ln: #8791a1;
   --fl: #b4bcc9;
@@ -64,7 +64,7 @@ html[data-lp-theme="light"] .lp {
   --pc: #ffffff;
 }
 body:has(.lp) { background: #06080c; }
-html[data-lp-theme="light"] body:has(.lp) { background: #fff; }
+html[data-lp-theme="light"] body:has(.lp) { background: #f6f6f5; }
 
 .lp *, .lp *::before, .lp *::after { box-sizing: border-box; }
 :where(.lp) a { color: inherit; text-decoration: none; }
@@ -476,4 +476,20 @@ html[data-lp-theme="light"] .lp .pb-pr-head, html[data-lp-theme="light"] .lp .pb
 .lp-who-sticky { isolation: isolate; }
 .lp-who-sticky::before { left: -240px; right: -240px; }
 .lp-who-sticky::before { background: radial-gradient(760px 560px at 74% 52%, rgba(42, 141, 255, 0.12), transparent 70%), radial-gradient(520px 380px at 8% 85%, rgba(42, 141, 255, 0.07), transparent 70%); }
-html[data-lp-theme="light"] .lp .lp-section::before, html[data-lp-theme="light"] .lp .lp-who-sticky::before { display: none; }
+
+/* ---------- Light theme, after Varial's site: warm off-white, near-black text, white cards with soft shadows,
+   black pill buttons, blue labels, and a soft blue halo behind the picture instead of the silk. ---------- */
+html[data-lp-theme="light"] .lp .lp-eyebrow, html[data-lp-theme="light"] .lp .lp-product-top span:first-child { color: var(--link); font-weight: 600; letter-spacing: 0.18em; }
+html[data-lp-theme="light"] .lp .lp-nav-links { gap: 30px; padding: 11px 28px; border: 1px solid #eceae6; border-radius: 999px; background: rgba(255, 255, 255, 0.92); box-shadow: 0 8px 24px -16px rgba(23, 23, 23, 0.3); color: #171717; }
+html[data-lp-theme="light"] .lp .lp-btn-primary, html[data-lp-theme="light"] .lp .lp-btn-solid { background: #171717; color: #fff; border-radius: 999px; }
+html[data-lp-theme="light"] .lp .lp-glass { background: transparent; border: 1px solid #d6d4cf; color: #171717; border-radius: 999px; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+html[data-lp-theme="light"] .lp .lp-glass:hover { background: #fff; border-color: #bdbab3; box-shadow: 0 8px 22px -14px rgba(23, 23, 23, 0.35); }
+html[data-lp-theme="light"] .lp .lp-pb, html[data-lp-theme="light"] .lp .lp-card, html[data-lp-theme="light"] .lp .lp-dev-card { background: #fff; box-shadow: 0 14px 34px -22px rgba(23, 23, 23, 0.28); }
+html[data-lp-theme="light"] .lp .lp-pb { background-clip: padding-box; }
+/* The hero: no silk, a soft blue glow on the right, like the halo behind Varial's phone. */
+html[data-lp-theme="light"] .lp .lp-hero-art .lp-hero-bg, html[data-lp-theme="light"] .lp .lp-hero-art .lp-silk, html[data-lp-theme="light"] .lp .lp-hero-veil { display: none; }
+html[data-lp-theme="light"] .lp .lp-hero-art { background: radial-gradient(560px 520px at 76% 48%, rgba(70, 120, 255, 0.5), rgba(120, 160, 255, 0.24) 46%, transparent 72%), radial-gradient(980px 640px at 72% 42%, rgba(176, 200, 255, 0.4), transparent 70%); }
+html[data-lp-theme="light"] .lp #products::before { background: radial-gradient(640px 460px at 12% 18%, rgba(80, 130, 255, 0.2), transparent 70%), radial-gradient(560px 420px at 92% 82%, rgba(80, 130, 255, 0.16), transparent 70%); }
+html[data-lp-theme="light"] .lp #ecosystem::before { background: radial-gradient(700px 480px at 86% 20%, rgba(80, 130, 255, 0.18), transparent 70%); }
+html[data-lp-theme="light"] .lp #developers::before { background: radial-gradient(760px 520px at 16% 46%, rgba(80, 130, 255, 0.18), transparent 70%); }
+html[data-lp-theme="light"] .lp .lp-who-sticky::before { background: radial-gradient(820px 700px at 74% 52%, rgba(76, 125, 255, 0.5), rgba(120, 160, 255, 0.2) 50%, transparent 74%); }
