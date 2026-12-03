@@ -450,3 +450,11 @@ html[data-lp-theme="light"] .lp .lp-glass { color: #0b1b33; border-color: rgba(2
 .lp-pb { background: linear-gradient(155deg, color-mix(in srgb, var(--link) 9%, var(--surface)), var(--surface) 62%); }
 .pb-pr-head, .pb-row, .pb-hub-c, .pb-hub-n, .pb-node { background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04)); border-color: rgba(255, 255, 255, 0.14); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 10px 26px -14px rgba(0, 0, 0, 0.7); }
 html[data-lp-theme="light"] .lp .pb-pr-head, html[data-lp-theme="light"] .lp .pb-row, html[data-lp-theme="light"] .lp .pb-hub-c, html[data-lp-theme="light"] .lp .pb-hub-n, html[data-lp-theme="light"] .lp .pb-node { background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.55)); border-color: rgba(10, 40, 100, 0.12); box-shadow: inset 0 1px 0 #fff, 0 10px 26px -14px rgba(10, 40, 100, 0.35); }
+
+/* The pointer's light on the product bento: a glowing border around the point under the pointer
+   (the same blue as the developer cards' bento hover), on every tile near it. See ProductGlow.tsx. */
+.lp { --pbg: var(--bento); }
+.lp-pb { isolation: isolate; }
+.lp-pb::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit; opacity: var(--on, 0); transition: opacity 0.35s ease; background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--pbg), 0.07), transparent 65%); }
+.lp-pb::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit; padding: 1.5px; opacity: var(--on, 0); transition: opacity 0.35s ease; background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--pbg), 0.8), rgba(var(--pbg), 0.16) 45%, transparent 72%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.pb-hub-c svg { width: 26px; height: 28px; }

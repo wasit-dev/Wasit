@@ -3,6 +3,7 @@ import { Bento } from "@/components/landing/Bento";
 import { Effects } from "@/components/landing/Effects";
 import { Networks } from "@/components/landing/Networks";
 import { ProductBento } from "@/components/landing/ProductBento";
+import { ProductGlow } from "@/components/landing/ProductGlow";
 import { THEME_SCRIPT, ThemeToggle } from "@/components/landing/ThemeToggle";
 import { Silk } from "@/components/landing/Silk";
 import { Who } from "@/components/landing/Who";
@@ -117,6 +118,7 @@ export default function Home() {
             <p className="lp-product-lead">Wasit is an independent tester for x402 and MPP services. It runs the real payment flow against your service, from your terminal, your AI client or your pull requests, and checks settlement on the chain.</p>
           </div>
           <ProductBento />
+          <ProductGlow />
           <div className="lp-pb-cta" data-rv="fade">
             <Link href="/docs/overview/wasit" className="lp-btn-solid">Explore Wasit Docs</Link>
           </div>
