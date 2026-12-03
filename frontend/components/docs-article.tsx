@@ -99,14 +99,40 @@ const MarkdownH3 = withClientMark("h3")
  * which is also chained after ours so its protocol sanitising is never
  * lost.
  */
+export function DocsMarkdown({ markdown, sourceFile }: { markdown: string; sourceFile?: string }) {
+  return (
+    <ReactMarkdown
+      remarkPlugins={[remarkGfm]}
+      rehypePlugins={[rehypeSlug]}
+      urlTransform={sourceFile ? (url) => defaultUrlTransform(docLinkHref(url, sourceFile)) : defaultUrlTransform}
+      components={{
+        pre: CodeBlock,
+        h2: MarkdownH2,
+        h3: MarkdownH3,
+        table: MarkdownTable,
+        thead: TableHeader,
+        tbody: TableBody,
+        tr: MarkdownRow,
+        th: MarkdownHead,
+        td: MarkdownCell,
+      }}
+    >
+      {markdown}
+    </ReactMarkdown>
+  )
+}
+
 export function DocsArticle({
   markdown,
   slug,
   children,
+  toc = true,
 }: {
   markdown: string
   slug?: string[]
   children?: ReactNode
+  /** Off for a page laid out as tabs, where the table of contents would list hidden panels. */
+  toc?: boolean
 }) {
   const sourceFile = slug ? docSourceFile(slug) : undefined
 
@@ -114,32 +140,11 @@ export function DocsArticle({
     <div className="docs-row flex items-start justify-center gap-12 px-6 py-10 md:px-10">
       <article id="docs-content" className="typeset typeset-docs w-full min-w-0 max-w-[68ch]">
         {slug && <DocsPageActions slug={slug} />}
-        <ReactMarkdown
-          remarkPlugins={[remarkGfm]}
-          rehypePlugins={[rehypeSlug]}
-          urlTransform={
-            sourceFile
-              ? (url) => defaultUrlTransform(docLinkHref(url, sourceFile))
-              : defaultUrlTransform
-          }
-          components={{
-            pre: CodeBlock,
-            h2: MarkdownH2,
-            h3: MarkdownH3,
-            table: MarkdownTable,
-            thead: TableHeader,
-            tbody: TableBody,
-            tr: MarkdownRow,
-            th: MarkdownHead,
-            td: MarkdownCell,
-          }}
-        >
-          {markdown}
-        </ReactMarkdown>
+        {markdown ? <DocsMarkdown markdown={markdown} sourceFile={sourceFile} /> : null}
         {children}
         {slug && <DocsPager slug={slug} />}
       </article>
-      <DocsToc contentSelector="#docs-content" className="sticky top-20 hidden w-56 shrink-0 xl:block" />
+      {toc && <DocsToc contentSelector="#docs-content" className="sticky top-20 hidden w-56 shrink-0 xl:block" />}
     </div>
   )
 }

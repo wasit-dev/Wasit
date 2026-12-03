@@ -276,6 +276,43 @@ export function docSourceFile(slug: string[]): string | undefined {
   return GROUP_SOURCE_FILES[slug[0]];
 }
 
+/**
+ * The MCP guide lists one "##" section per group of clients in the repo file
+ * (docs/guides/mcp.md, which GitHub readers and the packages' READMEs link
+ * into by anchor), but the site serves them as ONE page with a tab per
+ * client. So for those groups, a run of consecutive sections is merged into
+ * a single section here, under one heading; every other file is split as is.
+ */
+const MERGED_SECTIONS: Record<string, { from: number; count: number; heading: string }> = {
+  mcp: { from: 0, count: 2, heading: "MCP Guide - AI Integrations" },
+};
+
+function sectionsOf(groupKey: string, sourceFile: string): { title: string; preamble: string; sections: MdSection[] } {
+  const doc = splitDoc(readRepoDoc(sourceFile));
+  const merge = MERGED_SECTIONS[groupKey];
+  if (!merge) return doc;
+  const run = doc.sections.slice(merge.from, merge.from + merge.count);
+  if (run.length !== merge.count) {
+    throw new Error(`docs: ${sourceFile} no longer has the ${merge.count} consecutive sections lib/content.ts merges.`);
+  }
+  // Each body starts with its own "## heading" line, then perhaps notes that
+  // apply to everything below it, then its "###" parts. Keep all the notes first
+  // and all the parts after, so a section's notes do not end up inside the
+  // last part of the section before it.
+  const pieces = run.map((section) => {
+    const rest = section.body.replace(/^## .*\n/, "");
+    const at = rest.search(/^### /m);
+    return at === -1 ? { notes: rest, parts: "" } : { notes: rest.slice(0, at), parts: rest.slice(at) };
+  });
+  const body = `## ${merge.heading}\n` + pieces.map((p) => p.notes).join("") + pieces.map((p) => p.parts).join("");
+  const sections = [
+    ...doc.sections.slice(0, merge.from),
+    { heading: merge.heading, body },
+    ...doc.sections.slice(merge.from + merge.count),
+  ];
+  return { ...doc, sections };
+}
+
 function findGroup(key: string): DocNavGroup | undefined {
   return DOCS_NAV.find(
     (entry): entry is DocNavGroup => entry.kind === "group" && entry.pages[0]?.slug[0] === key
@@ -295,7 +332,7 @@ function assertDocsInSync(): void {
       throw new Error(`docs: no nav group found for source "${sourceFile}" (key "${key}")`);
     }
 
-    const { sections } = splitDoc(readRepoDoc(sourceFile));
+    const { sections } = sectionsOf(key, sourceFile);
     const expected = group.pages.length - 1; // pages[0] is "Overview"
     if (sections.length !== expected) {
       throw new Error(
@@ -544,7 +581,7 @@ export function resolveDocMarkdown(slug: string[]): { title: string; markdown: s
   const group = findGroup(groupKey);
   if (!sourceFile || !group) return null;
 
-  const { title, preamble, sections } = splitDoc(readRepoDoc(sourceFile));
+  const { title, preamble, sections } = sectionsOf(groupKey, sourceFile);
 
   if (pageSlug === "overview") {
     return { title, markdown: `# ${title}\n\n${preamble}\n` };
@@ -568,4 +605,27 @@ export function allDocSlugs(): string[][] {
   return DOCS_NAV.flatMap((entry) => (entry.kind === "group" ? entry.pages : [entry.page]))
     .map((page) => page.slug)
     .filter((slug) => slug.length > 0);
+}
+
+/**
+ * The "MCP Guide - AI Integrations" page as data, for the tabbed layout: the
+ * notes that apply to every client, then one tab per client with its own
+ * Markdown. Built from the same merged section resolveDocMarkdown serves, so
+ * the plain-Markdown copy and the tabs cannot drift apart.
+ */
+export function getAiIntegrations(): { intro: string; tabs: { id: string; name: string; markdown: string }[] } | null {
+  const resolved = resolveDocMarkdown(["mcp", "ai-integrations"]);
+  if (!resolved) return null;
+  const body = resolved.markdown.replace(/^# .*\n/, "");
+  const [intro, ...parts] = body.split(/^## /m);
+  const tabs = parts.map((part) => {
+    const newline = part.indexOf("\n");
+    const name = plainText(part.slice(0, newline).trim());
+    return {
+      id: name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
+      name,
+      markdown: part.slice(newline + 1).trim(),
+    };
+  });
+  return { intro: intro.trim(), tabs };
 }

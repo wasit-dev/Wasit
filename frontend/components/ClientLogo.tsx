@@ -20,12 +20,12 @@ export type McpClient = { name: string; mark: ClientMark; href: string }
 
 /** Every client the MCP guide gives a config for, in the guide's order. */
 export const MCP_CLIENTS: McpClient[] = [
-  { name: "Claude Code", mark: "claude", href: "/docs/mcp/claude-code#claude-code" },
-  { name: "Claude Desktop", mark: "claude", href: "/docs/mcp/claude-code#claude-desktop" },
-  { name: "Codex", mark: "openai", href: "/docs/mcp/other-clients#codex" },
-  { name: "Cursor", mark: "cursor", href: "/docs/mcp/other-clients#cursor" },
-  { name: "VS Code", mark: "vscode", href: "/docs/mcp/other-clients#vs-code" },
-  { name: "GitHub Copilot CLI", mark: "copilot", href: "/docs/mcp/other-clients#github-copilot-cli" },
+  { name: "Claude Code", mark: "claude", href: "/docs/mcp/ai-integrations#claude-code" },
+  { name: "Claude Desktop", mark: "claude", href: "/docs/mcp/ai-integrations#claude-desktop" },
+  { name: "Codex", mark: "openai", href: "/docs/mcp/ai-integrations#codex" },
+  { name: "Cursor", mark: "cursor", href: "/docs/mcp/ai-integrations#cursor" },
+  { name: "VS Code", mark: "vscode", href: "/docs/mcp/ai-integrations#vs-code" },
+  { name: "GitHub Copilot CLI", mark: "copilot", href: "/docs/mcp/ai-integrations#github-copilot-cli" },
 ]
 
 export function ClientLogo({ mark, className, style }: { mark: ClientMark; className?: string; style?: CSSProperties }) {
