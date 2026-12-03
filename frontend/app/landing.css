@@ -393,26 +393,29 @@ html[data-lp-theme="light"] .lp .lp-glass { background: rgba(255, 255, 255, 0.62
 .pb-pr-pill { position: relative; display: inline-grid; padding: 5px 12px; border-radius: 999px; background: rgba(var(--bento), 0.16); color: var(--link); font-size: 13px; font-weight: 600; }
 .pb-pr-pill > span { grid-area: 1 / 1; text-align: center; }
 .pb-pr-run { opacity: 0; }
-.lp-pb:hover .pb-pr-run { animation: pb-run 5s ease both; }
-.lp-pb:hover .pb-pr-done { animation: pb-done 5s ease both; }
+.lp-pb:hover .pb-pr-run { animation: pb-run 6.4s ease both; }
+.lp-pb:hover .pb-pr-done { animation: pb-done 6.4s ease both; }
 @keyframes pb-run { 0%, 95% { opacity: 1; } 98%, 100% { opacity: 0; } }
 @keyframes pb-done { 0%, 95% { opacity: 0; } 98%, 100% { opacity: 1; } }
 .lp .pb-steps { list-style: none; margin: 0; padding: 12px 16px; display: grid; gap: 0; border: 1px solid var(--border); border-radius: 14px; background: var(--card-bg); }
 .pb-steps li { position: relative; display: flex; align-items: center; gap: 12px; padding: 9px 0; font-size: 15px; }
-.pb-steps li + li::before { content: ""; position: absolute; left: 7.5px; top: -9px; height: 18px; width: 1px; background: var(--border); }
+.pb-steps li + li::before, .pb-steps li + li::after { content: ""; position: absolute; left: 7px; top: -9px; height: 18px; width: 2px; border-radius: 2px; }
+.pb-steps li + li::before { background: var(--border); }
+.pb-steps li + li::after { background: var(--link); transform-origin: top; }
 .pb-dot { display: grid; place-items: center; width: 16px; height: 16px; color: #fff; }
-.pb-dot-bg { fill: var(--fg); }
-.pb-dot { color: var(--bg); }
+.pb-dot-bg { fill: var(--link); }
 .pb-tick { stroke-dasharray: 1; stroke-dashoffset: 0; }
 .pb-spin { opacity: 0; fill: none; stroke: var(--link); stroke-width: 1.8; stroke-linecap: round; stroke-dasharray: 14 27; transform-box: fill-box; transform-origin: center; }
 .pb-mini-spin { display: inline-block; width: 11px; height: 11px; margin-right: 7px; vertical-align: -1px; border: 2px solid rgba(var(--bento), 0.3); border-top-color: rgb(var(--bento)); border-radius: 50%; }
 /* On hover each step runs like a CI job: queued (empty ring), running (spinner), done (check). */
-.lp-pb:hover .pb-steps li .pb-dot-bg { animation: pb-dot 1s ease both; animation-delay: var(--d); }
-.lp-pb:hover .pb-steps li .pb-tick { animation: pb-draw 1s ease both; animation-delay: var(--d); }
-.lp-pb:hover .pb-steps li > span:last-child { animation: pb-step 1s ease both; animation-delay: var(--d); }
-.lp-pb:hover .pb-steps li .pb-spin { animation: pb-spin-show 1s linear var(--d) forwards, pb-rot 0.75s linear infinite; }
+.lp-pb:hover .pb-steps li .pb-dot-bg { animation: pb-dot 0.9s ease both; animation-delay: var(--d); }
+.lp-pb:hover .pb-steps li .pb-tick { animation: pb-draw 0.9s ease both; animation-delay: var(--d); }
+.lp-pb:hover .pb-steps li > span:last-child { animation: pb-step 0.9s ease both; animation-delay: var(--d); }
+.lp-pb:hover .pb-steps li .pb-spin { animation: pb-spin-show 0.9s linear var(--d) forwards, pb-rot 0.75s linear infinite; }
+.lp-pb:hover .pb-steps li + li::after { animation: pb-grow 0.35s ease-out both; animation-delay: calc(var(--d) - 0.35s); }
 .lp-pb:hover .pb-mini-spin { animation: pb-rot 0.75s linear infinite; }
-@keyframes pb-dot { 0%, 78% { fill: transparent; stroke: var(--border); stroke-width: 1.2; } 100% { fill: var(--fg); stroke: var(--fg); stroke-width: 0; } }
+@keyframes pb-dot { 0%, 78% { fill: rgba(var(--bento), 0.14); stroke: rgba(var(--bento), 0.4); stroke-width: 1.5; } 100% { fill: var(--link); stroke: var(--link); stroke-width: 0; } }
+@keyframes pb-grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 @keyframes pb-draw { 0%, 78% { stroke-dashoffset: 1; } 100% { stroke-dashoffset: 0; } }
 @keyframes pb-step { 0%, 78% { opacity: 0.45; } 100% { opacity: 1; } }
 @keyframes pb-spin-show { 0%, 76% { opacity: 1; } 80%, 100% { opacity: 0; } }
