@@ -462,5 +462,7 @@ html[data-lp-theme="light"] .lp .pb-pr-head, html[data-lp-theme="light"] .lp .pb
 .lp { --pbg: var(--bento); }
 .lp-pb { isolation: isolate; }
 .lp-pb::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit; opacity: var(--near, 0); background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--pbg), 0.07), transparent 65%); }
-.lp-pb::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit; padding: calc(1px + 1.8px * var(--near, 0)); opacity: var(--near, 0); background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--pbg), 0.95), rgba(var(--pbg), 0.2) 48%, transparent 72%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.lp-pb::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; border-radius: inherit; padding: calc(1px + 0.8px * var(--near, 0)); background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--pbg), calc(1 * var(--near, 0))), rgba(var(--pbg), calc(0.2 * var(--near, 0))) 46%, transparent 70%), var(--border); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+/* The tile's own border is drawn by that ring (gray, turning blue near the pointer), so no gray line sits beside the blue one. */
+.lp-pb { border-color: transparent; background-clip: padding-box; }
 .pb-hub-c svg { width: 26px; height: 28px; }
