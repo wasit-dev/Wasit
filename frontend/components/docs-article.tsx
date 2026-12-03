@@ -127,12 +127,14 @@ export function DocsArticle({
   slug,
   children,
   toc = true,
+  tocTabs,
 }: {
   markdown: string
   slug?: string[]
   children?: ReactNode
-  /** Off for a page laid out as tabs, where the table of contents would list hidden panels. */
   toc?: boolean
+  /** A page laid out as tabs: the "on this page" rail lists these tabs. */
+  tocTabs?: { id: string; text: string }[]
 }) {
   const sourceFile = slug ? docSourceFile(slug) : undefined
 
@@ -144,7 +146,7 @@ export function DocsArticle({
         {children}
         {slug && <DocsPager slug={slug} />}
       </article>
-      {toc && <DocsToc contentSelector="#docs-content" className="sticky top-20 hidden w-56 shrink-0 xl:block" />}
+      {toc && <DocsToc contentSelector="#docs-content" tabs={tocTabs} className="sticky top-20 hidden w-56 shrink-0 xl:block" />}
     </div>
   )
 }

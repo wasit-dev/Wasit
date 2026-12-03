@@ -26,6 +26,7 @@ export function AiTabs({ tabs, panels }: { tabs: Tab[]; panels: ReactNode[] }) {
   function pick(id: string) {
     setActive(id)
     history.replaceState(null, "", `#${id}`)
+    window.dispatchEvent(new Event("hashchange")) // keeps the "on this page" rail in step
   }
 
   const current = tabs.find((t) => t.id === active) ?? tabs[0]

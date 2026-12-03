@@ -3,7 +3,7 @@ import { notFound } from "next/navigation"
 import { DocsArticle } from "@/components/docs-article"
 import { DocsCards } from "@/components/docs-cards"
 import { AiIntegrations } from "@/components/ai-integrations"
-import { allDocSlugs, resolveDocMarkdown } from "@/lib/content"
+import { allDocSlugs, getAiIntegrations, resolveDocMarkdown } from "@/lib/content"
 
 type Params = { params: Promise<{ slug: string[] }> }
 
@@ -31,8 +31,9 @@ export default async function DocsSlugPage({ params }: Params) {
 
   if (slug[0] === "mcp" && slug[1] === "ai-integrations") {
     // Laid out as one card with a tab per client, not as flowing Markdown.
+    const tocTabs = (getAiIntegrations()?.tabs ?? []).map((t) => ({ id: t.id, text: t.name }))
     return (
-      <DocsArticle markdown="" slug={slug} toc={false}>
+      <DocsArticle markdown="" slug={slug} tocTabs={tocTabs}>
         <AiIntegrations />
       </DocsArticle>
     )

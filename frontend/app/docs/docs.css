@@ -770,7 +770,7 @@ html[data-lp-theme="light"] body:has(.dx) { background: #fff; }
 @media (prefers-reduced-motion: reduce) { .dx-pa-spin { animation-duration: 2.4s; } }
 
 /* AI Integrations: one card, a tab per client. */
-.dx-ai { border: 1px solid var(--border); border-radius: 20px; background: var(--surface); padding: clamp(20px, 3vw, 32px); margin: 8px 0 28px; }
+.dx-ai { margin: 8px 0 28px; }
 .dx-ai-kicker { margin: 0; font-size: 13px; font-weight: 500; letter-spacing: 0.08em; color: var(--muted); }
 .dx-ai h1 { margin: 10px 0 8px; font-size: clamp(26px, 3.4vw, 36px); line-height: 1.12; text-transform: none; }
 .dx-ai-sub { margin: 0; font-size: 16px; line-height: 1.55; color: var(--muted); }

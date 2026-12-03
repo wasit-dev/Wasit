@@ -34,7 +34,20 @@ const FALLOFF_CURVES: Record<Falloff, (p: number) => number> = {
  * scan + IntersectionObserver + click-to-jump) is this component's own
  * addition on top of reactbits' click-only original.
  */
-export function DocsToc({ contentSelector, className }: { contentSelector: string; className?: string }) {
+export function DocsToc({
+  contentSelector,
+  className,
+  tabs,
+}: {
+  contentSelector: string
+  className?: string
+  /**
+   * For a page laid out as tabs (AI Integrations): the rail lists the tabs
+   * instead of scanning headings, follows the URL hash, and a click picks the
+   * tab (the page's tab row listens for the same hash).
+   */
+  tabs?: { id: string; text: string }[]
+}) {
   const [headings, setHeadings] = React.useState<Heading[]>([])
   const [activeId, setActiveId] = React.useState<string | null>(null)
 
@@ -96,6 +109,19 @@ export function DocsToc({ contentSelector, className }: { contentSelector: strin
   }, [])
 
   React.useEffect(() => {
+    if (!tabs) return
+    const fromHash = () => {
+      const id = decodeURIComponent(window.location.hash.slice(1))
+      setActiveId(tabs.some((t) => t.id === id) ? id : tabs[0].id)
+    }
+    setHeadings(tabs.map((t) => ({ id: t.id, text: t.text, level: 2 as const })))
+    fromHash()
+    window.addEventListener("hashchange", fromHash)
+    return () => window.removeEventListener("hashchange", fromHash)
+  }, [tabs])
+
+  React.useEffect(() => {
+    if (tabs) return
     const root = document.querySelector(contentSelector)
     if (!root) return
 
@@ -128,7 +154,7 @@ export function DocsToc({ contentSelector, className }: { contentSelector: strin
     })
 
     return () => observer.disconnect()
-  }, [contentSelector])
+  }, [contentSelector, tabs])
 
   React.useEffect(() => {
     activeIndexRef.current = activeId ? headings.findIndex((h) => h.id === activeId) : null
@@ -170,6 +196,11 @@ export function DocsToc({ contentSelector, className }: { contentSelector: strin
 
   const jumpTo = (id: string) => (e: React.MouseEvent) => {
     e.preventDefault()
+    if (tabs) {
+      history.replaceState(null, "", `#${id}`)
+      window.dispatchEvent(new Event("hashchange"))
+      return
+    }
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" })
     history.replaceState(null, "", `#${id}`)
     setActiveId(id)
