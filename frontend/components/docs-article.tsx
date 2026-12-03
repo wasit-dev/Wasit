@@ -6,6 +6,7 @@ import { ClientLogo, clientMarkForHeading } from "@/components/ClientLogo"
 import { CodeBlock } from "@/components/code-block"
 import { DocsToc } from "@/components/docs-toc"
 import { DocsPager } from "@/components/docs-pager"
+import { DocsPageActions } from "@/components/docs-page-actions"
 import { docLinkHref, docSourceFile } from "@/lib/content"
 import {
   Table,
@@ -112,6 +113,7 @@ export function DocsArticle({
   return (
     <div className="docs-row flex items-start justify-center gap-12 px-6 py-10 md:px-10">
       <article id="docs-content" className="typeset typeset-docs w-full min-w-0 max-w-[68ch]">
+        {slug && <DocsPageActions slug={slug} />}
         <ReactMarkdown
           remarkPlugins={[remarkGfm]}
           rehypePlugins={[rehypeSlug]}
