@@ -483,9 +483,14 @@ html[data-lp-theme="light"] .lp .pb-pr-head, html[data-lp-theme="light"] .lp .pb
 /* ---------- Light theme, after Varial's site: warm off-white, near-black text, white cards with soft shadows,
    black pill buttons, blue labels, and no halos (the hero keeps the silk). ---------- */
 html[data-lp-theme="light"] .lp .lp-eyebrow, html[data-lp-theme="light"] .lp .lp-product-top span:first-child { color: var(--link); font-weight: 600; letter-spacing: 0.18em; }
-html[data-lp-theme="light"] .lp .lp-btn-primary, html[data-lp-theme="light"] .lp .lp-btn-solid { background: #171717; color: #fff; }
 html[data-lp-theme="light"] .lp .lp-glass { background: rgba(255, 255, 255, 0.62); border: 1px solid rgba(255, 255, 255, 0.85); color: #171717; -webkit-backdrop-filter: blur(12px) saturate(150%); backdrop-filter: blur(12px) saturate(150%); box-shadow: 0 8px 22px -14px rgba(10, 40, 100, 0.45); }
 html[data-lp-theme="light"] .lp .lp-glass:hover { background: rgba(255, 255, 255, 0.9); border-color: #fff; }
 html[data-lp-theme="light"] .lp .lp-pb, html[data-lp-theme="light"] .lp .lp-card, html[data-lp-theme="light"] .lp .lp-dev-card { background: #fff; box-shadow: 0 14px 34px -22px rgba(23, 23, 23, 0.28); }
 html[data-lp-theme="light"] .lp .lp-pb { background-clip: padding-box; }
 html[data-lp-theme="light"] .lp .lp-section::before, html[data-lp-theme="light"] .lp .lp-who-sticky::before { display: none; }
+
+/* Gradient text on the hero's second line (the idea of React Bits' Gradient Text): a slow drift of light across the words. */
+.lp-gtext { background-image: linear-gradient(90deg, #ffffff 0%, #a9d2ff 25%, #2a8dff 50%, #a9d2ff 75%, #ffffff 100%); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; animation: lp-gtext 9s ease-in-out infinite alternate; }
+html[data-lp-theme="light"] .lp .lp-gtext { background-image: linear-gradient(90deg, #171717 0%, #14337a 28%, #0a45ad 50%, #14337a 72%, #171717 100%); }
+@keyframes lp-gtext { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+@media (prefers-reduced-motion: reduce) { .lp-gtext { animation: none; background-position: 50% 50%; } }

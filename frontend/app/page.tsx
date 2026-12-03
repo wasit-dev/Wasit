@@ -89,7 +89,7 @@ export default function Home() {
         </header>
 
         <section className="lp-hero lp-pad">
-          <h1 className="serif">The trust layer for<br />Machine Payment</h1>
+          <h1 className="serif">The trust layer for<br /><span className="lp-gtext">Machine Payment</span></h1>
           <p>Wasit Labs builds testing tools to make autonomous payments verifiable, transparent, and dependable.</p>
           <div className="lp-btns">
             <a href="#products" className="lp-btn lp-btn-primary">
