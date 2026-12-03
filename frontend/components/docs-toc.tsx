@@ -50,6 +50,8 @@ export function DocsToc({
 }) {
   const [headings, setHeadings] = React.useState<Heading[]>([])
   const [activeId, setActiveId] = React.useState<string | null>(null)
+  // Tabs mode only: the sub-headings inside the open tab's panel.
+  const [subs, setSubs] = React.useState<Heading[]>([])
 
   const listRef = React.useRef<HTMLUListElement>(null)
   const itemRefs = React.useRef<(HTMLLIElement | null)[]>([])
@@ -114,6 +116,7 @@ export function DocsToc({
       const id = decodeURIComponent(window.location.hash.slice(1))
       setActiveId(tabs.some((t) => t.id === id) ? id : tabs[0].id)
     }
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setHeadings(tabs.map((t) => ({ id: t.id, text: t.text, level: 2 as const })))
     fromHash()
     window.addEventListener("hashchange", fromHash)
@@ -156,10 +159,27 @@ export function DocsToc({
     return () => observer.disconnect()
   }, [contentSelector, tabs])
 
+  // Tabs mode: the open tab lists its own sub-headings right under it, and a
+  // tab with none lists nothing. Read from the open panel's rendered h3s.
   React.useEffect(() => {
-    activeIndexRef.current = activeId ? headings.findIndex((h) => h.id === activeId) : null
+    if (!tabs || !activeId) return
+    const panel = document.getElementById(`panel-${activeId}`)
+    const found: Heading[] = panel
+      ? Array.from(panel.querySelectorAll<HTMLHeadingElement>("h3[id]")).map((h) => ({ id: h.id, text: h.textContent ?? "", level: 3 as const }))
+      : []
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setSubs(found)
+  }, [tabs, activeId])
+
+  const shown: Heading[] = React.useMemo(
+    () => (tabs ? headings.flatMap((h) => (h.id === activeId ? [h, ...subs] : [h])) : headings),
+    [tabs, headings, activeId, subs]
+  )
+
+  React.useEffect(() => {
+    activeIndexRef.current = activeId ? shown.findIndex((h) => h.id === activeId) : null
     startLoop()
-  }, [activeId, headings, startLoop])
+  }, [activeId, shown, startLoop])
 
   React.useEffect(
     () => () => {
@@ -196,12 +216,13 @@ export function DocsToc({
 
   const jumpTo = (id: string) => (e: React.MouseEvent) => {
     e.preventDefault()
-    if (tabs) {
+    if (tabs && tabs.some((t) => t.id === id)) {
       history.replaceState(null, "", `#${id}`)
       window.dispatchEvent(new Event("hashchange"))
       return
     }
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" })
+    if (tabs) return // a sub-heading of the open tab: scroll only, the hash keeps naming the tab
     history.replaceState(null, "", `#${id}`)
     setActiveId(id)
   }
@@ -227,14 +248,14 @@ export function DocsToc({
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
       >
-        {headings.map((h, i) => (
+        {shown.map((h, i) => (
           <li
             key={h.id}
             ref={(el) => {
               itemRefs.current[i] = el
             }}
             className={["line-toc__item", h.level === 3 ? "line-toc__item--sub" : ""].filter(Boolean).join(" ")}
-            aria-current={activeId === h.id ? "true" : undefined}
+            aria-current={activeId === h.id && h.level === 2 ? "true" : undefined}
           >
             <span className="line-toc__marker" aria-hidden="true" />
             <a href={`#${h.id}`} onClick={jumpTo(h.id)} className="line-toc__link">
