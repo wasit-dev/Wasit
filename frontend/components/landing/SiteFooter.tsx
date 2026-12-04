@@ -7,7 +7,7 @@ const MAIL = "contact@usewasit.dev";
 
 const FOOTER_COLS = [
   { title: "Product", links: [["Command line", "/docs/cli/overview"], ["MCP server", "/docs/mcp/overview"], ["GitHub Action", ACTION_URL], ["Check catalogue", "/docs/checks/overview"]] },
-  { title: "Resources", links: [["Docs", "/docs/overview/wasit"], ["Security", "/docs/security/overview"], ["GitHub", GITHUB_URL]] },
+  { title: "Resources", links: [["Docs", "/docs/overview/wasit"], ["Changelog", "/changelog"], ["Hackathon", "/hackathon"], ["Security", "/docs/security/overview"], ["GitHub", GITHUB_URL]] },
   { title: "Legal", links: [["Privacy", "/legal/privacy"], ["Terms", "/legal/terms"]] },
 ];
 

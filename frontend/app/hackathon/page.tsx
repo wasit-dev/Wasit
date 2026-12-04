@@ -1,6 +1,4 @@
 import type { Metadata } from "next"
-import { Nav } from "@/components/Nav"
-import { Footer } from "@/components/Footer"
 import { HACKATHON, SHOWCASE, safeHttpsUrl, stellarTestnetTxUrl } from "@/lib/hackathon"
 import "./hackathon.css"
 
@@ -19,10 +17,9 @@ export default function HackathonPage() {
 
   return (
     <>
-      <Nav />
-      <div className="wrap legal-page-wrap">
-        <div className="article-wrap">
-          <article className="typeset hackathon">
+      <div className="dx-legal">
+        <div className="dx-legal-row">
+          <article className="typeset typeset-docs hackathon">
             <h1>{name}</h1>
             <p className="hackathon-dates">{formatRange(starts, ends)}</p>
             <p>
@@ -86,7 +83,6 @@ export default function HackathonPage() {
           </article>
         </div>
       </div>
-      <Footer />
     </>
   )
 }

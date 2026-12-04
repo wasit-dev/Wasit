@@ -1,8 +1,6 @@
 import type { Metadata } from "next"
 import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
-import { Nav } from "@/components/Nav"
-import { Footer } from "@/components/Footer"
 import { readReleases } from "@/lib/changelog"
 import "./changelog.css"
 
@@ -16,10 +14,9 @@ export default function ChangelogPage() {
 
   return (
     <>
-      <Nav />
-      <div className="wrap legal-page-wrap">
-        <div className="article-wrap">
-          <article className="typeset changelog">
+      <div className="dx-legal">
+        <div className="dx-legal-row">
+          <article className="typeset typeset-docs changelog">
             <h1>Changelog</h1>
             <p>
               Every release of Wasit, newest first. This page renders{" "}
@@ -56,7 +53,6 @@ export default function ChangelogPage() {
           </article>
         </div>
       </div>
-      <Footer />
     </>
   )
 }

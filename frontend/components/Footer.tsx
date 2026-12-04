@@ -12,14 +12,12 @@ const FOOTER_COLUMNS: { title: string; links: { label: string; href: string; ext
     links: [
       { label: "Docs", href: "/docs" },
       { label: "Check Catalogue", href: "/docs/checks/overview" },
-      { label: "Changelog", href: "/changelog" },
       { label: "npm", href: NPM_URL, external: true },
     ],
   },
   {
     title: "Community",
     links: [
-      { label: "Hackathon", href: "/hackathon" },
       { label: "X", href: X_URL, external: true },
       { label: "GitHub", href: GITHUB_URL, external: true },
     ],
