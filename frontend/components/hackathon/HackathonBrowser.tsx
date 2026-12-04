@@ -4,6 +4,7 @@ import Link from "next/link"
 import { useMemo, useState } from "react"
 import { useSearchParams } from "next/navigation"
 import { useNow } from "@/hooks/use-now"
+import { FollowLinks } from "@/components/hackathon/FollowLinks"
 import { Check, Group } from "@/components/hackathon/filters"
 import GlideSelect from "@/components/ui/GlideSelect"
 import { CoverArt } from "@/components/hackathon/art"
@@ -107,6 +108,7 @@ export function HackathonBrowser({ items }: { items: Item[] }) {
             )}
           </Group>
         )}
+        <FollowLinks />
       </aside>
 
       <section className="hk-main">
