@@ -33,9 +33,10 @@ function round(points: [number, number][], r = 3.2): string {
   return d + "Z"
 }
 
-/** Flat coordinates on the top of a box (u along x, v along y), and the left face (y plane, reads towards +x). */
+/** Flat coordinates on the top of a box (u along x, v along y), the left face (y plane, reads towards +x) and the right face (x plane, reads towards -y; pass its depth d). */
 const onTop = (x: number, y: number, z: number) => `matrix(${C} 0.5 ${-C} 0.5 ${at(P(x, y, z))})`
 const onLeft = (x: number, y: number, z: number) => `matrix(${C} 0.5 0 1 ${at(P(x, y, z))})`
+const onRight = (xr: number, y: number, d: number, z: number) => `matrix(${C} -0.5 0 1 ${at(P(xr, y + d, z))})`
 
 type B = { x: number; y: number; z?: number; w: number; d: number; h: number; top?: string; left?: string; right?: string; shadow?: boolean; r?: number }
 
@@ -82,6 +83,51 @@ function Cyl({ cx, cy, rx, h, g = "il-g-grey", ry }: { cx: number; cy: number; r
     <g>
       <path d={`M${cx - rx} ${cy} v${h} a${rx} ${e} 0 0 0 ${2 * rx} 0 v${-h} Z`} fill={`url(#${g})`} className="il-line" />
       <ellipse cx={cx} cy={cy} rx={rx} ry={e} className="il-top" />
+    </g>
+  )
+}
+
+function Cable({ from, c1, c2, to, cls = "il-cable" }: { from: [number, number]; c1: [number, number]; c2: [number, number]; to: [number, number]; cls?: string }) {
+  return <path d={`M${at(from)} C ${at(c1)}, ${at(c2)}, ${at(to)}`} className={cls} />
+}
+
+/** A retro monitor: a deep body, a bezel and a glowing screen. The screen shows `children`, in the screen's flat 60 x 40 box. */
+function Monitor({ children }: { children: React.ReactNode }) {
+  return (
+    <g>
+      <Box x={32} y={-16} z={10} w={52} d={34} h={54} r={5} shadow />
+      <Box x={8} y={8} w={92} d={66} h={78} r={7} shadow />
+      <g transform={onRight(100, 8, 66, 78)}>
+        {[26, 33, 40, 47].map((v) => (
+          <line key={v} x1="10" y1={v} x2="38" y2={v} className="il-vent" />
+        ))}
+      </g>
+      <g transform={onLeft(8, 74, 78)}>
+        <rect x="6" y="6" width="80" height="54" rx="8" className="il-bezel" />
+        <rect x="11" y="11" width="70" height="44" rx="5" className="il-screen" />
+        <g transform="translate(16 15)">{children}</g>
+        <path d="M6 64 H86" className="il-seam" />
+        <rect x="8" y="68" width="46" height="3" rx="1.5" className="il-slot" />
+        <rect x="8" y="73" width="9" height="3" rx="1.5" className="il-led" />
+      </g>
+    </g>
+  )
+}
+
+/** A low station with a slot on top and a card standing in it. `card` is drawn on the card's face. */
+function Station({ x, y, children }: { x: number; y: number; children: React.ReactNode }) {
+  return (
+    <g>
+      <Box x={x} y={y} w={80} d={72} h={22} r={5} shadow />
+      <g transform={onTop(x, y, 22)}>
+        <rect x="8" y="8" width="64" height="56" rx="8" className="il-inset" />
+      </g>
+      <g transform={onLeft(x, y + 72, 22)}>
+        <rect x="10" y="9" width="46" height="3.4" rx="1.7" className="il-slot" />
+        <rect x="10" y="14" width="30" height="2.4" rx="1.2" className="il-led-bar" />
+        <rect x="46" y="14" width="22" height="8" rx="2.5" className="il-port" />
+      </g>
+      {children}
     </g>
   )
 }
@@ -148,35 +194,49 @@ function Seated({ x, y, acc = false, cap = false }: { x: number; y: number; acc?
   )
 }
 
-/** Hackathon: an awards stage with the banner, a podium of three steps with a trophy on the first, and two builders on the others. */
+/** Hackathon: a scoreboard monitor, a submission station with a project card in it, a keyboard and a trophy. */
 export function HackathonIllustration() {
-  const steps = [
-    { x: 28, h: 26, n: "2" },
-    { x: 68, h: 42, n: "1" },
-    { x: 108, h: 16, n: "3" },
-  ]
-  const [tx, ty] = P(88, 41, 54)
+  const bars = [4, 7, 5, 9, 12, 8, 14, 10, 6, 11, 16, 9]
+  const SX = 128
+  const SY = 64
   return (
-    <svg className="hk-ill" viewBox="236 44 240 262" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false">
+    <svg className="hk-ill" viewBox="150 40 330 350" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false">
       <Defs />
-      <Banner />
-      <Box x={10} y={6} w={150} d={70} h={12} r={3} shadow />
-      <g transform={onTop(10, 6, 12)}>
-        <path d="M6 8 H144 M6 62 H144" className="il-seam" />
-      </g>
-      {steps.map((st) => (
-        <g key={st.n}>
-          <Box x={st.x} y={22} z={12} w={40} d={40} h={st.h} r={3} />
-          <g transform={onLeft(st.x, 62, 12 + st.h)}>
-            <text x="20" y={st.h > 20 ? 20 : 12} textAnchor="middle" className="il-num">{st.n}</text>
-          </g>
+      <Cable from={P(100, 44, 12)} c1={[P(100, 44, 12)[0] + 70, P(100, 44, 12)[1] + 60]} c2={[P(146, 180, 4)[0] - 90, P(146, 180, 4)[1] - 20]} to={P(146, 180, 4)} />
+      <Monitor>
+        <text x="2" y="9" className="il-mono">VERIFIED</text>
+        <rect x="52" y="2" width="7" height="2.4" rx="1.2" className="il-pixel" />
+        {bars.map((h, i) => (
+          <rect key={i} x={2 + i * 4.7} y={38 - h * 1.5} width="3.8" height={h * 1.5} rx="0.6" className="il-pixel" />
+        ))}
+        <path d="M2 38.6 H58" className="il-pixel-line" />
+      </Monitor>
+      <Station x={SX} y={SY}>
+        <Box x={SX + 24} y={SY + 22} z={22} w={36} d={3} h={74} left="il-card-dark-l" right="il-card-dark-r" top="il-card-dark-t" r={2.4} />
+        <g transform={onLeft(SX + 24, SY + 25, 96)}>
+          <rect x="4" y="6" width="22" height="6" rx="2" className="il-stripe" />
         </g>
-      ))}
-      <Standing x={40} y={34} z={12 + 26} />
-      <Standing x={120} y={34} z={12 + 16} acc={false} />
-      <g transform={`translate(${tx} ${ty}) scale(0.62) translate(${-tx} ${-ty})`}>
-        <Trophy cx={tx} cy={ty} shadow={false} />
+        <Box x={SX + 22} y={SY + 28} z={22} w={36} d={3} h={60} left="il-card-acc-l" right="il-card-acc-r" top="il-card-acc-t" r={2.4} />
+        <Box x={SX + 18} y={SY + 34} z={22} w={44} d={10} h={48} left="il-sleeve-l" right="il-sleeve-r" top="il-sleeve-t" r={3} />
+        <g transform={onLeft(SX + 18, SY + 44, 70)}>
+          <rect x="6" y="6" width="32" height="34" rx="6" className="il-label" />
+          <path d="M17 18 L11 23 L17 28 M27 18 L33 23 L27 28 M24 16 L20 30" className="il-code" />
+          <circle cx="31" cy="35" r="3" className="il-led" />
+        </g>
+      </Station>
+      <Cable from={P(SX + 10, SY + 72, 8)} c1={[P(SX + 10, SY + 72, 8)[0] - 26, P(SX + 10, SY + 72, 8)[1] + 46]} c2={[P(158, 168, 4)[0] - 18, P(158, 168, 4)[1] - 26]} to={P(158, 168, 4)} cls="il-cable-acc" />
+      <Cable from={P(SX + 20, SY + 72, 8)} c1={[P(SX + 20, SY + 72, 8)[0] + 4, P(SX + 20, SY + 72, 8)[1] + 62]} c2={[P(176, 168, 4)[0] - 40, P(176, 168, 4)[1] + 4]} to={P(176, 168, 4)} />
+      <Box x={140} y={162} w={96} d={34} h={4} r={3} shadow />
+      <g transform={onTop(140, 162, 4)}>
+        {[0, 1].flatMap((j) =>
+          Array.from({ length: 9 }, (_, i) => (
+            <rect key={`${j}${i}`} x={5 + i * 9.6} y={5 + j * 9.4} width="8" height="7" rx="1.6" className={j === 0 && i === 8 ? "il-key-acc" : "il-key"} />
+          )),
+        )}
+        <rect x="14" y="24" width="52" height="7" rx="2" className="il-key" />
+        <rect x="70" y="24" width="20" height="7" rx="2" className="il-key-acc" />
       </g>
+      <Trophy cx={P(24, 140)[0]} cy={P(24, 140)[1]} />
     </svg>
   )
 }
