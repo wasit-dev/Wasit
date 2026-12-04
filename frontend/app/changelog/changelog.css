@@ -6,9 +6,9 @@
 .cl-head .cl-source a { color: #2a8dff; }
 
 .cl-layout { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 56px; align-items: start; }
-.cl-main { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+.cl-main { display: flex; flex-direction: column; gap: 72px; min-width: 0; }
 
-.cl-card { border: 1px solid var(--border); border-radius: 24px; background: transparent; padding: 32px clamp(20px, 3vw, 36px) 36px; }
+.cl-card { padding: 0 0 8px; }
 .cl-card header { padding-bottom: 22px; border-bottom: 1px solid var(--border); }
 .cl-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 .cl-row h2 { margin: 0; font-size: 28px; line-height: 1.2; font-weight: 600; scroll-margin-top: 24px; }

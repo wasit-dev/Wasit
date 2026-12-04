@@ -33,14 +33,13 @@
 .hk-tags button:hover { border-color: #2a8dff; }
 .hk-tags button.is-active { border-color: #2a8dff; background: rgba(42,141,255,0.14); color: #2a8dff; }
 
-.hk-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+.hk-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 48px 40px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 48px 40px; }
 .hk-grid > li { list-style: none; margin: 0; }
 .hk-card {
-  display: flex; flex-direction: column; gap: 14px; height: 100%; padding: 24px; border-radius: 16px;
-  border: 1px solid var(--border); background: transparent; color: var(--fg); text-decoration: none;
-  transition: border-color .2s ease;
+  display: flex; flex-direction: column; gap: 14px; height: 100%; padding: 0; color: var(--fg); text-decoration: none;
 }
-.hk-card:hover, .hk-card:focus-visible { border-color: #2a8dff; }
+.hk-card:hover strong, .hk-card:focus-visible strong { color: #2a8dff; }
+.hk-card strong { transition: color .2s ease; }
 .hk-card-top { display: flex; align-items: center; justify-content: space-between; }
 .hk-arrow { color: var(--muted); transition: transform .2s ease, color .2s ease; }
 .hk-card:hover .hk-arrow, .hk-card:focus-visible .hk-arrow { transform: translate(3px, -3px); color: #2a8dff; }
@@ -81,7 +80,7 @@
 .hackathon-button.is-disabled { background: transparent; border: 1px dashed var(--border); color: inherit; opacity: .6; }
 .hackathon-empty { opacity: .7; }
 .hackathon-grid { list-style: none; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
-.hackathon-card { border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin: 0; }
+.hackathon-card { padding: 0; margin: 0; }
 .hackathon-card h3 { margin: 0 0 2px; }
 .hackathon-team { opacity: .7; margin: 0 0 8px; font-size: 14px; }
 .hackathon-meta { display: flex; gap: 8px; flex-wrap: wrap; }
