@@ -101,6 +101,14 @@ html[data-lp-theme="light"] .lp .only-light { display: block; }
 @keyframes lp-silk { from { background-position: 46% 50%; } to { background-position: 54% 50%; } }
 
 .lp-nav { position: relative; z-index: 2; min-height: 73px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 36px; padding-top: 0; padding-bottom: 0; color: #fff; }
+.lp-nav-spacer { height: 73px; }
+/* Landing navbar: sticky, see-through over the hero until the page scrolls, then a solid bar that hides on scroll down. */
+.lp-navhome { position: sticky; top: 0; height: 0; z-index: 30; }
+.lp-navhome > .lp-nav { position: absolute; top: 0; left: 0; right: 0; transition: transform .38s cubic-bezier(0.22, 1, 0.36, 1), background-color .25s ease, border-color .25s ease; will-change: transform; border-bottom: 1px solid transparent; }
+.lp-navhome.is-hidden > .lp-nav { transform: translateY(-100%); }
+.lp-navhome.is-scrolled > .lp-nav { background: #000000; border-bottom-color: #1d1d21; }
+html[data-lp-theme="light"] .lp-navhome.is-scrolled > .lp-nav { background: #ffffff; border-bottom-color: #e4e4e7; }
+@media (prefers-reduced-motion: reduce) { .lp-navhome > .lp-nav { transition: none; } }
 .lp-nav-logo { display: block; line-height: 0; }
 .lp-nav-links { display: flex; flex-wrap: wrap; gap: 28px; align-items: center; font-size: 15px; color: rgba(255,255,255,0.88); }
 .lp-nav-right { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
