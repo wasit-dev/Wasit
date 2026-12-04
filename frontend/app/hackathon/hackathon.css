@@ -19,9 +19,9 @@ html[data-lp-theme="light"] .hk-art:not(.hk-art--cover) {
 .hk-art .hk-edge-soft { stroke: var(--edge-soft); stroke-width: 1.1; stroke-linejoin: round; }
 
 /* ---- Hackathon home (/hackathon) ---- */
-.hk-hero { position: relative; overflow: hidden; display: flex; align-items: center; min-height: min(29.2vw, 440px); border-bottom: 1px solid var(--border); background: var(--bg); }
+.hk-hero { position: relative; overflow: hidden; display: flex; align-items: center; min-height: min(29.2vw, 440px); background: var(--bg); }
 .hk-hero-art { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hk-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 80px; pointer-events: none; background: linear-gradient(to bottom, transparent, var(--bg)); }
+/* (the old fade into the page is gone: the illustration sits on the page itself) */
 .hk-hero-in { position: relative; z-index: 1; width: 100%; max-width: 1240px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 40px); }
 .hk-hero h1 { margin: 0; max-width: 16ch; font-size: clamp(36px, 5.2vw, 60px); line-height: 1.06; font-weight: 600; letter-spacing: -0.025em; }
 .hk-hero-sub { margin: 20px 0 0; max-width: 46ch; font-size: 18px; line-height: 1.55; color: var(--muted); }
@@ -185,3 +185,23 @@ html[data-lp-theme="light"] .hk-art:not(.hk-art--cover) {
 .hk-follow a:hover .hk-follow-arrow, .hk-follow a:focus-visible .hk-follow-arrow { color: #2a8dff; }
 
 .hk-hero-cta { margin: 24px 0 0; }
+
+/* Hand-inked header illustrations (components/hackathon/illustration.tsx): no frame, they sit on the page and run into it. */
+.hk-ill { --ink: #f4f4f5; --paper: #2a2a30; --screen: #15151a; --base: #cfe6ff; --keys: #8fbfff; --blue: #2a8dff; --yellow: #f2d14a; --spark: #8fbfff; }
+html[data-lp-theme="light"] .hk-ill { --ink: #0c0c0f; --paper: #e8e8eb; --screen: #0c0c0f; --spark: #7c8cff; }
+.hk-ill { position: absolute; right: clamp(0px, 3vw, 48px); bottom: 0; height: 100%; width: auto; max-width: 58%; }
+.hk-ill .ill-ink { fill: var(--ink); }
+.hk-ill .ill-paper rect { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; }
+.hk-ill .ill-screen { fill: var(--screen); stroke: var(--ink); stroke-width: 6; stroke-linejoin: round; }
+.hk-ill .ill-base { fill: var(--base); stroke: var(--ink); stroke-width: 6; stroke-linejoin: round; }
+.hk-ill .ill-keys { fill: var(--keys); stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
+.hk-ill .ill-keyline { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.hk-ill .ill-coin { fill: var(--blue); stroke: var(--ink); stroke-width: 6; stroke-linejoin: round; }
+.hk-ill .ill-coin-ring { fill: none; stroke: #fff; stroke-width: 5; opacity: 0.85; }
+.hk-ill .ill-check { fill: none; stroke: #fff; stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
+.hk-ill .ill-label { fill: var(--yellow); stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; }
+.hk-ill .ill-plane { fill: #fff; stroke: var(--ink); stroke-width: 5; stroke-linejoin: round; }
+.hk-ill .ill-text { fill: #0c0c0f; font: italic 900 60px/1 var(--font-sans, system-ui, sans-serif); letter-spacing: 2px; }
+.hk-ill .ill-text--light { fill: #fff; font-size: 84px; }
+.hk-ill .ill-spark path { fill: none; stroke: var(--spark); stroke-width: 5; stroke-linecap: round; }
+@media (max-width: 860px) { .hk-ill { max-width: 100%; opacity: 0.35; } }
