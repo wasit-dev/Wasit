@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
-import { ChangelogRail } from "@/components/ChangelogRail"
+import { DocsToc } from "@/components/docs-toc"
 import { readReleases } from "@/lib/changelog"
 import "./changelog.css"
 
@@ -30,7 +30,7 @@ export default function ChangelogPage() {
       </header>
 
       <div className="cl-layout">
-        <div className="cl-main">
+        <div id="changelog-content" className="cl-main">
           <nav className="cl-chips" aria-label="Releases">
             {releases.map((r) => (
               <a key={r.version} href={`#v${r.version}`}>
@@ -62,7 +62,11 @@ export default function ChangelogPage() {
         </div>
 
         <aside className="cl-aside">
-          <ChangelogRail items={releases.map((r) => ({ version: r.version, kind: r.kind }))} />
+          <DocsToc
+            contentSelector="#changelog-content"
+            className="cl-toc"
+            marks={Object.fromEntries(releases.map((r) => [`v${r.version}`, { label: KIND_LABEL[r.kind], tone: r.kind }]))}
+          />
         </aside>
       </div>
     </div>

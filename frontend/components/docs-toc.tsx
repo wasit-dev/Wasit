@@ -38,9 +38,15 @@ export function DocsToc({
   contentSelector,
   className,
   tabs,
+  marks,
 }: {
   contentSelector: string
   className?: string
+  /**
+   * Optional mark per heading id (for example Beta or Stable on /changelog):
+   * shown before the item's text, with a rule where the tone changes.
+   */
+  marks?: Record<string, { label: string; tone: string }>
   /**
    * For a page laid out as tabs (AI Integrations): the rail follows the URL
    * hash to the open tab and lists only that tab's headings.
@@ -236,21 +242,36 @@ export function DocsToc({
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
       >
-        {headings.map((h, i) => (
-          <li
-            key={h.id}
-            ref={(el) => {
-              itemRefs.current[i] = el
-            }}
-            className={["line-toc__item", h.level === 3 ? "line-toc__item--sub" : ""].filter(Boolean).join(" ")}
-            aria-current={activeId === h.id ? "true" : undefined}
-          >
-            <span className="line-toc__marker" aria-hidden="true" />
-            <a href={`#${h.id}`} onClick={jumpTo(h.id)} className="line-toc__link">
-              {h.text}
-            </a>
-          </li>
-        ))}
+        {headings.map((h, i) => {
+          const mark = marks?.[h.id]
+          const prevMark = i > 0 ? marks?.[headings[i - 1].id] : undefined
+          return (
+            <React.Fragment key={h.id}>
+              {mark && prevMark && prevMark.tone !== mark.tone && (
+                <li aria-hidden="true" className="line-toc__rule" />
+              )}
+              <li
+                ref={(el) => {
+                  itemRefs.current[i] = el
+                }}
+                className={[
+                  "line-toc__item",
+                  h.level === 3 ? "line-toc__item--sub" : "",
+                  mark ? "line-toc__item--marked" : "",
+                ]
+                  .filter(Boolean)
+                  .join(" ")}
+                aria-current={activeId === h.id ? "true" : undefined}
+              >
+                <span className="line-toc__marker" aria-hidden="true" />
+                {mark && <span className={`line-toc__mark is-${mark.tone}`}>{mark.label}</span>}
+                <a href={`#${h.id}`} onClick={jumpTo(h.id)} className="line-toc__link">
+                  {h.text}
+                </a>
+              </li>
+            </React.Fragment>
+          )
+        })}
       </ul>
     </nav>
   )

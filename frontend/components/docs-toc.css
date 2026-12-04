@@ -72,3 +72,14 @@
   transform-origin: left center;
   transform: translateY(-50%) scaleX(calc(0.55 + var(--effect, 0) * 0.6));
 }
+
+/* Items with a mark (Beta, Stable on /changelog): the mark sits before the text, and a rule
+   separates one tone from the next. */
+.line-toc__item--marked { display: flex; align-items: center; gap: 10px; }
+.line-toc__mark {
+  flex: none; min-width: 52px; text-align: center; padding: 1px 8px; border-radius: 999px;
+  font-size: 11px; font-weight: 600; line-height: 1.6;
+}
+.line-toc__mark.is-beta { color: #2a8dff; background: rgba(42, 141, 255, 0.14); }
+.line-toc__mark.is-stable { color: #22a559; background: rgba(34, 197, 94, 0.14); }
+.line-toc__rule { height: 1px; background: var(--marker-color); margin: 3px 0; }
