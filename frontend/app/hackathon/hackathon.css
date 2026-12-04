@@ -168,10 +168,10 @@ html[data-lp-theme="light"] .hk-art:not(.hk-art--cover) {
 
 /* Social links under the community filters: logo and a line arrow that moves on hover. */
 .hk-follow p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
-.hk-follow ul { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; }
-.hk-follow li + li::before { content: "·"; margin-right: 12px; color: var(--muted); }
+.hk-follow ul { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
 .hk-follow li { display: inline-flex; align-items: center; }
 .hk-follow li { margin: 0; }
+.hk-follow a > svg:first-child { flex: none; width: 22px; height: 22px; }
 .hk-follow a { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 500; color: var(--fg); text-decoration: none; }
 .hk-follow a:hover, .hk-follow a:focus-visible { color: #2a8dff; }
 
