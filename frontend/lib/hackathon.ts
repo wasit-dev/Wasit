@@ -25,7 +25,13 @@ export type ShowcaseEntry = {
   txHash?: string
   /** True only after the transaction was read from the chain by the owner. */
   verified?: boolean
+  /** GitHub usernames of the builders, from the form. Shown only with the consent box ticked. */
+  members?: string[]
 }
+
+export type Track = { name: string; description: string }
+export type Winner = { place: string; project: string; team: string }
+export type Faq = { q: string; a: string }
 
 export type Hackathon = {
   slug: string
@@ -40,6 +46,13 @@ export type Hackathon = {
   starts: string | null
   ends: string | null
   tags: string[]
+  /** What a submission must contain. Shown on the Details tab. */
+  steps: string[]
+  rules: string[]
+  /** Empty until the owner has decided them; the page then says "to be announced". */
+  tracks: Track[]
+  winners: Winner[]
+  faq: Faq[]
   /** The Tally form link. null disables the Submit button ("Opens soon"). */
   formUrl: string | null
   showcase: ShowcaseEntry[]
@@ -56,6 +69,20 @@ export const HACKATHONS: Hackathon[] = [
     starts: null,
     ends: null,
     tags: ["x402", "MPP", "Agents"],
+    steps: [
+      "Build your project and keep the repository public.",
+      "Run Wasit against a service you own and keep the run’s result.",
+      "Fill in the form with your repository, a demo link, and the transaction hash from your run.",
+      "Tick the box that lets us show your project on this page.",
+    ],
+    rules: [
+      "Test networks only. No real funds.",
+      "Run Wasit only against a service you operate, or the Wasit example service. Never against someone else’s service without their written permission.",
+      "Only projects whose owners ticked the showcase box appear on this page.",
+    ],
+    tracks: [],
+    winners: [],
+    faq: [],
     formUrl: null,
     showcase: [],
   },
@@ -121,4 +148,9 @@ export function safeHttpsUrl(value: string | undefined): string | null {
 /** Stellar testnet explorer link for a transaction hash, or null if it is not 64 hex characters. */
 export function stellarTestnetTxUrl(hash: string | undefined): string | null {
   return hash && /^[0-9a-fA-F]{64}$/.test(hash) ? `https://stellar.expert/explorer/testnet/tx/${hash}` : null
+}
+
+/** A GitHub username as GitHub allows it: letters, digits and single hyphens, up to 39 characters. */
+export function githubProfileUrl(user: string): string | null {
+  return /^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$/.test(user) ? `https://github.com/${user}` : null
 }

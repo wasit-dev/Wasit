@@ -1,11 +1,14 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import { Suspense } from "react"
 import { notFound } from "next/navigation"
+import { EventTabs, type BuildView } from "@/components/hackathon/EventTabs"
 import { StatusBadge } from "@/components/hackathon/StatusBadge"
 import {
   HACKATHONS,
   findHackathon,
   formatDateRange,
+  githubProfileUrl,
   statusAtBuild,
   safeHttpsUrl,
   stellarTestnetTxUrl,
@@ -25,10 +28,29 @@ export default async function HackathonPage({ params }: { params: Promise<{ slug
   const h = findHackathon((await params).slug)
   if (!h) notFound()
 
+  // Submission text is untrusted: every link is checked here, on the server, before it reaches the page.
+  const builds: BuildView[] = h.showcase.map((p) => {
+    const tx = stellarTestnetTxUrl(p.txHash)
+    return {
+      name: p.name,
+      team: p.team,
+      summary: p.summary,
+      network: p.network,
+      verified: Boolean(p.verified && tx),
+      repo: safeHttpsUrl(p.repoUrl),
+      demo: safeHttpsUrl(p.demoUrl),
+      tx,
+      members: (p.members ?? []).flatMap((user) => {
+        const url = githubProfileUrl(user)
+        return url ? [{ user, url }] : []
+      }),
+    }
+  })
+
   return (
     <div className="dx-legal">
       <div className="dx-legal-row">
-        <article className="typeset typeset-docs hackathon">
+        <div className="hk-event">
           <p className="hk-crumb">
             <Link href="/hackathon">Hackathons</Link>
           </p>
@@ -37,7 +59,7 @@ export default async function HackathonPage({ params }: { params: Promise<{ slug
             <StatusBadge hackathon={h} initial={statusAtBuild(h)} />
             <span className="hackathon-dates">{formatDateRange(h.starts, h.ends)}</span>
           </p>
-          <p>{h.summary}</p>
+          <p className="hk-event-tagline">{h.tagline}</p>
 
           <div className="hackathon-cta">
             {h.formUrl ? (
@@ -49,50 +71,19 @@ export default async function HackathonPage({ params }: { params: Promise<{ slug
             )}
           </div>
 
-          <h2 id="how-to-submit">How to submit</h2>
-          <ol>
-            <li>Build your project and keep the repository public.</li>
-            <li>Run Wasit against a service you own and keep the run&rsquo;s result.</li>
-            <li>Fill in the form with your repository, a demo link, and the transaction hash from your run.</li>
-            <li>Tick the box that lets us show your project on this page.</li>
-          </ol>
-
-          <h2 id="rules">Rules</h2>
-          <ul>
-            <li>Test networks only. No real funds.</li>
-            <li>Run Wasit only against a service you operate, or the Wasit example service. Never against someone else&rsquo;s service without their written permission.</li>
-            <li>Only projects whose owners ticked the showcase box appear below.</li>
-          </ul>
-
-          <h2 id="showcase">Showcase</h2>
-          {h.showcase.length === 0 ? (
-            <p className="hackathon-empty">No projects yet. The first ones will appear here once they are submitted and reviewed.</p>
-          ) : (
-            <ul className="hackathon-grid">
-              {h.showcase.map((p) => {
-                const repo = safeHttpsUrl(p.repoUrl)
-                const demo = safeHttpsUrl(p.demoUrl)
-                const tx = stellarTestnetTxUrl(p.txHash)
-                return (
-                  <li key={`${p.team}-${p.name}`} className="hackathon-card">
-                    <h3>{p.name}</h3>
-                    <p className="hackathon-team">{p.team}</p>
-                    <p>{p.summary}</p>
-                    <p className="hackathon-meta">
-                      <span className="changelog-badge">{p.network}</span>
-                      {p.verified && tx && <span className="changelog-badge">settlement read on chain</span>}
-                    </p>
-                    <p className="hackathon-links">
-                      {repo && <a href={repo} target="_blank" rel="noreferrer noopener">Repository ↗</a>}
-                      {demo && <a href={demo} target="_blank" rel="noreferrer noopener">Demo ↗</a>}
-                      {tx && <a href={tx} target="_blank" rel="noreferrer noopener">Transaction ↗</a>}
-                    </p>
-                  </li>
-                )
-              })}
-            </ul>
-          )}
-        </article>
+          <Suspense fallback={null}>
+            <EventTabs
+              summary={h.summary}
+              steps={h.steps}
+              rules={h.rules}
+              tracks={h.tracks}
+              winners={h.winners}
+              faq={h.faq}
+              builds={builds}
+              issuesUrl="https://github.com/wasit-dev/wasit/issues"
+            />
+          </Suspense>
+        </div>
       </div>
     </div>
   )

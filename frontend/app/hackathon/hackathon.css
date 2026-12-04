@@ -56,12 +56,12 @@ html[data-lp-theme="light"] .hk-art:not(.hk-art--cover) {
 
 /* Search, sort, count */
 .hk-bar { display: flex; gap: 16px; }
-.hk-search { flex: 1; display: flex; align-items: center; gap: 14px; height: 52px; padding: 0 22px; border: 1px solid var(--border-strong, var(--border)); border-radius: 999px; color: var(--muted); }
+.hk-search { flex: 1; display: flex; align-items: center; gap: 14px; height: 48px; padding: 0 16px; border: 1px solid var(--border-strong, var(--border)); border-radius: 8px; color: var(--muted); }
 .hk-search:focus-within { border-color: #2a8dff; }
 .hk-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--fg); font: inherit; font-size: 17px; }
 .hk-search input::placeholder { color: var(--muted); }
-.hk-sort { position: relative; display: flex; align-items: center; height: 52px; border: 1px solid var(--border-strong, var(--border)); border-radius: 999px; color: var(--fg); }
-.hk-sort select { appearance: none; height: 100%; padding: 0 48px 0 24px; border: 0; border-radius: 999px; background: none; color: inherit; font: inherit; font-size: 16px; cursor: pointer; outline-offset: 2px; }
+.hk-sort { position: relative; display: flex; align-items: center; height: 48px; border: 1px solid var(--border-strong, var(--border)); border-radius: 8px; color: var(--fg); }
+.hk-sort select { appearance: none; height: 100%; padding: 0 44px 0 16px; border: 0; border-radius: 8px; background: none; color: inherit; font: inherit; font-size: 16px; cursor: pointer; outline-offset: 2px; }
 .hk-sort select option { background: var(--bg); color: var(--fg); }
 .hk-sort svg { position: absolute; right: 18px; pointer-events: none; }
 .hk-count { margin: 28px 0 20px; font-size: 16px; font-weight: 600; }
@@ -114,3 +114,29 @@ html[data-lp-theme="light"] .hk-art:not(.hk-art--cover) {
 .hackathon-meta { display: flex; gap: 8px; flex-wrap: wrap; }
 .hackathon-links { display: flex; gap: 14px; flex-wrap: wrap; font-size: 14px; }
 .hackathon-links a { color: var(--accent); }
+
+/* ---- Event page tabs ---- */
+.hk-event { width: 100%; max-width: 980px; margin: 0 auto; padding: 48px clamp(20px, 4vw, 40px) 96px; }
+.hk-event h1 { margin: 0; font-size: clamp(30px, 4vw, 44px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 600; }
+.hk-event-tagline { margin: 0; font-size: 18px; line-height: 1.55; color: var(--muted); }
+.hk-tabs { margin-top: 40px; }
+.hk-tablist { display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid var(--border); scrollbar-width: none; }
+.hk-tablist::-webkit-scrollbar { display: none; }
+.hk-tab { position: relative; flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 12px 16px; border: 0; background: none; color: var(--muted); font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; transition: color .2s ease; }
+.hk-tab:hover { color: var(--fg); }
+.hk-tab::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: -1px; height: 2px; background: #2a8dff; transform: scaleX(0); transition: transform .25s cubic-bezier(0.22, 1, 0.36, 1); }
+.hk-tab[aria-selected="true"] { color: var(--fg); }
+.hk-tab[aria-selected="true"]::after { transform: scaleX(1); }
+.hk-tab:focus-visible { outline: 2px solid #2a8dff; outline-offset: -2px; border-radius: 6px; }
+.hk-tab em { font-style: normal; font-size: 12px; padding: 1px 7px; border-radius: 999px; background: rgba(42,141,255,0.14); color: #2a8dff; }
+.hk-panel { padding-top: 8px; }
+.hk-hackers { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.hk-hackers li { display: flex; align-items: center; gap: 14px; margin: 0; padding: 14px 16px; border: 1px solid var(--border); border-radius: 12px; }
+.hk-avatar { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; font-weight: 600; color: #2a8dff; background: rgba(42,141,255,0.14); }
+.hk-hackers a { font-weight: 600; }
+.hk-hackers small { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); }
+.hk-faq { margin: 24px 0; }
+.hk-faq div { padding: 16px 0; border-bottom: 1px solid var(--border); }
+.hk-faq dt { font-weight: 600; }
+.hk-faq dd { margin: 6px 0 0; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .hk-tab::after { transition: none; } }
