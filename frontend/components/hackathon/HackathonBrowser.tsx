@@ -95,7 +95,7 @@ export function HackathonBrowser({ items }: { items: Item[] }) {
     const list = rows
       .filter((r) => statuses.length === 0 || statuses.includes(r.status))
       .filter((r) => tags.length === 0 || tags.some((t) => r.h.tags.includes(t)))
-      .filter((r) => !q || `${r.h.name} ${r.h.summary} ${r.h.host} ${r.h.tags.join(" ")}`.toLowerCase().includes(q))
+      .filter((r) => !q || `${r.h.name} ${r.h.tagline} ${r.h.summary} ${r.h.host} ${r.h.tags.join(" ")}`.toLowerCase().includes(q))
     list.sort((a, b) => (sort === "newest" ? startKey(b.h) - startKey(a.h) : startKey(a.h) - startKey(b.h)))
     return list
   }, [rows, statuses, tags, query, sort])
@@ -174,6 +174,7 @@ export function HackathonBrowser({ items }: { items: Item[] }) {
                     {formatDateRange(h.starts, h.ends)} • {h.host}
                   </span>
                   <strong>{h.name}</strong>
+                  <span className="hk-card-desc">{h.tagline}</span>
                 </Link>
               </li>
             ))}

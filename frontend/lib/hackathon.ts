@@ -32,7 +32,9 @@ export type Hackathon = {
   name: string
   /** Who runs it, shown on the card. */
   host: string
-  /** One or two plain sentences for the card. */
+  /** One short line shown on the card in the list. */
+  tagline: string
+  /** One or two plain sentences for the event page. */
   summary: string
   /** ISO dates (YYYY-MM-DD) once decided. null renders "Dates to be announced". */
   starts: string | null
@@ -48,6 +50,7 @@ export const HACKATHONS: Hackathon[] = [
     slug: "mini-agent-hackathon",
     name: "Wasit mini agent hackathon",
     host: "Wasit Labs",
+    tagline: "Build an agent or service using x402 and MPP, then verify it with Wasit.",
     summary:
       "Build an agent or a service that pays or gets paid over x402 or MPP, then check it with Wasit. Everything runs on test networks.",
     starts: null,
