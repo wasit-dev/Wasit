@@ -30,6 +30,8 @@ export type ShowcaseEntry = {
 export type Hackathon = {
   slug: string
   name: string
+  /** Who runs it, shown on the card. */
+  host: string
   /** One or two plain sentences for the card. */
   summary: string
   /** ISO dates (YYYY-MM-DD) once decided. null renders "Dates to be announced". */
@@ -45,6 +47,7 @@ export const HACKATHONS: Hackathon[] = [
   {
     slug: "mini-agent-hackathon",
     name: "Wasit mini agent hackathon",
+    host: "Wasit Labs",
     summary:
       "Build an agent or a service that pays or gets paid over x402 or MPP, then check it with Wasit. Everything runs on test networks.",
     starts: null,

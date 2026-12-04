@@ -1,11 +1,25 @@
-/* ---- Hackathon home (/hackathon) ---- */
-/* Hero: the picture sits on the right, the left stays clear for the headline. It fades into the page at the bottom. */
-.hk-hero {
-  position: relative; border-bottom: 1px solid var(--border);
-  background: #000 url("/hackathon/hero-dark.webp") right center / cover no-repeat;
+/* ---- Vector art (components/hackathon/art.tsx): colours per theme ---- */
+.hk-art {
+  --edge: rgba(150, 205, 255, 0.95); --edge-soft: rgba(120, 185, 255, 0.45);
+  --face-top: rgba(120, 180, 255, 0.34); --face-right: rgba(30, 100, 235, 0.38); --face-left: rgba(20, 60, 175, 0.26);
+  --rim1: #8cc4ff; --rim2: #2a8dff; --planet1: #07142b; --planet2: #000000;
 }
-html[data-lp-theme="light"] .hk-hero { background: #fff url("/hackathon/hero-light.webp") right center / cover no-repeat; }
-.hk-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 90px; pointer-events: none; background: linear-gradient(to bottom, transparent, var(--bg)); }
+html[data-lp-theme="light"] .hk-art:not(.hk-art--cover) {
+  --edge: rgba(42, 141, 255, 0.9); --edge-soft: rgba(42, 141, 255, 0.4);
+  --face-top: rgba(255, 255, 255, 0.9); --face-right: rgba(140, 195, 255, 0.55); --face-left: rgba(185, 218, 255, 0.5);
+  --rim1: #9fcbff; --rim2: #2a8dff; --planet1: #e6f1ff; --planet2: #ffffff;
+}
+.hk-art .hk-f-top { fill: var(--face-top); }
+.hk-art .hk-f-right { fill: var(--face-right); }
+.hk-art .hk-f-left { fill: var(--face-left); }
+.hk-art .hk-f-in { opacity: 0.7; }
+.hk-art .hk-edge { stroke: var(--edge); stroke-width: 1.6; stroke-linejoin: round; }
+.hk-art .hk-edge-soft { stroke: var(--edge-soft); stroke-width: 1.1; stroke-linejoin: round; }
+
+/* ---- Hackathon home (/hackathon) ---- */
+.hk-hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--border); background: var(--bg); }
+.hk-hero-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hk-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 80px; pointer-events: none; background: linear-gradient(to bottom, transparent, var(--bg)); }
 .hk-hero-in { position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 40px) 64px; }
 .hk-pill { display: inline-block; margin: 0; padding: 6px 14px; border: 1px solid rgba(42,141,255,0.55); border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #2a8dff; background: rgba(42,141,255,0.08); }
 .hk-hero h1 { margin: 22px 0 0; max-width: 16ch; font-size: clamp(36px, 5.2vw, 60px); line-height: 1.06; font-weight: 600; letter-spacing: -0.025em; }
@@ -18,70 +32,66 @@ html[data-lp-theme="light"] .hk-hero { background: #fff url("/hackathon/hero-lig
 .hk-stat-icon { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 12px; color: #2a8dff; background: rgba(42,141,255,0.14); }
 .hk-stats strong { display: block; font-size: 24px; line-height: 1.1; font-weight: 600; }
 .hk-stats small { display: block; margin-top: 2px; font-size: 14px; color: var(--muted); }
-@media (max-width: 720px) { .hk-hero { background-position: 70% center; } .hk-hero-sub { max-width: none; } }
 
-.hk-wrap { max-width: 1240px; margin: 0 auto; padding: 48px clamp(20px, 4vw, 40px) 96px; }
+.hk-wrap { max-width: 1240px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 40px) 96px; }
+.hk-layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 56px; align-items: start; }
 
-.hk-layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 48px; align-items: start; }
-.hk-side { position: sticky; top: 24px; }
-.hk-side-title { margin: 0 0 16px; font-size: 18px; font-weight: 600; }
-.hk-search input {
-  width: 100%; height: 40px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--border-strong, var(--border));
-  background: var(--surface); color: var(--fg); font: inherit; font-size: 15px;
-}
+/* Filters */
+.hk-side { position: sticky; top: 96px; max-height: calc(100vh - 120px); overflow-y: auto; padding-right: 4px; }
+.hk-side-title { margin: 14px 0 28px; font-size: 16px; font-weight: 600; }
+.hk-group { padding: 4px 0 22px; margin-bottom: 22px; border-bottom: 1px solid var(--border); }
+.hk-group-head { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 0; border: 0; background: none; color: var(--fg); font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
+.hk-group-head svg { transition: transform .2s ease; transform: rotate(180deg); }
+.hk-group-head svg.is-open { transform: none; }
+.hk-group-body { display: flex; flex-direction: column; gap: 18px; margin-top: 22px; }
+.hk-check { position: relative; display: flex; align-items: center; gap: 14px; cursor: pointer; font-size: 16px; color: var(--muted); }
+.hk-check input { position: absolute; opacity: 0; width: 0; height: 0; }
+.hk-box { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border: 1.5px solid var(--border-strong, var(--border)); border-radius: 7px; color: transparent; transition: background .15s ease, border-color .15s ease, color .15s ease; }
+.hk-check:hover .hk-box { border-color: #2a8dff; }
+.hk-check input:checked + .hk-box { background: #2a8dff; border-color: #2a8dff; color: #fff; }
+.hk-check input:focus-visible + .hk-box { outline: 2px solid #2a8dff; outline-offset: 2px; }
+.hk-check input:checked ~ .hk-check-label { color: var(--fg); }
+.hk-check em { font-style: normal; font-size: 13px; color: var(--dim, var(--muted)); }
+.hk-more { align-self: flex-start; padding: 0; border: 0; background: none; color: var(--fg); font: inherit; font-size: 15px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Search, sort, count */
+.hk-bar { display: flex; gap: 16px; }
+.hk-search { flex: 1; display: flex; align-items: center; gap: 14px; height: 52px; padding: 0 22px; border: 1px solid var(--border-strong, var(--border)); border-radius: 999px; color: var(--muted); }
+.hk-search:focus-within { border-color: #2a8dff; }
+.hk-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--fg); font: inherit; font-size: 17px; }
 .hk-search input::placeholder { color: var(--muted); }
-.hk-search input:focus-visible { outline: 2px solid #2a8dff; outline-offset: 1px; }
-.hk-side-label { margin: 28px 0 10px; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
-.hk-filters { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
-.hk-filters button {
-  width: 100%; display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: 0; border-radius: 8px;
-  background: none; color: var(--fg); font: inherit; font-size: 15px; text-align: left; cursor: pointer;
-}
-.hk-filters button span { flex: 1; }
-.hk-filters button em { font-style: normal; font-size: 13px; color: var(--muted); }
-.hk-filters button:hover { background: var(--surface); }
-.hk-filters button.is-active { background: var(--surface-2, var(--surface)); font-weight: 600; box-shadow: inset 2px 0 0 #2a8dff; }
-.hk-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
-.hk-dot.is-live { background: #22c55e; }
-.hk-dot.is-upcoming { background: #2a8dff; }
-.hk-dot.is-ended { background: #8b8f98; }
-.hk-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-.hk-tags button { padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border); background: none; color: var(--fg); font: inherit; font-size: 14px; cursor: pointer; }
-.hk-tags button:hover { border-color: #2a8dff; }
-.hk-tags button.is-active { border-color: #2a8dff; background: rgba(42,141,255,0.14); color: #2a8dff; }
+.hk-sort { position: relative; display: flex; align-items: center; height: 52px; border: 1px solid var(--border-strong, var(--border)); border-radius: 999px; color: var(--fg); }
+.hk-sort select { appearance: none; height: 100%; padding: 0 48px 0 24px; border: 0; border-radius: 999px; background: none; color: inherit; font: inherit; font-size: 16px; cursor: pointer; outline-offset: 2px; }
+.hk-sort select option { background: var(--bg); color: var(--fg); }
+.hk-sort svg { position: absolute; right: 18px; pointer-events: none; }
+.hk-count { margin: 28px 0 20px; font-size: 16px; font-weight: 600; }
 
-.hk-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 48px 40px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 48px 40px; }
+/* Cards */
+.hk-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 44px 28px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
 .hk-grid > li { list-style: none; margin: 0; }
-.hk-card {
-  display: flex; flex-direction: column; gap: 14px; height: 100%; padding: 0; color: var(--fg); text-decoration: none;
-}
+.hk-card { display: flex; flex-direction: column; gap: 12px; color: var(--fg); text-decoration: none; }
+.hk-cover { position: relative; display: block; aspect-ratio: 480 / 280; overflow: hidden; border-radius: 6px; background: #02050b; }
+.hk-cover-art { position: absolute; inset: 0; width: 100%; height: 100%; transition: transform .5s cubic-bezier(0.22, 1, 0.36, 1); }
+.hk-card:hover .hk-cover-art, .hk-card:focus-visible .hk-cover-art { transform: scale(1.04); }
+.hk-cover .hk-badge { position: absolute; top: 12px; left: 12px; backdrop-filter: blur(8px); background-color: rgba(2,5,11,0.6); }
+.hk-card-meta { margin-top: 6px; font-size: 15px; color: var(--muted); }
+.hk-card strong { font-size: 20px; line-height: 1.3; font-weight: 600; transition: color .2s ease; }
 .hk-card:hover strong, .hk-card:focus-visible strong { color: #2a8dff; }
-.hk-card strong { transition: color .2s ease; }
-.hk-card-top { display: flex; align-items: center; justify-content: space-between; }
-.hk-arrow { color: var(--muted); transition: transform .2s ease, color .2s ease; }
-.hk-card:hover .hk-arrow, .hk-card:focus-visible .hk-arrow { transform: translate(3px, -3px); color: #2a8dff; }
-.hk-card strong { font-size: 22px; line-height: 1.25; font-weight: 600; }
-.hk-card-dates { font-size: 14px; color: var(--muted); }
-.hk-card-text { font-size: 15px; line-height: 1.55; color: var(--muted); }
-.hk-card-foot { margin-top: auto; padding-top: 6px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.hk-card-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-.hk-card-tags span { padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border); font-size: 13px; color: var(--muted); }
-.hk-card-count { font-size: 13px; color: var(--muted); white-space: nowrap; }
 .hk-empty { margin: 0; padding: 48px 0; color: var(--muted); }
-@media (prefers-reduced-motion: reduce) { .hk-arrow { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .hk-cover-art { transition: none; } .hk-card:hover .hk-cover-art { transform: none; } }
 
 .hk-badge { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; border: 1px solid var(--border); }
 .hk-badge i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 .hk-badge.is-live { color: #22c55e; border-color: rgba(34,197,94,0.4); background: rgba(34,197,94,0.1); }
-.hk-badge.is-upcoming { color: #2a8dff; border-color: rgba(42,141,255,0.4); background: rgba(42,141,255,0.1); }
+.hk-badge.is-upcoming { color: #4da0ff; border-color: rgba(42,141,255,0.45); background: rgba(42,141,255,0.12); }
 .hk-badge.is-ended { color: var(--muted); }
+.hk-cover .hk-badge.is-ended { color: #c4c7ce; }
 
 @media (max-width: 860px) {
-  .hk-layout { grid-template-columns: 1fr; gap: 28px; }
-  .hk-side { position: static; }
-  .hk-filters { flex-direction: row; flex-wrap: wrap; gap: 8px; }
-  .hk-filters button { width: auto; border: 1px solid var(--border); }
-  .hk-filters button.is-active { box-shadow: none; border-color: #2a8dff; }
+  .hk-layout { grid-template-columns: 1fr; gap: 32px; }
+  .hk-side { position: static; max-height: none; overflow: visible; }
+  .hk-bar { flex-wrap: wrap; }
+  .hk-hero-art { opacity: 0.55; }
 }
 
 /* ---- One hackathon (/hackathon/[slug]) ---- */

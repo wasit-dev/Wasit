@@ -25,7 +25,7 @@
 .cl-kind.is-stable { color: #22a559; background: rgba(34,197,94,0.14); }
 
 /* The On this page rail (components/docs-toc.tsx) stays in view while the cards scroll. */
-.cl-aside { position: sticky; top: 24px; }
+.cl-aside { position: sticky; top: 96px; }
 
 /* Below the rail's width the version chips take over. */
 .cl-chips { display: none; }
