@@ -183,3 +183,8 @@ html[data-lp-theme="light"] .hk-art:not(.hk-art--cover) {
 .hk-follow a:hover .hk-follow-arrow, .hk-follow a:focus-visible .hk-follow-arrow { color: #2a8dff; }
 
 .hk-hero-cta { margin: 24px 0 0; }
+
+/* ---- Ridge hero background (components/hackathon/ridge-art.tsx): a glow shaped like a slope that rises left to right ---- */
+.hk-ridge { --r0: rgba(42, 141, 255, 0); --r1: #2a8dff; --r2: #8cc4ff; --r3: #cfe4ff; --halo: rgba(42, 141, 255, 0.28); }
+html[data-lp-theme="light"] .hk-ridge { --r0: rgba(42, 141, 255, 0); --r1: #8fc3ff; --r2: #4da3ff; --r3: #2a8dff; --halo: rgba(42, 141, 255, 0.16); }
+.hk-hero:has(.hk-ridge)::after { height: 72px; }
