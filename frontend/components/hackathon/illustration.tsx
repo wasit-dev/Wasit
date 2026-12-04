@@ -1,108 +1,115 @@
 /**
- * Hand-inked collage illustrations for the Hackathon and Community headers: black ink, flat colour
- * and a rough edge from an SVG displacement filter. There is no frame or grid; the ground strokes at
- * the bottom reach the edge of the header so the drawing runs straight into the page below.
- * Colours are CSS variables (.hk-ill in app/hackathon/hackathon.css) so both themes read well.
+ * Header illustrations for Hackathon and Community, in Wasit's own style: clean isometric slabs, thin
+ * blue lines and soft gradients, no frame. The drawing fades into the page at the bottom, so it runs
+ * straight into the content below. Colours are CSS variables (.hk-ill in app/hackathon/hackathon.css).
  */
-function Rough({ id }: { id: string }) {
+type Slab = { x: number; y: number; w: number; h: number; t: number }
+
+/** An isometric slab: a rhombus top with a left and a right face. (x, y) is the centre of the top. */
+function SlabShape({ x, y, w, h, t }: Slab) {
+  const top = `${x},${y - h / 2} ${x + w / 2},${y} ${x},${y + h / 2} ${x - w / 2},${y}`
+  const left = `${x - w / 2},${y} ${x},${y + h / 2} ${x},${y + h / 2 + t} ${x - w / 2},${y + t}`
+  const right = `${x + w / 2},${y} ${x},${y + h / 2} ${x},${y + h / 2 + t} ${x + w / 2},${y + t}`
+  return (
+    <g>
+      <ellipse cx={x} cy={y + h / 2 + t + 14} rx={w * 0.5} ry={h * 0.28} className="ill-shadow" />
+      <polygon points={left} className="ill-left" />
+      <polygon points={right} className="ill-right" />
+      <polygon points={top} className="ill-top" />
+    </g>
+  )
+}
+
+/** A short label on a rounded pill. */
+function Pill({ x, y, text, w }: { x: number; y: number; text: string; w: number }) {
+  return (
+    <g>
+      <rect x={x - w / 2} y={y - 13} width={w} height="26" rx="13" className="ill-pill" />
+      <text x={x} y={y + 4.5} textAnchor="middle" className="ill-label">{text}</text>
+    </g>
+  )
+}
+
+function Defs({ id }: { id: string }) {
   return (
     <defs>
-      <filter id={id} x="-5%" y="-5%" width="110%" height="110%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n" />
-        <feDisplacementMap in="SourceGraphic" in2="n" scale="4" />
-      </filter>
+      <linearGradient id={`${id}-top`} x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor="var(--ill-top-a)" />
+        <stop offset="1" stopColor="var(--ill-top-b)" />
+      </linearGradient>
+      <radialGradient id={`${id}-glow`} cx="50%" cy="50%" r="50%">
+        <stop offset="0" stopColor="var(--ill-glow)" stopOpacity="0.55" />
+        <stop offset="1" stopColor="var(--ill-glow)" stopOpacity="0" />
+      </radialGradient>
     </defs>
   )
 }
 
-const BOLT = "M0 0 L22 0 L-4 62 L16 62 L-34 150 L-20 84 L-40 84 Z"
-
-function Bolts() {
-  return (
-    <g className="ill-ink">
-      <path d={BOLT} transform="translate(330 24) scale(0.9)" />
-      <path d={BOLT} transform="translate(560 210) rotate(28) scale(0.7)" />
-      <path d="M470 60 l14 -4 l-12 34 z" />
-    </g>
-  )
-}
-
-function Sparks() {
-  const lines = ["M395 40 l-8 -22", "M420 52 l2 -24", "M448 46 l14 -20", "M585 150 l22 -6", "M590 178 l24 6", "M560 120 l16 -16"]
-  return (
-    <g className="ill-spark">
-      {lines.map((d) => (
-        <path key={d} d={d} />
-      ))}
-    </g>
-  )
-}
-
-function Ground() {
-  return (
-    <g className="ill-ink">
-      <path d="M40 372 L210 358 L330 396 L560 378 L604 392 L470 412 L260 414 L120 404 Z" />
-      <path d="M20 392 L90 384 L70 402 Z" />
-      <path d="M520 400 L600 396 L590 412 Z" />
-    </g>
-  )
-}
-
-/** Hackathon: a laptop whose screen shows a verified payment, with a "402!" burst. */
+/** Hackathon: a request, a payment and a verified settlement, one step up each. */
 export function HackathonIllustration() {
-  const f = "hk-ill-rough-a"
+  const id = "hk-ill-a"
+  const slabs: Slab[] = [
+    { x: 150, y: 318, w: 200, h: 100, t: 20 },
+    { x: 322, y: 256, w: 200, h: 100, t: 20 },
+    { x: 494, y: 194, w: 200, h: 100, t: 20 },
+  ]
   return (
     <svg className="hk-ill" viewBox="0 0 620 420" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false">
-      <Rough id={f} />
-      <g filter={`url(#${f})`}>
-        {/* paper stack behind the laptop */}
-        <g className="ill-paper">
-          <rect x="70" y="150" width="120" height="150" transform="rotate(-6 130 225)" />
-          <rect x="84" y="196" width="120" height="120" transform="rotate(4 144 256)" />
-        </g>
-        <Ground />
-        {/* laptop: screen, base, keys */}
-        <polygon className="ill-screen" points="170,118 360,98 374,290 182,302" />
-        <polygon className="ill-base" points="172,298 374,288 504,338 300,390" />
-        <polygon className="ill-keys" points="214,318 362,311 436,338 290,352" />
-        <path className="ill-keyline" d="M236 324 L376 318 M252 332 L396 326 M270 340 L414 334" />
-        {/* the coin with a check mark */}
-        <circle className="ill-coin" cx="272" cy="204" r="54" />
-        <circle className="ill-coin-ring" cx="272" cy="204" r="40" />
-        <path className="ill-check" d="M250 206 l16 17 l32 -38" />
-        {/* the burst */}
-        <polygon className="ill-label" points="392,86 566,48 580,128 408,164" />
-        <text x="404" y="140" transform="rotate(-10 404 140)" className="ill-text">402!</text>
-        <Bolts />
+      <Defs id={id} />
+      <ellipse cx="470" cy="150" rx="210" ry="140" fill={`url(#${id}-glow)`} />
+      {slabs.map((s) => <SlabShape key={s.x} {...s} />)}
+      {/* path between the steps */}
+      <path d="M170 226 C 230 150, 290 150, 322 186 M342 162 C 400 90, 450 92, 494 120" className="ill-path" />
+      {/* 1: the request, a small server box */}
+      <g transform="translate(150 292)">
+        <polygon points="0,-46 28,-32 0,-18 -28,-32" className="ill-top" />
+        <polygon points="-28,-32 0,-18 0,14 -28,0" className="ill-left" />
+        <polygon points="28,-32 0,-18 0,14 28,0" className="ill-right" />
+        <path d="M-17 -12 L-5 -5 M-17 -3 L-5 4" className="ill-mark" />
       </g>
-      <Sparks />
+      <Pill x={150} y={218} text="402" w={56} />
+      {/* 2: the payment, a coin */}
+      <g transform="translate(322 214)">
+        <ellipse cx="0" cy="10" rx="34" ry="17" className="ill-left" />
+        <ellipse cx="0" cy="0" rx="34" ry="17" className="ill-top" />
+        <ellipse cx="0" cy="0" rx="21" ry="10" className="ill-ring" />
+        <path d="M-8 1 L-2 5 L9 -5" className="ill-mark" />
+      </g>
+      <Pill x={322} y={140} text="paid" w={62} />
+      {/* 3: the verified settlement, a badge */}
+      <g transform="translate(494 140)">
+        <circle cx="0" cy="0" r="38" className="ill-badge" />
+        <circle cx="0" cy="0" r="27" className="ill-ring" />
+        <path d="M-13 1 L-4 11 L15 -11" className="ill-check" />
+      </g>
+      <Pill x={494} y={76} text="verified" w={86} />
     </svg>
   )
 }
 
-/** Community: two speech bubbles and a paper plane. */
+/** Community: builders on slabs, linked by dashed lines. */
 export function CommunityIllustration() {
-  const f = "hk-ill-rough-b"
+  const id = "hk-ill-b"
+  const people: { s: Slab; r: number }[] = [
+    { s: { x: 330, y: 250, w: 180, h: 90, t: 18 }, r: 1.25 },
+    { s: { x: 150, y: 306, w: 150, h: 76, t: 16 }, r: 1 },
+    { s: { x: 500, y: 190, w: 150, h: 76, t: 16 }, r: 1 },
+    { s: { x: 540, y: 340, w: 120, h: 60, t: 14 }, r: 0.85 },
+  ]
   return (
     <svg className="hk-ill" viewBox="0 0 620 420" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false">
-      <Rough id={f} />
-      <g filter={`url(#${f})`}>
-        <g className="ill-paper">
-          <rect x="70" y="170" width="120" height="140" transform="rotate(-5 130 240)" />
+      <Defs id={id} />
+      <ellipse cx="380" cy="170" rx="230" ry="150" fill={`url(#${id}-glow)`} />
+      {people.map(({ s }) => <SlabShape key={s.x} {...s} />)}
+      <path d="M170 262 C 220 220, 260 214, 316 214 M346 196 C 400 150, 440 134, 484 140 M350 232 C 430 266, 470 286, 524 310" className="ill-path" />
+      {people.map(({ s, r }) => (
+        <g key={`p${s.x}`} transform={`translate(${s.x} ${s.y - 30 * r}) scale(${r})`}>
+          <path d="M-22 22 Q-22 -4 0 -4 Q22 -4 22 22 Z" className="ill-top" />
+          <circle cx="0" cy="-22" r="14" className="ill-badge" />
         </g>
-        <Ground />
-        {/* big bubble */}
-        <path className="ill-coin" d="M150 120 L400 100 Q430 98 432 128 L440 262 Q441 290 412 292 L270 300 L206 346 L214 304 L168 306 Q140 308 138 280 L130 146 Q128 122 150 120 Z" />
-        <text x="196" y="236" transform="rotate(-4 196 236)" className="ill-text ill-text--light">HI!</text>
-        {/* small bubble */}
-        <path className="ill-label" d="M440 190 L572 176 Q596 174 598 198 L602 262 Q603 284 580 286 L548 288 L520 322 L520 292 L462 296 Q440 298 438 276 L434 214 Q433 192 440 190 Z" />
-        <path className="ill-keyline" d="M470 224 L564 216 M472 248 L540 244" />
-        {/* paper plane */}
-        <path className="ill-plane" d="M470 64 L596 20 L520 124 L506 88 Z" />
-        <path className="ill-keyline" d="M506 88 L596 20" />
-        <Bolts />
-      </g>
-      <Sparks />
+      ))}
+      <Pill x={330} y={128} text="gm" w={50} />
+      <Pill x={500} y={86} text="ship" w={58} />
     </svg>
   )
 }
