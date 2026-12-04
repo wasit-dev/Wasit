@@ -22,7 +22,11 @@
 .lp-eco-list { list-style: none; margin: 28px 0 0; padding: 0; display: flex; flex-direction: column; gap: 28px; max-width: 520px; }
 .lp-eco-list li { list-style: none; }
 .lp-eco-list a { display: block; color: inherit; text-decoration: none; }
-.lp-eco-list strong { display: block; font-size: 17px; font-weight: 600; }
+.lp-eco-list strong { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 600; }
+/* The arrow nudges up and to the right when its item is hovered or focused. */
+.lp-eco-arrow { flex: none; transition: transform .2s ease; }
+.lp-eco-list a:hover .lp-eco-arrow, .lp-eco-list a:focus-visible .lp-eco-arrow { transform: translate(3px, -3px); }
+@media (prefers-reduced-motion: reduce) { .lp-eco-arrow { transition: none; } }
 .lp-eco-list a:hover strong { color: #2a8dff; }
 .lp-eco-list small { display: block; margin-top: 6px; font-size: 16px; line-height: 1.5; color: rgba(255,255,255,0.6); }
 
