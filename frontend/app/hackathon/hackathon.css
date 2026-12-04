@@ -186,34 +186,22 @@ html[data-lp-theme="light"] .hk-art:not(.hk-art--cover) {
 
 .hk-hero-cta { margin: 24px 0 0; }
 
-/* Header illustrations (components/hackathon/illustration.tsx): isometric technical drawings, no frame; they fade into the page below. */
-.hk-ill { --ill-ink: #0b0c0f; --ill-top: #ffffff; --ill-l: #d5d9df; --ill-r: #a9aeb6; --ill-black: #0b0c0f; --ill-acc: #2a8dff; --ill-floor: #f1f3f6; --ill-dl: #7c828b; --ill-dr: #5b6068; --ill-dt: #9aa0a8; --ill-cl: #cdd1d7; --ill-cr: #8d929a; --ill-btn: #ffffff; --ill-act: #5db0ff; --ill-acl: #2a8dff; --ill-acr: #1c6ad0; }
-html:not([data-lp-theme="light"]) .hk-ill { --ill-ink: #cfe0ff; --ill-top: #1d2b40; --ill-l: #15212f; --ill-r: #0e1722; --ill-black: #02060b; --ill-floor: #0d1520; --ill-dl: #0c141d; --ill-dr: #080e15; --ill-dt: #16212e; --ill-cl: #1a2738; --ill-cr: #101a27; --ill-btn: #25364f; }
-.hk-ill { position: absolute; right: clamp(0px, 3vw, 48px); bottom: 0; height: 100%; width: auto; max-width: 60%; -webkit-mask-image: linear-gradient(to bottom, #000 88%, transparent); mask-image: linear-gradient(to bottom, #000 88%, transparent); }
-.hk-ill polygon, .hk-ill rect, .hk-ill circle, .hk-ill ellipse, .hk-ill path { stroke-linejoin: round; stroke-linecap: round; }
-.hk-ill .ill-top { fill: var(--ill-top); stroke: var(--ill-ink); stroke-width: 1.3; }
-.hk-ill .ill-left { fill: var(--ill-l); stroke: var(--ill-ink); stroke-width: 1.3; }
-.hk-ill .ill-right { fill: var(--ill-r); stroke: var(--ill-ink); stroke-width: 1.3; }
-.hk-ill .ill-card-l { fill: var(--ill-cl); stroke: var(--ill-ink); stroke-width: 1.3; }
-.hk-ill .ill-card-r { fill: var(--ill-cr); stroke: var(--ill-ink); stroke-width: 1.3; }
-.hk-ill .ill-dark-t { fill: var(--ill-dt); stroke: var(--ill-ink); stroke-width: 1.3; }
-.hk-ill .ill-dark-l { fill: var(--ill-dl); stroke: var(--ill-ink); stroke-width: 1.3; }
-.hk-ill .ill-dark-r { fill: var(--ill-dr); stroke: var(--ill-ink); stroke-width: 1.3; }
-.hk-ill .ill-floor { fill: var(--ill-floor); stroke: var(--ill-ink); stroke-width: 1.3; }
-.hk-ill .ill-floor-in { fill: none; stroke: var(--ill-ink); stroke-width: 0.8; opacity: 0.45; }
-.hk-ill .ill-acc-t { fill: var(--ill-act); stroke: var(--ill-ink); stroke-width: 1.3; }
-.hk-ill .ill-acc-l { fill: var(--ill-acl); stroke: var(--ill-ink); stroke-width: 1.3; }
-.hk-ill .ill-acc-r { fill: var(--ill-acr); stroke: var(--ill-ink); stroke-width: 1.3; }
-.hk-ill .ill-handle { fill: none; stroke: var(--ill-ink); stroke-width: 3; stroke-linecap: round; }
-.hk-ill .ill-code { fill: #fff; stroke: none; }
-.hk-ill .ill-cable { fill: none; stroke: var(--ill-black); stroke-width: 4.5; stroke-linecap: round; }
-html:not([data-lp-theme="light"]) .hk-ill .ill-cable { stroke: var(--ill-ink); stroke-width: 3.5; }
-.hk-ill .ill-hair { stroke: var(--ill-ink); stroke-width: 0.9; fill: none; }
-.hk-ill .ill-black { fill: var(--ill-black); stroke: var(--ill-ink); stroke-width: 1; }
-.hk-ill .ill-acc { fill: var(--ill-acc); stroke: var(--ill-ink); stroke-width: 1.2; }
-.hk-ill .ill-btn { fill: var(--ill-btn); stroke: var(--ill-ink); stroke-width: 1.2; }
-.hk-ill .ill-num { font-size: 14px; font-weight: 800; }
-.hk-ill .ill-sign { font-size: 16px; font-weight: 800; font-style: italic; }
-.hk-ill .ill-term { font-size: 6px; font-weight: 700; fill: #fff; font-family: ui-monospace, Menlo, monospace; }
-.hk-ill text { font-family: var(--font-sans, system-ui, sans-serif); fill: var(--ill-ink); }
+/* Header illustrations (components/hackathon/illustration.tsx): a loose set of separate icons, no frame; they fade into the page below. */
+.hk-ill { --ic-ink: #101418; --ic-w: #ffffff; --ic-s: #d3e5fc; --ic-g: #e3e6eb; --ic-b: #2a8dff; --ic-k: #0f1317; --ic-sh: rgba(16, 20, 24, 0.09); }
+html:not([data-lp-theme="light"]) .hk-ill { --ic-ink: #dbe9ff; --ic-w: #1b2a40; --ic-s: #274269; --ic-g: #15202e; --ic-k: #04070b; --ic-sh: rgba(0, 0, 0, 0.5); }
+.hk-ill { position: absolute; right: clamp(0px, 3vw, 48px); bottom: 0; height: 100%; width: auto; max-width: 62%; -webkit-mask-image: linear-gradient(to bottom, #000 90%, transparent); mask-image: linear-gradient(to bottom, #000 90%, transparent); }
+.hk-ill [class*="ic-"] { stroke: var(--ic-ink); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.hk-ill .ic-sh { fill: var(--ic-sh); stroke: none; }
+.hk-ill .ic-w { fill: var(--ic-w); }
+.hk-ill .ic-s { fill: var(--ic-s); }
+.hk-ill .ic-g { fill: var(--ic-g); }
+.hk-ill .ic-b { fill: var(--ic-b); }
+.hk-ill .ic-k { fill: var(--ic-k); }
+.hk-ill .ic-o { fill: none; }
+.hk-ill .ic-hl { stroke: #fff; opacity: 0.55; }
+.hk-ill .ic-code { fill: none; stroke: var(--ic-b); stroke-width: 3; }
+.hk-ill .ic-check { fill: none; stroke: var(--ic-b); stroke-width: 6; }
+.hk-ill .ic-num { fill: none; stroke: #fff; stroke-width: 6; }
+.hk-ill .ic-white-line { fill: none; stroke: #fff; stroke-width: 3; }
+.hk-ill .ic-person { stroke-width: 1.8; }
 @media (max-width: 860px) { .hk-ill { max-width: 100%; opacity: 0.35; } }

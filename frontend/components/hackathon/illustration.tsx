@@ -1,182 +1,218 @@
 /**
- * Header illustrations for Hackathon and Community: isometric technical drawings, in a style taken from a reference
- * (the style only; the subjects come from each page). A hairline black
- * outline, white top faces, light and mid grey sides, solid black wells, thick cables and one blue accent.
- * Everything is placed in 3D units and projected by P(); details on a face (text, rings, bars) are drawn
- * in the face's own flat coordinates through a matrix, so they follow its slant. Own shapes and subjects.
- * No frame; the drawing fades into the page at the bottom. Colours are CSS variables (.hk-ill in
- * app/hackathon/hackathon.css) for both themes.
+ * Header illustrations for Hackathon and Community: a loose set of separate icons, each one object a visitor
+ * knows at a glance (a trophy, a laptop, a rocket; a crowd, a chat, a megaphone). One line weight, white faces,
+ * a soft blue and one blue accent. Every icon is drawn in a 100 x 100 box and placed with Icon(). No frame;
+ * the set fades into the page at the bottom. Colours are CSS variables (.hk-ill in app/hackathon/hackathon.css).
  */
-const OX = 330
-const OY = 112
-const C = 0.866
-
-/** 3D to screen: x runs right-down, y runs left-down, z runs up. */
-const P = (x: number, y: number, z = 0): [number, number] => [OX + (x - y) * C, OY + (x + y) * 0.5 - z]
-const pts = (list: [number, number][]) => list.map(([a, b]) => `${a.toFixed(1)},${b.toFixed(1)}`).join(" ")
-const at = ([a, b]: [number, number]) => `${a.toFixed(1)} ${b.toFixed(1)}`
-
-/** Flat coordinates on the top of a box (u along x, v along y), the left face (y plane, reads towards +x) and the right face (x plane, reads towards -y; pass its depth d). */
-const onTop = (x: number, y: number, z: number) => `matrix(${C} 0.5 ${-C} 0.5 ${at(P(x, y, z))})`
-const onLeft = (x: number, y: number, z: number) => `matrix(${C} 0.5 0 1 ${at(P(x, y, z))})`
-const onRight = (xr: number, y: number, d: number, z: number) => `matrix(${C} -0.5 0 1 ${at(P(xr, y + d, z))})`
-
-type B = { x: number; y: number; z?: number; w: number; d: number; h: number; top?: string; left?: string; right?: string }
-
-/** A box: the top, the face towards the left (y max) and the face towards the right (x max). */
-function Box({ x, y, z = 0, w, d, h, top = "ill-top", left = "ill-left", right = "ill-right" }: B) {
-  const H = z + h
+function Icon({ x, y, s = 1, r = 0, children }: { x: number; y: number; s?: number; r?: number; children: React.ReactNode }) {
   return (
-    <g>
-      <polygon points={pts([P(x, y + d, z), P(x + w, y + d, z), P(x + w, y + d, H), P(x, y + d, H)])} className={left} />
-      <polygon points={pts([P(x + w, y, z), P(x + w, y + d, z), P(x + w, y + d, H), P(x + w, y, H)])} className={right} />
-      <polygon points={pts([P(x, y, H), P(x + w, y, H), P(x + w, y + d, H), P(x, y + d, H)])} className={top} />
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <ellipse cx="50" cy="97" rx="34" ry="4.5" className="ic-sh" />
+      <g transform={`rotate(${r} 50 50)`}>{children}</g>
     </g>
   )
 }
 
-/** A flat rounded plate on the floor, drawn as its top outline. */
-function Plate({ x, y, w, d, z = 0, cls = "ill-top" }: { x: number; y: number; w: number; d: number; z?: number; cls?: string }) {
-  return <polygon points={pts([P(x, y, z), P(x + w, y, z), P(x + w, y + d, z), P(x, y + d, z)])} className={cls} />
+function Dot({ x, y, r = 4 }: { x: number; y: number; r?: number }) {
+  return <circle cx={x} cy={y} r={r} className="ic-b" />
 }
 
-function Cable({ from, c1, c2, to }: { from: [number, number]; c1: [number, number]; c2: [number, number]; to: [number, number] }) {
-  return <path d={`M${at(from)} C ${at(c1)}, ${at(c2)}, ${at(to)}`} className="ill-cable" />
+function Spark({ x, y, s = 7 }: { x: number; y: number; s?: number }) {
+  return <path d={`M${x} ${y - s}V${y + s}M${x - s} ${y}H${x + s}`} className="ic-o" />
 }
 
-function Floor() {
-  const o = 10
+function Trophy() {
   return (
-    <g>
-      <Plate x={-10} y={-10} w={280} d={225} cls="ill-floor" />
-      <Plate x={-10 + o} y={-10 + o} w={280 - 2 * o} d={225 - 2 * o} cls="ill-floor-in" />
-    </g>
+    <>
+      <path d="M26 20 H14 Q8 20 8 29 Q8 44 28 48 M74 20 H86 Q92 20 92 29 Q92 44 72 48" className="ic-o ic-nofill" />
+      <rect x="44" y="62" width="12" height="18" className="ic-s" />
+      <rect x="34" y="76" width="32" height="8" rx="2" className="ic-s" />
+      <rect x="26" y="84" width="48" height="9" rx="2.5" className="ic-g" />
+      <path d="M24 12 H76 V34 Q76 62 50 67 Q24 62 24 34 Z" className="ic-b" />
+      <rect x="21" y="7" width="58" height="9" rx="4.5" className="ic-w" />
+      <path d="M33 22 V34 Q33 48 43 55" className="ic-o ic-hl" />
+      <path d="M50 27 L54.5 36 L64 37.2 L57 43.8 L58.8 53 L50 48.5 L41.2 53 L43 43.8 L36 37.2 L45.5 36 Z" className="ic-w" />
+    </>
   )
 }
 
-/** A person: a small body block with a round head. */
-function Person({ x, y, acc = false }: { x: number; y: number; acc?: boolean }) {
-  const [hx, hy] = P(x + 7, y + 7, 25)
+function Laptop() {
   return (
-    <g>
-      <Box x={x} y={y} w={14} d={14} h={16} top={acc ? "ill-acc-t" : "ill-top"} left={acc ? "ill-acc-l" : "ill-left"} right={acc ? "ill-acc-r" : "ill-right"} />
-      <circle cx={hx} cy={hy} r="7" className="ill-top" />
-    </g>
+    <>
+      <rect x="14" y="14" width="72" height="50" rx="6" className="ic-w" />
+      <rect x="20" y="20" width="60" height="38" rx="3" className="ic-k" />
+      <path d="M41 31 L32 39 L41 47 M59 31 L68 39 L59 47 M54 29 L46 49" className="ic-code" />
+      <path d="M6 66 H94 L89 77 Q88 80 85 80 H15 Q12 80 11 77 Z" className="ic-g" />
+      <rect x="40" y="66" width="20" height="4" rx="2" className="ic-w" />
+    </>
   )
 }
 
-/** Hackathon: a podium with a trophy, a laptop running 402 to 200, and a scoreboard. */
+function Rocket() {
+  return (
+    <>
+      <path d="M34 52 L16 72 V86 L36 74 Z M66 52 L84 72 V86 L64 74 Z" className="ic-b" />
+      <path d="M50 4 C70 18 74 46 67 68 H33 C26 46 30 18 50 4 Z" className="ic-w" />
+      <path d="M50 4 C60 11 66 20 68 30 H32 C34 20 40 11 50 4 Z" className="ic-b" />
+      <circle cx="50" cy="44" r="9" className="ic-s" />
+      <rect x="38" y="68" width="24" height="7" rx="2.5" className="ic-g" />
+      <path d="M41 76 Q50 98 59 76 Z" className="ic-s" />
+    </>
+  )
+}
+
+function Hourglass() {
+  return (
+    <>
+      <path d="M28 14 H72 Q72 44 55 50 Q72 56 72 86 H28 Q28 56 45 50 Q28 44 28 14 Z" className="ic-w" />
+      <path d="M35 20 H65 Q62 35 51 41 Q38 35 35 20 Z" className="ic-b" />
+      <path d="M33 84 H67 Q65 70 50 64 Q35 70 33 84 Z" className="ic-b" />
+      <path d="M50 45 V64" className="ic-o" />
+      <rect x="20" y="6" width="60" height="9" rx="4" className="ic-s" />
+      <rect x="20" y="85" width="60" height="9" rx="4" className="ic-s" />
+    </>
+  )
+}
+
+function Coin() {
+  return (
+    <>
+      <circle cx="58" cy="56" r="38" className="ic-s" />
+      <circle cx="48" cy="48" r="38" className="ic-b" />
+      <circle cx="48" cy="48" r="29" className="ic-w" />
+      <path d="M34 50 L44 60 L63 36" className="ic-check" />
+    </>
+  )
+}
+
+function Medal() {
+  return (
+    <>
+      <path d="M28 4 H46 L58 36 H40 Z" className="ic-b" />
+      <path d="M72 4 H54 L42 36 H60 Z" className="ic-s" />
+      <circle cx="50" cy="64" r="29" className="ic-w" />
+      <circle cx="50" cy="64" r="21" className="ic-b" />
+      <path d="M45 56 L52 52 V76" className="ic-num" />
+    </>
+  )
+}
+
+function Crowd() {
+  return (
+    <>
+      <circle cx="22" cy="48" r="9" className="ic-s" />
+      <path d="M4 90 Q4 66 22 66 Q36 66 40 78 V90 Z" className="ic-s" />
+      <circle cx="78" cy="48" r="9" className="ic-s" />
+      <path d="M96 90 Q96 66 78 66 Q64 66 60 78 V90 Z" className="ic-s" />
+      <circle cx="50" cy="36" r="14" className="ic-b" />
+      <path d="M24 92 Q24 58 50 58 Q76 58 76 92 Z" className="ic-b" />
+    </>
+  )
+}
+
+function Chat() {
+  return (
+    <>
+      <path d="M20 8 H62 A12 12 0 0 1 74 20 V42 A12 12 0 0 1 62 54 H34 L18 68 V54 H20 A12 12 0 0 1 8 42 V20 A12 12 0 0 1 20 8 Z" className="ic-w" />
+      <Dot x={26} y={31} r={3.4} />
+      <Dot x={40} y={31} r={3.4} />
+      <Dot x={54} y={31} r={3.4} />
+      <path d="M44 48 H82 A10 10 0 0 1 92 58 V74 A10 10 0 0 1 82 84 H80 V96 L66 84 H44 A10 10 0 0 1 34 74 V58 A10 10 0 0 1 44 48 Z" className="ic-b" transform="translate(0 -4)" />
+      <path d="M46 62 H80 M46 72 H68" className="ic-white-line" />
+    </>
+  )
+}
+
+function Megaphone() {
+  return (
+    <>
+      <path d="M26 56 L32 82 H45 L41 62" className="ic-s" />
+      <path d="M22 30 L66 10 V74 L22 54 Z" className="ic-b" />
+      <rect x="8" y="30" width="18" height="24" rx="5" className="ic-w" />
+      <rect x="62" y="6" width="9" height="72" rx="4.5" className="ic-w" />
+      <path d="M80 28 Q91 42 80 56 M87 18 Q104 42 87 66" className="ic-o ic-nofill" />
+    </>
+  )
+}
+
+function Calendar() {
+  return (
+    <>
+      <rect x="10" y="16" width="80" height="76" rx="9" className="ic-w" />
+      <path d="M10 25 A9 9 0 0 1 19 16 H81 A9 9 0 0 1 90 25 V38 H10 Z" className="ic-b" />
+      <rect x="27" y="7" width="7" height="16" rx="3.5" className="ic-w" />
+      <rect x="66" y="7" width="7" height="16" rx="3.5" className="ic-w" />
+      {[0, 1, 2].flatMap((r) =>
+        [0, 1, 2].map((c) => (
+          <rect key={`${r}${c}`} x={21 + c * 22} y={47 + r * 15} width="14" height="9" rx="2.5" className={r === 1 && c === 1 ? "ic-b" : "ic-s"} />
+        )),
+      )}
+    </>
+  )
+}
+
+function Plane() {
+  return (
+    <>
+      <path d="M4 46 L96 8 L62 90 L47 63 Z" className="ic-w" />
+      <path d="M47 63 L96 8 L36 53 Z" className="ic-b" />
+      <path d="M47 63 L50 84 L60 71" className="ic-s" />
+    </>
+  )
+}
+
+function Network() {
+  const person = (cx: number, cy: number, r: number, cls: string) => (
+    <g>
+      <circle cx={cx} cy={cy} r={r} className={cls} />
+      <circle cx={cx} cy={cy - r * 0.2} r={r * 0.28} className="ic-o ic-person" />
+      <path d={`M${cx - r * 0.5} ${cy + r * 0.62} Q${cx - r * 0.5} ${cy + r * 0.2} ${cx} ${cy + r * 0.2} Q${cx + r * 0.5} ${cy + r * 0.2} ${cx + r * 0.5} ${cy + r * 0.62}`} className="ic-o ic-person" />
+    </g>
+  )
+  return (
+    <>
+      <path d="M26 74 L50 36 L76 70 M26 74 H76" className="ic-o ic-nofill" />
+      {person(50, 34, 22, "ic-b")}
+      {person(24, 74, 15, "ic-w")}
+      {person(78, 72, 15, "ic-s")}
+    </>
+  )
+}
+
+/** Hackathon: a trophy, a laptop with code, a rocket, an hourglass, a paid coin and a medal. */
 export function HackathonIllustration() {
-  const [cx, cy] = P(84, 48, 58)
-  const steps = [
-    { x: 30, h: 26, n: "2" },
-    { x: 66, h: 44, n: "1" },
-    { x: 102, h: 16, n: "3" },
-  ]
   return (
-    <svg className="hk-ill" viewBox="128 56 452 304" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false">
-      <Floor />
-      {/* the scoreboard, sunk into the floor */}
-      <Plate x={150} y={112} w={112} d={92} z={1} />
-      <g transform={onTop(150, 112, 1)}>
-        <line x1="8" y1="14" x2="104" y2="14" className="ill-hair" />
-        {[0, 1, 2].map((i) => (
-          <g key={i}>
-            <circle cx="18" cy={30 + i * 22} r="8" className={i === 0 ? "ill-acc" : "ill-black"} />
-            <rect x="34" y={25 + i * 22} width={62 - i * 16} height="10" rx="5" className={i === 0 ? "ill-acc" : "ill-black"} />
-          </g>
-        ))}
-      </g>
-      {/* the podium */}
-      {steps.map((st) => (
-        <g key={st.n}>
-          <Box x={st.x} y={26} w={36} d={44} h={st.h} />
-          <g transform={onLeft(st.x, 70, st.h)}>
-            <text x="18" y={Math.min(st.h - 5, 17)} textAnchor="middle" className="ill-num">{st.n}</text>
-          </g>
-        </g>
-      ))}
-      {/* the trophy on the first step */}
-      <Box x={78} y={42} z={44} w={12} d={12} h={4} />
-      <Box x={82} y={46} z={48} w={4} d={4} h={10} />
-      <g transform={`translate(${cx.toFixed(1)} ${cy.toFixed(1)}) scale(1.25)`}>
-        <path d="M-16 2 C-30 2 -30 20 -13 20 M16 2 C30 2 30 20 13 20" className="ill-handle" />
-        <path d="M-16 0 C-16 24 -6 32 0 32 C6 32 16 24 16 0 Z" className="ill-acc" />
-        <ellipse cx="0" cy="0" rx="16" ry="9" className="ill-black" />
-        <ellipse cx="0" cy="-1" rx="10" ry="5" className="ill-acc" />
-      </g>
-      {/* the laptop */}
-      <Box x={166} y={44} w={62} d={46} h={3} />
-      <g transform={onTop(166, 44, 3)}>
-        {[0, 1, 2].flatMap((j) =>
-          [0, 1, 2, 3, 4].map((i) => (
-            <rect key={`${j}${i}`} x={6 + i * 11} y={8 + j * 10} width="9" height="7" rx="1.5" className="ill-btn" />
-          )),
-        )}
-        <rect x="18" y="38" width="26" height="5" rx="2" className="ill-btn" />
-      </g>
-      <Box x={166} y={44} z={3} w={62} d={3} h={44} />
-      <g transform={onLeft(166, 47, 47)}>
-        <rect x="4" y="4" width="54" height="36" rx="3" className="ill-black" />
-        <rect x="9" y="10" width="26" height="4" rx="2" className="ill-acc" />
-        <rect x="9" y="18" width="38" height="3" rx="1.5" className="ill-code" />
-        <rect x="9" y="24" width="20" height="3" rx="1.5" className="ill-code" />
-        <text x="9" y="36" className="ill-term">402 → 200</text>
-      </g>
-      <Cable from={P(228, 70, 3)} c1={[480, 292]} c2={[444, 296]} to={P(206, 112, 1)} />
+    <svg className="hk-ill" viewBox="0 0 640 420" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false">
+      <Icon x={236} y={52} s={2.05}><Trophy /></Icon>
+      <Icon x={36} y={168} s={1.6}><Laptop /></Icon>
+      <Icon x={470} y={26} s={1.5} r={18}><Rocket /></Icon>
+      <Icon x={468} y={214} s={1.25}><Hourglass /></Icon>
+      <Icon x={52} y={22} s={1.05}><Coin /></Icon>
+      <Icon x={352} y={262} s={1.2}><Medal /></Icon>
+      <Spark x={214} y={34} />
+      <Spark x={600} y={176} s={6} />
+      <Spark x={196} y={352} s={6} />
+      <Dot x={444} y={186} />
+      <Dot x={166} y={150} r={3} />
     </svg>
   )
 }
 
-/** Community: a meetup stage with a sign, a microphone and a chat board, an audience and a calendar. */
+/** Community: a crowd, a chat, a megaphone, an event calendar, a paper plane and a network of members. */
 export function CommunityIllustration() {
-  const [mx, my] = P(135.5, 63.5, 52)
-  const audience: { x: number; y: number; acc: boolean }[] = [
-    { x: 40, y: 124, acc: false },
-    { x: 80, y: 124, acc: true },
-    { x: 120, y: 124, acc: false },
-    { x: 60, y: 160, acc: true },
-    { x: 100, y: 160, acc: false },
-    { x: 140, y: 160, acc: true },
-  ]
   return (
-    <svg className="hk-ill" viewBox="128 56 452 304" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false">
-      <Floor />
-      {/* the calendar, sunk into the floor */}
-      <Plate x={186} y={128} w={84} d={72} z={1} />
-      <g transform={onTop(186, 128, 1)}>
-        <line x1="6" y1="14" x2="78" y2="14" className="ill-hair" />
-        {[0, 1, 2].flatMap((r) =>
-          [0, 1, 2, 3].map((c) => (
-            <rect key={`${r}${c}`} x={6 + c * 18} y={20 + r * 16} width="14" height="11" rx="2.5" className={r === 1 && c === 2 ? "ill-acc" : "ill-btn"} />
-          )),
-        )}
-      </g>
-      {/* the stage, the sign and the microphone */}
-      <Box x={20} y={24} w={130} d={64} h={10} />
-      <Box x={34} y={30} z={10} w={80} d={4} h={54} />
-      <g transform={onLeft(34, 34, 64)}>
-        <text x="8" y="28" className="ill-sign">Meetup</text>
-        <rect x="8" y="34" width="46" height="4" rx="2" className="ill-black" />
-        <rect x="8" y="42" width="28" height="4" rx="2" className="ill-acc" />
-      </g>
-      <Box x={128} y={56} z={10} w={16} d={16} h={2} />
-      <Box x={134} y={62} z={12} w={3} d={3} h={36} left="ill-dark-l" right="ill-dark-r" top="ill-dark-t" />
-      <circle cx={mx} cy={my} r="7" className="ill-acc" />
-      {/* the chat board */}
-      <Box x={192} y={26} w={4} d={64} h={54} />
-      <g transform={onRight(196, 26, 64, 54)}>
-        <rect x="10" y="10" width="44" height="26" rx="9" className="ill-btn" />
-        <path d="M44 36 L46 46 L34 36 Z" className="ill-btn" />
-        {[22, 32, 42].map((u) => (
-          <circle key={u} cx={u} cy="23" r="3.4" className="ill-acc" />
-        ))}
-      </g>
-      {/* the audience */}
-      {audience.map((a) => (
-        <Person key={`${a.x}${a.y}`} {...a} />
-      ))}
-      <Cable from={P(196, 80, 6)} c1={[432, 268]} c2={[410, 276]} to={P(200, 128, 1)} />
+    <svg className="hk-ill" viewBox="0 0 640 420" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false">
+      <Icon x={232} y={74} s={2}><Crowd /></Icon>
+      <Icon x={34} y={50} s={1.5}><Chat /></Icon>
+      <Icon x={468} y={34} s={1.55} r={-8}><Megaphone /></Icon>
+      <Icon x={462} y={216} s={1.3}><Calendar /></Icon>
+      <Icon x={52} y={238} s={1.3} r={-8}><Plane /></Icon>
+      <Icon x={350} y={266} s={1.2}><Network /></Icon>
+      <Spark x={206} y={44} />
+      <Spark x={604} y={186} s={6} />
+      <Spark x={196} y={366} s={6} />
+      <Dot x={440} y={190} />
+      <Dot x={170} y={196} r={3} />
     </svg>
   )
 }
