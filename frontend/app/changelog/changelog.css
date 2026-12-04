@@ -1,17 +1,48 @@
-.changelog-index { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 8px; }
-.changelog-index a {
-  font: 500 13px var(--font-mono, ui-monospace, monospace);
-  padding: 4px 10px; border: 1px solid var(--border, rgba(128,128,128,.3)); border-radius: 8px;
-  color: inherit; text-decoration: none;
+.cl-wrap { max-width: 1240px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 40px) 96px; }
+.cl-head { margin-bottom: 40px; }
+.cl-head h1 { margin: 0; font-size: clamp(34px, 5vw, 48px); line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; }
+.cl-head p { margin: 16px 0 0; max-width: 62ch; font-size: 17px; line-height: 1.6; color: var(--muted); }
+.cl-head .cl-source { margin-top: 10px; font-size: 14px; }
+.cl-head .cl-source a { color: #2a8dff; }
+
+.cl-layout { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 56px; align-items: start; }
+.cl-main { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+
+.cl-card { border: 1px solid var(--border); border-radius: 24px; background: var(--surface); padding: 32px clamp(20px, 3vw, 36px) 36px; }
+.cl-card header { padding-bottom: 22px; border-bottom: 1px solid var(--border); }
+.cl-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.cl-row h2 { margin: 0; font-size: 28px; line-height: 1.2; font-weight: 600; scroll-margin-top: 24px; }
+.cl-meta { margin-top: 18px; }
+.cl-meta time { font-size: 15px; color: var(--muted); }
+.cl-links { display: flex; gap: 16px; font-size: 15px; }
+.cl-links a { color: #2a8dff; text-decoration: none; }
+.cl-links a:hover { text-decoration: underline; }
+.cl-body { margin-top: 24px; }
+.cl-body > :first-child { margin-top: 0; }
+
+.cl-kind { display: inline-flex; align-items: center; padding: 3px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+.cl-kind.is-beta { color: #2a8dff; background: rgba(42,141,255,0.14); }
+.cl-kind.is-stable { color: #22a559; background: rgba(34,197,94,0.14); }
+
+/* Release history rail */
+.cl-aside { position: sticky; top: 24px; }
+.cl-rail { border: 1px solid var(--border); border-radius: 18px; padding: 20px 18px 16px; max-height: calc(100vh - 48px); overflow-y: auto; }
+.cl-rail-title { margin: 0 0 14px 6px; font-size: 13px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.cl-rail ul { list-style: none; margin: 0; padding: 0; }
+.cl-rail li { list-style: none; margin: 0; }
+.cl-rail li.has-rule { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+.cl-rail a { display: flex; align-items: center; gap: 12px; padding: 7px 6px; border-radius: 8px; color: var(--fg); text-decoration: none; font-size: 15px; }
+.cl-rail a:hover { background: var(--surface-2, var(--surface)); }
+.cl-rail a.is-active .cl-ver { color: #2a8dff; font-weight: 600; }
+.cl-rail .cl-kind { min-width: 62px; justify-content: center; padding: 2px 10px; font-size: 12px; }
+.cl-rail .cl-kind.is-beta { color: var(--fg); background: var(--surface-2, rgba(128,128,128,0.16)); }
+.cl-rail a.is-active .cl-kind.is-beta { color: #2a8dff; background: rgba(42,141,255,0.14); }
+
+/* Below the rail's width the version chips take over. */
+.cl-chips { display: none; }
+@media (max-width: 1000px) {
+  .cl-layout { grid-template-columns: 1fr; }
+  .cl-aside { display: none; }
+  .cl-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cl-chips a { font: 500 13px var(--font-jbmono, ui-monospace, monospace); padding: 4px 10px; border: 1px solid var(--border); border-radius: 8px; color: inherit; text-decoration: none; }
 }
-.changelog-index a:hover { border-color: var(--accent); color: var(--accent); }
-.changelog-release { padding-top: 36px; margin-top: 36px; border-top: 1px solid var(--border, rgba(128,128,128,.25)); }
-.changelog-release header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; margin-bottom: 12px; }
-.changelog-release header h2 { margin: 0; }
-.changelog-release time { font-size: 14px; opacity: .7; }
-.changelog-badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--accent); color: var(--accent); }
-.changelog-links { margin-left: auto; display: flex; gap: 14px; font-size: 14px; }
-.changelog-links a { color: var(--accent); }
-.changelog-release h2 { scroll-margin-top: 24px; }
-/* The "On this page" rail takes over the version index on wide screens. */
-@media (min-width: 1001px) { .changelog-index { display: none; } }

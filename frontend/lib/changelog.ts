@@ -4,6 +4,10 @@ export type Release = {
   version: string
   date: string
   prerelease: boolean
+  /** "beta" for a pre-release, "stable" for a release. */
+  kind: "beta" | "stable"
+  /** The date as "November 30, 2026". */
+  dateLabel: string
   /** Markdown body of the release, exactly as written in CHANGELOG.md. */
   body: string
   npmUrl: string
@@ -39,6 +43,8 @@ export function readReleases(): Release[] {
       version,
       date,
       prerelease: version.includes("-"),
+      kind: version.includes("-") ? "beta" : "stable",
+      dateLabel: new Date(date).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }),
       body: newline === -1 ? "" : chunk.slice(newline + 1).trim(),
       npmUrl: `https://www.npmjs.com/package/@wasit-dev/cli/v/${version}`,
       tagUrl: hasTag(version) ? `${REPO}/releases/tag/v${version}` : null,
