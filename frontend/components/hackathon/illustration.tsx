@@ -211,33 +211,6 @@ function Seated({ x, y, acc = false, cap = false }: { x: number; y: number; acc?
   )
 }
 
-/** A floating 3D speech bubble drawn in screen coordinates: a darker copy behind gives it a side. */
-function Bubble({ x, y, w, h, children }: { x: number; y: number; w: number; h: number; children?: React.ReactNode }) {
-  const r = h * 0.32
-  const d = `M${x + r} ${y} H${x + w - r} A${r} ${r} 0 0 1 ${x + w} ${y + r} V${y + h - r} A${r} ${r} 0 0 1 ${x + w - r} ${y + h} H${x + w * 0.42} L${x + w * 0.2} ${y + h + h * 0.38} L${x + w * 0.24} ${y + h} H${x + r} A${r} ${r} 0 0 1 ${x} ${y + h - r} V${y + r} A${r} ${r} 0 0 1 ${x + r} ${y} Z`
-  return (
-    <g>
-      <ellipse cx={x + w * 0.5} cy={y + h * 1.7 + 14} rx={w * 0.34} ry="6" className="il-shadow" opacity="0.35" />
-      <path d={d} transform="translate(5 6)" className="il-bubble-side" />
-      <path d={d} fill="url(#il-g-acc)" className="il-line" />
-      <path d={`M${x + r} ${y + 5} H${x + w * 0.45}`} className="il-hl" />
-      {children}
-    </g>
-  )
-}
-
-/** A paper plane in 3D: two wings and an underside, in screen coordinates. */
-function Plane3D({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
-  return (
-    <g transform={`translate(${x} ${y}) scale(${s}) rotate(-10)`}>
-      <path d="M0 24 L74 0 L34 56 L30 36 Z" className="il-top" />
-      <path d="M30 36 L74 0 L34 56 Z" className="il-right" />
-      <path d="M30 36 L34 56 L44 44 Z" fill="url(#il-g-acc)" className="il-line" />
-      <path d="M0 24 L30 36" className="il-line" fill="none" />
-    </g>
-  )
-}
-
 function Confetti() {
   const bits: [number, number, number, boolean][] = [
     [214, 62, 20, true], [240, 44, -30, false], [278, 70, 45, true], [312, 52, 10, false], [346, 76, -20, true],
@@ -252,27 +225,17 @@ function Confetti() {
   )
 }
 
-/** Community: a workshop stage with a banner, a lectern and a speaker, an audience, a workshop table with blocks, a calendar and floating chat. */
+/** Community: a workshop stage with a banner, a lectern and a speaker, an audience and a workshop table. */
 export function CommunityIllustration() {
   const row1 = [20, 54, 88, 122]
   const row2 = [34, 68, 102, 136]
   const [px, py] = P(91, 41, 12 + 10 + 22 + 8)
-  const [fx, fy] = P(197, 79, 66)
   return (
-    <svg className="hk-ill" viewBox="130 8 360 352" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false">
+    <svg className="hk-ill" viewBox="130 40 360 320" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false">
       <Defs />
       <Confetti />
       {/* the banner behind the stage */}
       <Box x={14} y={0} w={146} d={5} h={86} top="il-card-acc-t" left="il-card-acc-l" right="il-card-acc-r" r={4} shadow />
-      <g transform={onLeft(14, 5, 86)}>
-        <text x="50" y="26" className="il-banner">Build</text>
-        <text x="50" y="44" className="il-banner">together.</text>
-        <rect x="50" y="51" width="56" height="3" rx="1.5" className="il-banner-bar" />
-        <text x="50" y="65" className="il-banner-sub">WORKSHOPS · MEETUPS</text>
-        <circle cx="62" cy="76" r="4.6" className="il-banner-icon" />
-        <rect x="76" y="71.5" width="9" height="9" rx="2" className="il-banner-icon" />
-        <path d="M95 80.5 L99.5 71.5 L104 80.5 Z" className="il-banner-icon" />
-      </g>
       {/* the stage, the lectern with a microphone, the speaker */}
       <Box x={10} y={6} w={150} d={70} h={12} r={3} shadow />
       <g transform={onTop(10, 6, 12)}>
@@ -297,14 +260,6 @@ export function CommunityIllustration() {
         <rect x="53" y="34" width="9" height="9" rx="1.5" className="il-note-acc" />
         <rect x="52" y="22" width="9" height="9" rx="1.5" className="il-note-acc" />
       </g>
-      <Box x={190} y={72} z={26} w={14} d={14} h={14} top="il-card-acc-t" left="il-card-acc-l" right="il-card-acc-r" r={2.4} />
-      <Box x={190} y={72} z={40} w={14} d={14} h={14} r={2.4} />
-      <Box x={192} y={74} z={54} w={10} d={10} h={10} top="il-card-acc-t" left="il-card-acc-l" right="il-card-acc-r" r={2} />
-      <path d={`M${fx} ${fy} v-26`} className="il-flag-pole" />
-      <path d={`M${fx} ${fy - 26} l20 6 l-20 6 Z`} className="il-flag" />
-      <Box x={212} y={66} z={26} w={14} d={14} h={14} r={2.4} />
-      <Box x={212} y={88} z={26} w={14} d={14} h={14} top="il-card-acc-t" left="il-card-acc-l" right="il-card-acc-r" r={2.4} />
-      <Box x={230} y={80} z={26} w={14} d={14} h={8} top="il-top" left="il-left" right="il-right" r={2.4} />
       {/* the audience, row by row */}
       {row1.map((x, i) => (
         <Seated key={`a${x}`} x={x} y={104} acc={i % 2 === 1} cap={i === 2} />
@@ -312,27 +267,6 @@ export function CommunityIllustration() {
       {row2.map((x, i) => (
         <Seated key={`b${x}`} x={x} y={138} acc={i % 2 === 0} cap={i === 1} />
       ))}
-      {/* a standing event calendar */}
-      <Box x={196} y={138} w={48} d={6} h={50} r={3} shadow />
-      <g transform={onLeft(196, 144, 50)}>
-        <path d="M0 6 A6 6 0 0 1 6 0 H42 A6 6 0 0 1 48 6 V14 H0 Z" className="il-badge-head" />
-        <text x="24" y="10.4" textAnchor="middle" className="il-hello">EVENT</text>
-        {[0, 1, 2].flatMap((r) =>
-          [0, 1, 2, 3].map((c) => (
-            <rect key={`${r}${c}`} x={5 + c * 10.5} y={20 + r * 9.5} width="7" height="5.4" rx="1.4" className={r === 1 && c === 2 ? "il-key-acc" : "il-key"} />
-          )),
-        )}
-      </g>
-      {/* floating chat and a paper plane */}
-      <Bubble x={152} y={70} w={74} h={42}>
-        {[172, 189, 206].map((cx) => (
-          <circle key={cx} cx={cx} cy={91} r="4.4" className="il-dot" />
-        ))}
-      </Bubble>
-      <Bubble x={238} y={34} w={58} h={34}>
-        <path d="M254 52 l7 7 l15 -16" className="il-tick" />
-      </Bubble>
-      <Plane3D x={382} y={52} s={1.05} />
     </svg>
   )
 }
