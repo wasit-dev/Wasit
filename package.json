@@ -8,7 +8,8 @@
     "build": "npm run build -w packages/core && npm run build -w packages/cli && npm run build -w packages/server",
     "test": "npm run test --workspaces --if-present && npm run test:action",
     "test:action": "node --test --test-timeout=120000 \"action/test/*.test.mjs\"",
-    "verify:clean-install": "node scripts/verify-clean-install.mjs"
+    "verify:clean-install": "node scripts/verify-clean-install.mjs",
+    "sbom": "node scripts/sbom.mjs"
   },
   "devDependencies": {
     "@types/node": "^26.1.1",

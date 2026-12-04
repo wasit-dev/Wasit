@@ -104,6 +104,14 @@ jobs:
       - name: Verify a clean install of the packed tarballs
         run: npm run verify:clean-install
 
+      # Each release carries a software bill of materials (CycloneDX) for
+      # the npm packages and for the Action. Writing it here keeps the
+      # script working on the npm each Node version ships, and fails if a
+      # file leaves out a package of the tree it describes. No keys, no
+      # target; it reads the registry for the clean install only.
+      - name: Write the SBOM from the packed tarballs
+        run: npm run sbom -- --out "$RUNNER_TEMP/sbom"
+
   frontend:
     name: Build frontend (Next.js)
     runs-on: ubuntu-latest
