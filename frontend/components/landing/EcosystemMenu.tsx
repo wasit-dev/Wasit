@@ -5,8 +5,7 @@ import { useEffect, useRef, useState } from "react"
 import "./EcosystemMenu.css"
 
 const X_URL = "https://x.com/wasithq"
-
-const ORG_URL = "https://github.com/wasit-dev"
+const GITHUB_URL = "https://github.com/wasit-dev/wasit"
 
 const ITEMS = [
   {
@@ -14,25 +13,20 @@ const ITEMS = [
     text: "Explore builder challenges, competitions, and opportunities.",
     href: "/hackathon",
     external: false,
-    icon: (
-      <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2z" />
-    ),
   },
   {
     label: "Community",
     text: "Connect with builders and contributors across the ecosystem.",
     href: X_URL,
     external: true,
-    icon: (
-      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
-    ),
   },
 ] as const
 
 /**
- * The "Ecosystem" entry of the landing navbar: a button that opens a small
- * panel with Community and Hackathons. Opens on click, hover and keyboard;
- * closes on Escape, a click outside, or leaving it.
+ * The "Ecosystem" entry of the landing navbar: a button that opens a compact,
+ * full-width panel under the bar with Hackathons and Community and the social
+ * links. Opens on click, hover and keyboard; closes on Escape, a click
+ * outside, or leaving it.
  */
 export function EcosystemMenu() {
   const [open, setOpen] = useState(false)
@@ -75,25 +69,16 @@ export function EcosystemMenu() {
       </button>
       {open && <span aria-hidden="true" className="lp-eco-backdrop" />}
       {open && (
-        <div className="lp-eco-panel">
-          <div className="lp-eco-head lp-pad">
-            <p className="lp-eco-kicker">ECOSYSTEM</p>
-            <h3>Build beyond the product.</h3>
-            <p className="lp-eco-sub">Connect, collaborate, and build with the Wasit Labs ecosystem.</p>
-          </div>
-          <ul className="lp-eco-cards lp-pad">
+        <div className="lp-eco-panel lp-pad">
+          <p className="lp-eco-kicker">Ecosystem</p>
+          <ul className="lp-eco-list">
             {ITEMS.map((item) => {
               const body = (
                 <>
-                  <span className="lp-eco-top">
-                    <span className="lp-eco-icon">
-                      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        {item.icon}
-                      </svg>
-                    </span>
-                    <span className="lp-eco-arrow" aria-hidden="true">↗</span>
-                  </span>
-                  <strong>{item.label}</strong>
+                  <strong>
+                    {item.label}
+                    {item.external && <span aria-hidden="true"> ↗</span>}
+                  </strong>
                   <small>{item.text}</small>
                 </>
               )
@@ -108,9 +93,14 @@ export function EcosystemMenu() {
               )
             })}
           </ul>
-          <div className="lp-eco-foot lp-pad">
-            <span>Building the future of payment infrastructure.</span>
-            <a href={ORG_URL} target="_blank" rel="noreferrer noopener" onClick={() => setOpen(false)}>Wasit Labs ↗</a>
+          <div className="lp-eco-follow">
+            <span>Follow us:</span>
+            <a href={GITHUB_URL} aria-label="GitHub" target="_blank" rel="noreferrer noopener">
+              <svg width="24" height="24" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fillRule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z" /></svg>
+            </a>
+            <a href={X_URL} aria-label="X" target="_blank" rel="noreferrer noopener">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg>
+            </a>
           </div>
         </div>
       )}
