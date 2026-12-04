@@ -6,23 +6,25 @@ import "./EcosystemMenu.css"
 
 const X_URL = "https://x.com/wasithq"
 
+const ORG_URL = "https://github.com/wasit-dev"
+
 const ITEMS = [
   {
-    label: "Community",
-    text: "Connect with builders and contributors.",
-    href: X_URL,
-    external: true,
-    icon: (
-      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
-    ),
-  },
-  {
     label: "Hackathons",
-    text: "Explore builder programs and competitions.",
+    text: "Explore builder challenges, competitions, and opportunities.",
     href: "/hackathon",
     external: false,
     icon: (
       <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2z" />
+    ),
+  },
+  {
+    label: "Community",
+    text: "Connect with builders and contributors across the ecosystem.",
+    href: X_URL,
+    external: true,
+    icon: (
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
     ),
   },
 ] as const
@@ -72,30 +74,44 @@ export function EcosystemMenu() {
         </svg>
       </button>
       {open && (
-        <ul className="lp-eco-panel">
-          {ITEMS.map((item) => {
-            const body = (
-              <>
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  {item.icon}
-                </svg>
-                <span>
+        <div className="lp-eco-panel">
+          <div className="lp-eco-head">
+            <p className="lp-eco-kicker">ECOSYSTEM</p>
+            <h3>Build beyond the product.</h3>
+            <p className="lp-eco-sub">Connect, collaborate, and build with the Wasit Labs ecosystem.</p>
+          </div>
+          <ul className="lp-eco-cards">
+            {ITEMS.map((item) => {
+              const body = (
+                <>
+                  <span className="lp-eco-top">
+                    <span className="lp-eco-icon">
+                      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        {item.icon}
+                      </svg>
+                    </span>
+                    <span className="lp-eco-arrow" aria-hidden="true">↗</span>
+                  </span>
                   <strong>{item.label}</strong>
                   <small>{item.text}</small>
-                </span>
-              </>
-            )
-            return (
-              <li key={item.label}>
-                {item.external ? (
-                  <a href={item.href} target="_blank" rel="noreferrer noopener" onClick={() => setOpen(false)}>{body}</a>
-                ) : (
-                  <Link href={item.href} onClick={() => setOpen(false)}>{body}</Link>
-                )}
-              </li>
-            )
-          })}
-        </ul>
+                </>
+              )
+              return (
+                <li key={item.label}>
+                  {item.external ? (
+                    <a href={item.href} target="_blank" rel="noreferrer noopener" onClick={() => setOpen(false)}>{body}</a>
+                  ) : (
+                    <Link href={item.href} onClick={() => setOpen(false)}>{body}</Link>
+                  )}
+                </li>
+              )
+            })}
+          </ul>
+          <div className="lp-eco-foot">
+            <span>Building the future of payment infrastructure.</span>
+            <a href={ORG_URL} target="_blank" rel="noreferrer noopener" onClick={() => setOpen(false)}>Wasit Labs ↗</a>
+          </div>
+        </div>
       )}
     </div>
   )
