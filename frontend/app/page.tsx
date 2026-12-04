@@ -10,6 +10,7 @@ import { SiteFooter } from "@/components/landing/SiteFooter";
 import { Who } from "@/components/landing/Who";
 import { ART_ACTIONS, ART_CLI, ART_MCP, LOGO_SPRITE } from "@/components/landing/art";
 import { DocsSearch } from "@/components/DocsSearch";
+import { EcosystemMenu } from "@/components/landing/EcosystemMenu";
 import "./landing.css";
 
 const ACTION_URL = "https://github.com/wasit-dev/wasit/tree/main/action";
@@ -70,7 +71,7 @@ export default function Home() {
           <nav aria-label="Main" className="lp-nav-links">
             <a href="#about">About</a>
             <a href="#products">Products</a>
-            <a href="#ecosystem">Ecosystem</a>
+            <EcosystemMenu />
             <a href="#developers">Developers</a>
             <a href="#contact">Contact</a>
           </nav>
