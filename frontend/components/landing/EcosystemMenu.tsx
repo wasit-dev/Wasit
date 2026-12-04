@@ -73,14 +73,15 @@ export function EcosystemMenu() {
           <path d="m6 9 6 6 6-6" />
         </svg>
       </button>
+      {open && <span aria-hidden="true" className="lp-eco-backdrop" />}
       {open && (
         <div className="lp-eco-panel">
-          <div className="lp-eco-head">
+          <div className="lp-eco-head lp-pad">
             <p className="lp-eco-kicker">ECOSYSTEM</p>
             <h3>Build beyond the product.</h3>
             <p className="lp-eco-sub">Connect, collaborate, and build with the Wasit Labs ecosystem.</p>
           </div>
-          <ul className="lp-eco-cards">
+          <ul className="lp-eco-cards lp-pad">
             {ITEMS.map((item) => {
               const body = (
                 <>
@@ -107,7 +108,7 @@ export function EcosystemMenu() {
               )
             })}
           </ul>
-          <div className="lp-eco-foot">
+          <div className="lp-eco-foot lp-pad">
             <span>Building the future of payment infrastructure.</span>
             <a href={ORG_URL} target="_blank" rel="noreferrer noopener" onClick={() => setOpen(false)}>Wasit Labs ↗</a>
           </div>
