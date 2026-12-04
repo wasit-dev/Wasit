@@ -20,7 +20,7 @@ export default function CommunityPage() {
         <div className="hk-hero-in">
           <h1>Connect beyond code.</h1>
           <p className="hk-hero-sub">
-            Meet developers, exchange ideas, and grow together through workshops, meetups, and community gatherings across the Wasit ecosystem.
+            Meet developers, exchange ideas, and grow together through workshops, meetups, and community events hosted by Wasit Labs.
           </p>
         </div>
       </section>
