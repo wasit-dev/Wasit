@@ -1,118 +1,182 @@
 /**
- * Header illustrations for Hackathon and Community: isometric line icons, a thin dark outline, white faces,
- * pale blue sides and one blue accent. A solid is a shape drawn again and again, each copy shifted a little
- * down and left, so its side shows (see Solid). Own shapes and subjects. No frame; the drawing fades into
- * the page at the bottom. Colours are CSS variables (.hk-ill in app/hackathon/hackathon.css) for both themes.
+ * Header illustrations for Hackathon and Community: isometric technical drawings, in a style taken from a reference
+ * (the style only; the subjects come from each page). A hairline black
+ * outline, white top faces, light and mid grey sides, solid black wells, thick cables and one blue accent.
+ * Everything is placed in 3D units and projected by P(); details on a face (text, rings, bars) are drawn
+ * in the face's own flat coordinates through a matrix, so they follow its slant. Own shapes and subjects.
+ * No frame; the drawing fades into the page at the bottom. Colours are CSS variables (.hk-ill in
+ * app/hackathon/hackathon.css) for both themes.
  */
-type Def = { tag: "rect" | "path" | "circle" | "ellipse" } & Record<string, number | string>
+const OX = 330
+const OY = 112
+const C = 0.866
 
-function El({ def, ...rest }: { def: Def } & React.SVGProps<SVGElement>) {
-  const { tag, ...p } = def
-  const T = tag as React.ElementType
-  return <T {...p} {...rest} />
-}
+/** 3D to screen: x runs right-down, y runs left-down, z runs up. */
+const P = (x: number, y: number, z = 0): [number, number] => [OX + (x - y) * C, OY + (x + y) * 0.5 - z]
+const pts = (list: [number, number][]) => list.map(([a, b]) => `${a.toFixed(1)},${b.toFixed(1)}`).join(" ")
+const at = ([a, b]: [number, number]) => `${a.toFixed(1)} ${b.toFixed(1)}`
 
-const STEP_X = -0.9
-const STEP_Y = 0.55
+/** Flat coordinates on the top of a box (u along x, v along y), the left face (y plane, reads towards +x) and the right face (x plane, reads towards -y; pass its depth d). */
+const onTop = (x: number, y: number, z: number) => `matrix(${C} 0.5 ${-C} 0.5 ${at(P(x, y, z))})`
+const onLeft = (x: number, y: number, z: number) => `matrix(${C} 0.5 0 1 ${at(P(x, y, z))})`
+const onRight = (xr: number, y: number, d: number, z: number) => `matrix(${C} -0.5 0 1 ${at(P(xr, y + d, z))})`
 
-/** A shape with a side: outline stack, side stack, then the face on top. Details go in children, on the face. */
-function Solid({ def, depth = 14, face = "ill-face", children }: { def: Def; depth?: number; face?: string; children?: React.ReactNode }) {
-  const copies = Array.from({ length: depth + 1 }, (_, i) => i)
+type B = { x: number; y: number; z?: number; w: number; d: number; h: number; top?: string; left?: string; right?: string }
+
+/** A box: the top, the face towards the left (y max) and the face towards the right (x max). */
+function Box({ x, y, z = 0, w, d, h, top = "ill-top", left = "ill-left", right = "ill-right" }: B) {
+  const H = z + h
   return (
     <g>
-      {copies.map((i) => (
-        <El key={`o${i}`} def={def} className="ill-out" transform={`translate(${i * STEP_X} ${i * STEP_Y})`} />
-      ))}
-      {copies.slice(1).map((i) => (
-        <El key={`s${i}`} def={def} className="ill-side" transform={`translate(${i * STEP_X} ${i * STEP_Y})`} />
-      ))}
-      <El def={def} className={face} />
-      {children}
+      <polygon points={pts([P(x, y + d, z), P(x + w, y + d, z), P(x + w, y + d, H), P(x, y + d, H)])} className={left} />
+      <polygon points={pts([P(x + w, y, z), P(x + w, y + d, z), P(x + w, y + d, H), P(x + w, y, H)])} className={right} />
+      <polygon points={pts([P(x, y, H), P(x + w, y, H), P(x + w, y + d, H), P(x, y + d, H)])} className={top} />
     </g>
   )
 }
 
-const rect = (x: number, y: number, w: number, h: number, r = 0): Def => ({ tag: "rect", x, y, width: w, height: h, rx: r })
-const circle = (cx: number, cy: number, r: number): Def => ({ tag: "circle", cx, cy, r })
-const path = (d: string): Def => ({ tag: "path", d })
-
-function Sparkle({ x, y, s = 10 }: { x: number; y: number; s?: number }) {
-  return <path d={`M${x} ${y - s}V${y + s}M${x - s} ${y}H${x + s}`} className="ill-line" />
+/** A flat rounded plate on the floor, drawn as its top outline. */
+function Plate({ x, y, w, d, z = 0, cls = "ill-top" }: { x: number; y: number; w: number; d: number; z?: number; cls?: string }) {
+  return <polygon points={pts([P(x, y, z), P(x + w, y, z), P(x + w, y + d, z), P(x, y + d, z)])} className={cls} />
 }
 
-/** A check mark with an outline, drawn in the accent colour. */
-function Check({ d, w = 9 }: { d: string; w?: number }) {
+function Cable({ from, c1, c2, to }: { from: [number, number]; c1: [number, number]; c2: [number, number]; to: [number, number] }) {
+  return <path d={`M${at(from)} C ${at(c1)}, ${at(c2)}, ${at(to)}`} className="ill-cable" />
+}
+
+function Floor() {
+  const o = 10
   return (
-    <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-      <path d={d} className="ill-checkout" strokeWidth={w + 5} />
-      <path d={d} className="ill-checkin" strokeWidth={w} />
+    <g>
+      <Plate x={-10} y={-10} w={280} d={225} cls="ill-floor" />
+      <Plate x={-10 + o} y={-10 + o} w={280 - 2 * o} d={225 - 2 * o} cls="ill-floor-in" />
     </g>
   )
 }
 
-/** Hackathon: a screen showing 402, a trophy with a check and a coin with a check. */
+/** A person: a small body block with a round head. */
+function Person({ x, y, acc = false }: { x: number; y: number; acc?: boolean }) {
+  const [hx, hy] = P(x + 7, y + 7, 25)
+  return (
+    <g>
+      <Box x={x} y={y} w={14} d={14} h={16} top={acc ? "ill-acc-t" : "ill-top"} left={acc ? "ill-acc-l" : "ill-left"} right={acc ? "ill-acc-r" : "ill-right"} />
+      <circle cx={hx} cy={hy} r="7" className="ill-top" />
+    </g>
+  )
+}
+
+/** Hackathon: a podium with a trophy, a laptop running 402 to 200, and a scoreboard. */
 export function HackathonIllustration() {
-  const handleL = "M312 164 Q278 162 284 190 Q292 212 326 214"
-  const handleR = "M398 164 Q432 162 426 190 Q418 212 384 214"
+  const [cx, cy] = P(84, 48, 58)
+  const steps = [
+    { x: 30, h: 26, n: "2" },
+    { x: 66, h: 44, n: "1" },
+    { x: 102, h: 16, n: "3" },
+  ]
   return (
-    <svg className="hk-ill" viewBox="0 0 620 420" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false">
-      {/* the screen */}
-      <Solid def={rect(40, 150, 190, 128, 14)} depth={18}>
-        <rect x="54" y="164" width="162" height="100" rx="8" className="ill-accent" />
-        <text x="135" y="232" textAnchor="middle" className="ill-402">402</text>
-      </Solid>
-      <Solid def={rect(112, 282, 30, 26, 3)} depth={8} />
-      <Solid def={rect(84, 308, 100, 16, 6)} depth={10} />
-      {/* the trophy */}
-      <Solid def={rect(312, 300, 86, 26, 4)} depth={14} />
-      <Solid def={rect(344, 234, 22, 68, 3)} depth={8} />
-      <g fill="none" strokeLinecap="round">
-        <path d={handleL} className="ill-checkout" strokeWidth="11" />
-        <path d={handleL} className="ill-face-stroke" strokeWidth="5" />
-        <path d={handleR} className="ill-checkout" strokeWidth="11" />
-        <path d={handleR} className="ill-face-stroke" strokeWidth="5" />
+    <svg className="hk-ill" viewBox="128 56 452 304" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false">
+      <Floor />
+      {/* the scoreboard, sunk into the floor */}
+      <Plate x={150} y={112} w={112} d={92} z={1} />
+      <g transform={onTop(150, 112, 1)}>
+        <line x1="8" y1="14" x2="104" y2="14" className="ill-hair" />
+        {[0, 1, 2].map((i) => (
+          <g key={i}>
+            <circle cx="18" cy={30 + i * 22} r="8" className={i === 0 ? "ill-acc" : "ill-black"} />
+            <rect x="34" y={25 + i * 22} width={62 - i * 16} height="10" rx="5" className={i === 0 ? "ill-acc" : "ill-black"} />
+          </g>
+        ))}
       </g>
-      <Solid def={path("M310 150 H400 Q400 226 355 244 Q310 226 310 150 Z")} depth={12} face="ill-accent">
-        <Check d="M334 180 L350 198 L380 162" w={8} />
-      </Solid>
-      <ellipse cx="355" cy="150" rx="45" ry="10" className="ill-rim" />
-      {/* the coin */}
-      <Solid def={circle(520, 176, 58)} depth={16}>
-        <circle cx="520" cy="176" r="40" className="ill-soft" />
-        <Check d="M502 178 L516 192 L542 160" w={9} />
-      </Solid>
-      <Sparkle x={470} y={64} />
-      <Sparkle x={596} y={286} s={8} />
-      <Sparkle x={36} y={104} s={8} />
-      <circle cx="430" cy="318" r="7" className="ill-accent" />
-      <circle cx="262" cy="96" r="5" className="ill-accent" />
+      {/* the podium */}
+      {steps.map((st) => (
+        <g key={st.n}>
+          <Box x={st.x} y={26} w={36} d={44} h={st.h} />
+          <g transform={onLeft(st.x, 70, st.h)}>
+            <text x="18" y={Math.min(st.h - 5, 17)} textAnchor="middle" className="ill-num">{st.n}</text>
+          </g>
+        </g>
+      ))}
+      {/* the trophy on the first step */}
+      <Box x={78} y={42} z={44} w={12} d={12} h={4} />
+      <Box x={82} y={46} z={48} w={4} d={4} h={10} />
+      <g transform={`translate(${cx.toFixed(1)} ${cy.toFixed(1)}) scale(1.25)`}>
+        <path d="M-16 2 C-30 2 -30 20 -13 20 M16 2 C30 2 30 20 13 20" className="ill-handle" />
+        <path d="M-16 0 C-16 24 -6 32 0 32 C6 32 16 24 16 0 Z" className="ill-acc" />
+        <ellipse cx="0" cy="0" rx="16" ry="9" className="ill-black" />
+        <ellipse cx="0" cy="-1" rx="10" ry="5" className="ill-acc" />
+      </g>
+      {/* the laptop */}
+      <Box x={166} y={44} w={62} d={46} h={3} />
+      <g transform={onTop(166, 44, 3)}>
+        {[0, 1, 2].flatMap((j) =>
+          [0, 1, 2, 3, 4].map((i) => (
+            <rect key={`${j}${i}`} x={6 + i * 11} y={8 + j * 10} width="9" height="7" rx="1.5" className="ill-btn" />
+          )),
+        )}
+        <rect x="18" y="38" width="26" height="5" rx="2" className="ill-btn" />
+      </g>
+      <Box x={166} y={44} z={3} w={62} d={3} h={44} />
+      <g transform={onLeft(166, 47, 47)}>
+        <rect x="4" y="4" width="54" height="36" rx="3" className="ill-black" />
+        <rect x="9" y="10" width="26" height="4" rx="2" className="ill-acc" />
+        <rect x="9" y="18" width="38" height="3" rx="1.5" className="ill-code" />
+        <rect x="9" y="24" width="20" height="3" rx="1.5" className="ill-code" />
+        <text x="9" y="36" className="ill-term">402 → 200</text>
+      </g>
+      <Cable from={P(228, 70, 3)} c1={[480, 292]} c2={[444, 296]} to={P(206, 112, 1)} />
     </svg>
   )
 }
 
-/** Community: a chat bubble, a person card and a paper plane. */
+/** Community: a meetup stage with a sign, a microphone and a chat board, an audience and a calendar. */
 export function CommunityIllustration() {
-  const bubble =
-    "M146 110 H354 A36 36 0 0 1 390 146 V214 A36 36 0 0 1 354 250 H240 L198 298 V250 H146 A36 36 0 0 1 110 214 V146 A36 36 0 0 1 146 110 Z"
+  const [mx, my] = P(135.5, 63.5, 52)
+  const audience: { x: number; y: number; acc: boolean }[] = [
+    { x: 40, y: 124, acc: false },
+    { x: 80, y: 124, acc: true },
+    { x: 120, y: 124, acc: false },
+    { x: 60, y: 160, acc: true },
+    { x: 100, y: 160, acc: false },
+    { x: 140, y: 160, acc: true },
+  ]
   return (
-    <svg className="hk-ill" viewBox="0 0 620 420" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false">
-      <Solid def={path(bubble)} depth={18}>
-        {[190, 250, 310].map((cx) => (
-          <circle key={cx} cx={cx} cy="180" r="11" className="ill-accent" />
+    <svg className="hk-ill" viewBox="128 56 452 304" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false">
+      <Floor />
+      {/* the calendar, sunk into the floor */}
+      <Plate x={186} y={128} w={84} d={72} z={1} />
+      <g transform={onTop(186, 128, 1)}>
+        <line x1="6" y1="14" x2="78" y2="14" className="ill-hair" />
+        {[0, 1, 2].flatMap((r) =>
+          [0, 1, 2, 3].map((c) => (
+            <rect key={`${r}${c}`} x={6 + c * 18} y={20 + r * 16} width="14" height="11" rx="2.5" className={r === 1 && c === 2 ? "ill-acc" : "ill-btn"} />
+          )),
+        )}
+      </g>
+      {/* the stage, the sign and the microphone */}
+      <Box x={20} y={24} w={130} d={64} h={10} />
+      <Box x={34} y={30} z={10} w={80} d={4} h={54} />
+      <g transform={onLeft(34, 34, 64)}>
+        <text x="8" y="28" className="ill-sign">Meetup</text>
+        <rect x="8" y="34" width="46" height="4" rx="2" className="ill-black" />
+        <rect x="8" y="42" width="28" height="4" rx="2" className="ill-acc" />
+      </g>
+      <Box x={128} y={56} z={10} w={16} d={16} h={2} />
+      <Box x={134} y={62} z={12} w={3} d={3} h={36} left="ill-dark-l" right="ill-dark-r" top="ill-dark-t" />
+      <circle cx={mx} cy={my} r="7" className="ill-acc" />
+      {/* the chat board */}
+      <Box x={192} y={26} w={4} d={64} h={54} />
+      <g transform={onRight(196, 26, 64, 54)}>
+        <rect x="10" y="10" width="44" height="26" rx="9" className="ill-btn" />
+        <path d="M44 36 L46 46 L34 36 Z" className="ill-btn" />
+        {[22, 32, 42].map((u) => (
+          <circle key={u} cx={u} cy="23" r="3.4" className="ill-acc" />
         ))}
-      </Solid>
-      <Solid def={rect(420, 214, 140, 150, 26)} depth={16}>
-        <circle cx="490" cy="264" r="20" className="ill-accent" />
-        <path d="M450 334 Q450 296 490 296 Q530 296 530 334 Z" className="ill-accent" />
-      </Solid>
-      <Solid def={path("M440 100 L582 40 L512 152 L489 113 Z")} depth={8}>
-        <path d="M489 113 L512 152 L524 120 Z" className="ill-accent" />
-      </Solid>
-      <Sparkle x={400} y={60} />
-      <Sparkle x={70} y={250} s={8} />
-      <Sparkle x={596} y={230} s={8} />
-      <circle cx="96" cy="130" r="7" className="ill-accent" />
-      <circle cx="380" cy="350" r="5" className="ill-accent" />
+      </g>
+      {/* the audience */}
+      {audience.map((a) => (
+        <Person key={`${a.x}${a.y}`} {...a} />
+      ))}
+      <Cable from={P(196, 80, 6)} c1={[432, 268]} c2={[410, 276]} to={P(200, 128, 1)} />
     </svg>
   )
 }

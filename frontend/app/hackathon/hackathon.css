@@ -186,19 +186,34 @@ html[data-lp-theme="light"] .hk-art:not(.hk-art--cover) {
 
 .hk-hero-cta { margin: 24px 0 0; }
 
-/* Header illustrations (components/hackathon/illustration.tsx): isometric line icons, no frame; they fade into the page below. */
-.hk-ill { --ill-ink: #101418; --ill-face: #ffffff; --ill-side: #bcd9ee; --ill-accent: #2a8dff; --ill-soft: #dcecff; }
-html:not([data-lp-theme="light"]) .hk-ill { --ill-ink: #dbe9ff; --ill-face: #0f1c2e; --ill-side: #1d3d66; --ill-accent: #2a8dff; --ill-soft: #16304f; }
-.hk-ill { position: absolute; right: clamp(0px, 3vw, 48px); bottom: 0; height: 100%; width: auto; max-width: 58%; -webkit-mask-image: linear-gradient(to bottom, #000 86%, transparent); mask-image: linear-gradient(to bottom, #000 86%, transparent); }
-.hk-ill .ill-out { fill: var(--ill-ink); stroke: var(--ill-ink); stroke-width: 5; stroke-linejoin: round; }
-.hk-ill .ill-side { fill: var(--ill-side); stroke: var(--ill-side); stroke-width: 2.2; stroke-linejoin: round; }
-.hk-ill .ill-face { fill: var(--ill-face); stroke: var(--ill-ink); stroke-width: 2.8; stroke-linejoin: round; }
-.hk-ill .ill-face-stroke { stroke: var(--ill-face); }
-.hk-ill .ill-accent { fill: var(--ill-accent); stroke: var(--ill-ink); stroke-width: 2.8; stroke-linejoin: round; }
-.hk-ill .ill-soft { fill: var(--ill-soft); stroke: var(--ill-ink); stroke-width: 2.8; }
-.hk-ill .ill-rim { fill: var(--ill-soft); stroke: var(--ill-ink); stroke-width: 2.8; }
-.hk-ill .ill-line { fill: none; stroke: var(--ill-ink); stroke-width: 2.8; stroke-linecap: round; }
-.hk-ill .ill-checkout { stroke: var(--ill-ink); }
-.hk-ill .ill-checkin { stroke: #fff; }
-.hk-ill .ill-402 { fill: #fff; font: 800 44px/1 var(--font-sans, system-ui, sans-serif); letter-spacing: 1px; }
+/* Header illustrations (components/hackathon/illustration.tsx): isometric technical drawings, no frame; they fade into the page below. */
+.hk-ill { --ill-ink: #0b0c0f; --ill-top: #ffffff; --ill-l: #d5d9df; --ill-r: #a9aeb6; --ill-black: #0b0c0f; --ill-acc: #2a8dff; --ill-floor: #f1f3f6; --ill-dl: #7c828b; --ill-dr: #5b6068; --ill-dt: #9aa0a8; --ill-cl: #cdd1d7; --ill-cr: #8d929a; --ill-btn: #ffffff; --ill-act: #5db0ff; --ill-acl: #2a8dff; --ill-acr: #1c6ad0; }
+html:not([data-lp-theme="light"]) .hk-ill { --ill-ink: #cfe0ff; --ill-top: #1d2b40; --ill-l: #15212f; --ill-r: #0e1722; --ill-black: #02060b; --ill-floor: #0d1520; --ill-dl: #0c141d; --ill-dr: #080e15; --ill-dt: #16212e; --ill-cl: #1a2738; --ill-cr: #101a27; --ill-btn: #25364f; }
+.hk-ill { position: absolute; right: clamp(0px, 3vw, 48px); bottom: 0; height: 100%; width: auto; max-width: 60%; -webkit-mask-image: linear-gradient(to bottom, #000 88%, transparent); mask-image: linear-gradient(to bottom, #000 88%, transparent); }
+.hk-ill polygon, .hk-ill rect, .hk-ill circle, .hk-ill ellipse, .hk-ill path { stroke-linejoin: round; stroke-linecap: round; }
+.hk-ill .ill-top { fill: var(--ill-top); stroke: var(--ill-ink); stroke-width: 1.3; }
+.hk-ill .ill-left { fill: var(--ill-l); stroke: var(--ill-ink); stroke-width: 1.3; }
+.hk-ill .ill-right { fill: var(--ill-r); stroke: var(--ill-ink); stroke-width: 1.3; }
+.hk-ill .ill-card-l { fill: var(--ill-cl); stroke: var(--ill-ink); stroke-width: 1.3; }
+.hk-ill .ill-card-r { fill: var(--ill-cr); stroke: var(--ill-ink); stroke-width: 1.3; }
+.hk-ill .ill-dark-t { fill: var(--ill-dt); stroke: var(--ill-ink); stroke-width: 1.3; }
+.hk-ill .ill-dark-l { fill: var(--ill-dl); stroke: var(--ill-ink); stroke-width: 1.3; }
+.hk-ill .ill-dark-r { fill: var(--ill-dr); stroke: var(--ill-ink); stroke-width: 1.3; }
+.hk-ill .ill-floor { fill: var(--ill-floor); stroke: var(--ill-ink); stroke-width: 1.3; }
+.hk-ill .ill-floor-in { fill: none; stroke: var(--ill-ink); stroke-width: 0.8; opacity: 0.45; }
+.hk-ill .ill-acc-t { fill: var(--ill-act); stroke: var(--ill-ink); stroke-width: 1.3; }
+.hk-ill .ill-acc-l { fill: var(--ill-acl); stroke: var(--ill-ink); stroke-width: 1.3; }
+.hk-ill .ill-acc-r { fill: var(--ill-acr); stroke: var(--ill-ink); stroke-width: 1.3; }
+.hk-ill .ill-handle { fill: none; stroke: var(--ill-ink); stroke-width: 3; stroke-linecap: round; }
+.hk-ill .ill-code { fill: #fff; stroke: none; }
+.hk-ill .ill-cable { fill: none; stroke: var(--ill-black); stroke-width: 4.5; stroke-linecap: round; }
+html:not([data-lp-theme="light"]) .hk-ill .ill-cable { stroke: var(--ill-ink); stroke-width: 3.5; }
+.hk-ill .ill-hair { stroke: var(--ill-ink); stroke-width: 0.9; fill: none; }
+.hk-ill .ill-black { fill: var(--ill-black); stroke: var(--ill-ink); stroke-width: 1; }
+.hk-ill .ill-acc { fill: var(--ill-acc); stroke: var(--ill-ink); stroke-width: 1.2; }
+.hk-ill .ill-btn { fill: var(--ill-btn); stroke: var(--ill-ink); stroke-width: 1.2; }
+.hk-ill .ill-num { font-size: 14px; font-weight: 800; }
+.hk-ill .ill-sign { font-size: 16px; font-weight: 800; font-style: italic; }
+.hk-ill .ill-term { font-size: 6px; font-weight: 700; fill: #fff; font-family: ui-monospace, Menlo, monospace; }
+.hk-ill text { font-family: var(--font-sans, system-ui, sans-serif); fill: var(--ill-ink); }
 @media (max-width: 860px) { .hk-ill { max-width: 100%; opacity: 0.35; } }
