@@ -9,7 +9,7 @@ const FOOTER_COLS = [
   { title: "Product", links: [["Command Line", "/docs/cli/overview"], ["MCP Server", "/docs/mcp/overview"], ["GitHub Action", ACTION_URL]] },
   { title: "Resources", links: [["Documentation", "/docs/overview/wasit"], ["Changelog", "/changelog"], ["Security", "/docs/security/overview"], ["GitHub", GITHUB_URL]] },
   { title: "Ecosystem", links: [["Hackathons", "/hackathon"], ["Community", X_URL]] },
-  { title: "Legal", links: [["Privacy", "/legal/privacy"], ["Terms", "/legal/terms"]] },
+  { title: "Legal", links: [["Privacy Policy", "/legal/privacy"], ["Terms of Service", "/legal/terms"]] },
 ];
 
 const A = ({ href, children }: { href: string; children: React.ReactNode }) =>
