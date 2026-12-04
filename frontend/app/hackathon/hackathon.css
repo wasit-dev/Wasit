@@ -177,3 +177,10 @@ html[data-lp-theme="light"] .hk-art:not(.hk-art--cover) {
 .hk-follow-arrow { width: 16px; height: 16px; margin-left: -2px; color: var(--muted); transition: transform .25s cubic-bezier(0.22, 1, 0.36, 1), color .2s ease; }
 .hk-follow a:hover .hk-follow-arrow, .hk-follow a:focus-visible .hk-follow-arrow { color: #2a8dff; transform: translate(3px, -3px); }
 @media (prefers-reduced-motion: reduce) { .hk-follow-arrow { transition: color .2s ease; } .hk-follow a:hover .hk-follow-arrow { transform: none; } }
+
+/* Resources: intro line under each box title, and the arrow that moves on hover like the follow links. */
+.dx .hk-panel .hk-sec > p.hk-intro { margin: 0 0 14px; color: var(--muted); }
+.hk-panel a:has(.hk-res-arrow) { display: inline-flex; align-items: center; gap: 4px; }
+.hk-res-arrow { flex: none; transition: transform .25s cubic-bezier(0.22, 1, 0.36, 1); }
+.hk-panel a:hover .hk-res-arrow, .hk-panel a:focus-visible .hk-res-arrow { transform: translate(3px, -3px); }
+@media (prefers-reduced-motion: reduce) { .hk-res-arrow { transition: none; } .hk-panel a:hover .hk-res-arrow { transform: none; } }

@@ -33,7 +33,7 @@ export type Track = { name: string; description: string }
 export type Winner = { place: string; project: string; team: string }
 export type Faq = { q: string; a: string }
 export type IdeaGroup = { group: string; items: { title: string; text: string }[] }
-export type ResourceGroup = { group: string; links: { label: string; href: string; note: string }[] }
+export type ResourceGroup = { group: string; intro?: string; links: { label: string; href: string; note: string }[] }
 
 export type Hackathon = {
   slug: string
@@ -122,43 +122,48 @@ export const HACKATHONS: Hackathon[] = [
     resources: [
       {
         group: "Start here",
+        intro: "Start with these resources to understand Wasit and how to use it during the hackathon.",
         links: [
-          { label: "Wasit documentation", href: "/docs/overview/wasit", note: "What Wasit checks and how a run works." },
+          { label: "Wasit documentation", href: "/docs/overview/wasit", note: "What Wasit verifies and how a verification run works." },
           { label: "Command line guide", href: "/docs/cli/overview", note: "Run Wasit from your terminal." },
-          { label: "MCP server guide", href: "/docs/mcp/overview", note: "Let an agent run Wasit." },
+          { label: "MCP server guide", href: "/docs/mcp/overview", note: "Let an AI agent run Wasit." },
         ],
       },
       {
         group: "x402 and MPP on Stellar",
+        intro: "Learn the payment protocols at the center of this hackathon.",
         links: [
-          { label: "x402 on Stellar", href: "https://developers.stellar.org/docs/build/agentic-payments/x402", note: "Stellar's developer docs for x402." },
-          { label: "MPP on Stellar", href: "https://developers.stellar.org/docs/build/agentic-payments/mpp", note: "Stellar's developer docs for MPP." },
-          { label: "Agentic payments", href: "https://developers.stellar.org/docs/build/agentic-payments", note: "The overview both pages sit under." },
+          { label: "x402 on Stellar", href: "https://developers.stellar.org/docs/build/agentic-payments/x402", note: "Stellar's developer documentation for x402." },
+          { label: "MPP on Stellar", href: "https://developers.stellar.org/docs/build/agentic-payments/mpp", note: "Stellar's developer documentation for MPP." },
+          { label: "Agentic payments", href: "https://developers.stellar.org/docs/build/agentic-payments", note: "An overview of agentic payments on Stellar." },
         ],
       },
       {
         group: "Stellar MCP and AI tooling",
+        intro: "Explore tools and integrations for building with AI agents.",
         links: [
-          { label: "Stellar Raven", href: "https://raven.stellar.org/", note: "The Stellar MCP server for AI agents." },
-          { label: "Raven documentation", href: "https://raven.stellar.org/docs", note: "How to connect it to your agent." },
-          { label: "Raven source code", href: "https://github.com/stellar-experimental/stellar-raven", note: "The project on GitHub." },
-          { label: "Building with AI", href: "https://developers.stellar.org/docs/build/building-with-ai", note: "Stellar's guide to building with AI tools." },
+          { label: "Stellar Raven", href: "https://raven.stellar.org/", note: "Stellar's MCP server for AI agents." },
+          { label: "Raven documentation", href: "https://raven.stellar.org/docs", note: "Learn how to connect Raven to your agent." },
+          { label: "Raven source code", href: "https://github.com/stellar-experimental/stellar-raven", note: "Explore the implementation on GitHub." },
+          { label: "Building with AI", href: "https://developers.stellar.org/docs/build/building-with-ai", note: "Stellar's guide to AI-assisted development." },
         ],
       },
       {
-        group: "Stellar references",
+        group: "Stellar ecosystem",
+        intro: "Explore the Stellar network and its developer resources.",
         links: [
-          { label: "Stellar developer docs", href: "https://developers.stellar.org/docs", note: "Build, learn, tokens, data and tools." },
-          { label: "stellar.org", href: "https://stellar.org", note: "The Stellar network's home." },
+          { label: "Stellar developer docs", href: "https://developers.stellar.org/docs", note: "Documentation for building on Stellar." },
+          { label: "stellar.org", href: "https://stellar.org", note: "Learn more about the Stellar network." },
         ],
       },
       {
-        group: "Wasit reference",
+        group: "Wasit tools and references",
+        intro: "Resources for understanding, using, and contributing to Wasit.",
         links: [
-          { label: "Security policy", href: "/docs/security/overview", note: "How keys are handled and who you may test." },
-          { label: "Changelog", href: "/changelog", note: "What changed in each release." },
-          { label: "Wasit on GitHub", href: "https://github.com/wasit-dev/wasit", note: "Source code and issues." },
-          { label: "@wasit-dev/cli on npm", href: "https://www.npmjs.com/package/@wasit-dev/cli", note: "The command line package." },
+          { label: "Security policy", href: "/docs/security/overview", note: "How keys are handled and which services you may test." },
+          { label: "Changelog", href: "/changelog", note: "Explore changes and improvements across Wasit releases." },
+          { label: "Wasit on GitHub", href: "https://github.com/wasit-dev/wasit", note: "Source code, issues, and contributions." },
+          { label: "@wasit-dev/cli on npm", href: "https://www.npmjs.com/package/@wasit-dev/cli", note: "Explore the Wasit command line package." },
         ],
       },
     ],

@@ -59,6 +59,13 @@ function Section({ id, title, children }: { id: string; title: string; children:
   )
 }
 
+/** Line arrow that moves up and to the right when its link is hovered (.hk-res-arrow in hackathon.css). */
+const ArrowOut = () => (
+  <svg className="hk-res-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M7 17 17 7M8 7h9v9" />
+  </svg>
+)
+
 /** Titles of the Details sections: the boxes and the outline read the same list. */
 const DETAILS = {
   overview: "Overview",
@@ -255,13 +262,14 @@ export function EventTabs({ summary, steps, rules, tracks, winners, faq, ideas, 
             ) : (
               resources.map((g) => (
                 <Section key={g.group} id={slug(g.group)} title={g.group}>
+                  {g.intro && <p className="hk-intro">{g.intro}</p>}
                   <ul>
                     {g.links.map((l) => (
                       <li key={l.href}>
                         {l.href.startsWith("/") ? (
                           <Link href={l.href}>{l.label}</Link>
                         ) : (
-                          <a href={l.href} target="_blank" rel="noreferrer noopener">{l.label} ↗</a>
+                          <a href={l.href} target="_blank" rel="noreferrer noopener">{l.label}<ArrowOut /></a>
                         )}{" "}
                         — {l.note}
                       </li>

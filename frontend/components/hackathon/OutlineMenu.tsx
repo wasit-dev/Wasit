@@ -28,8 +28,8 @@ const ICONS: Record<string, ReactNode> = {
   "start-here": svg(<><path d="M5 4v17M5 5h12l-2 4 2 4H5" /></>),
   "x402-and-mpp-on-stellar": svg(<><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" /></>),
   "stellar-mcp-and-ai-tooling": svg(<><rect x="5" y="7" width="14" height="11" rx="3" /><path d="M12 7V4M9 12h.01M15 12h.01M9 21h6" /></>),
-  "stellar-references": svg(<><path d="M5 5a2 2 0 012-2h12v16H7a2 2 0 00-2 2zM5 19V5M9 7h6" /></>),
-  "wasit-reference": svg(<><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14" /></>),
+  "stellar-ecosystem": svg(<><path d="M5 5a2 2 0 012-2h12v16H7a2 2 0 00-2 2zM5 19V5M9 7h6" /></>),
+  "wasit-tools-and-references": svg(<><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14" /></>),
 }
 const FALLBACK = svg(<><path d="M7 3h7l5 5v13H7zM14 3v5h5" /></>)
 
