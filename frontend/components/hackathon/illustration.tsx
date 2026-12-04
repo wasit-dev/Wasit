@@ -211,29 +211,14 @@ function Seated({ x, y, acc = false, cap = false }: { x: number; y: number; acc?
   )
 }
 
-function Confetti() {
-  const bits: [number, number, number, boolean][] = [
-    [214, 62, 20, true], [240, 44, -30, false], [278, 70, 45, true], [312, 52, 10, false], [346, 76, -20, true],
-    [396, 104, 35, false], [420, 74, -40, true], [444, 118, 15, false], [186, 118, 50, false], [246, 24, 25, true],
-  ]
-  return (
-    <g>
-      {bits.map(([cx, cy, rot, acc]) => (
-        <rect key={`${cx}${cy}`} x={cx} y={cy} width="7" height="3.6" rx="1" transform={`rotate(${rot} ${cx} ${cy})`} className={acc ? "il-confetti-acc" : "il-confetti"} />
-      ))}
-    </g>
-  )
-}
-
-/** Community: a workshop stage with a banner, a lectern and a speaker, an audience and a workshop table. */
+/** Community: a workshop stage with a banner, a lectern and a speaker, and an audience. */
 export function CommunityIllustration() {
   const row1 = [20, 54, 88, 122]
   const row2 = [34, 68, 102, 136]
   const [px, py] = P(91, 41, 12 + 10 + 22 + 8)
   return (
-    <svg className="hk-ill" viewBox="130 40 360 320" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false">
+    <svg className="hk-ill" viewBox="150 52 320 310" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false">
       <Defs />
-      <Confetti />
       {/* the banner behind the stage */}
       <Box x={14} y={0} w={146} d={5} h={86} top="il-card-acc-t" left="il-card-acc-l" right="il-card-acc-r" r={4} shadow />
       {/* the stage, the lectern with a microphone, the speaker */}
@@ -253,13 +238,6 @@ export function CommunityIllustration() {
       <Box x={82} y={34} z={22} w={16} d={14} h={22} top="il-card-acc-t" left="il-card-acc-l" right="il-card-acc-r" r={4} />
       <circle cx={px} cy={py} r="7.4" className="il-skin" />
       <path d={`M${px - 7.4} ${py - 1} A7.4 7.4 0 0 1 ${px + 7.4} ${py - 1} Z`} className="il-hair-fill" />
-      {/* the workshop table with blocks, a flag and notes */}
-      <Box x={176} y={60} w={74} d={52} h={26} r={3} shadow />
-      <g transform={onTop(176, 60, 26)}>
-        <rect x="42" y="30" width="9" height="9" rx="1.5" className="il-note" />
-        <rect x="53" y="34" width="9" height="9" rx="1.5" className="il-note-acc" />
-        <rect x="52" y="22" width="9" height="9" rx="1.5" className="il-note-acc" />
-      </g>
       {/* the audience, row by row */}
       {row1.map((x, i) => (
         <Seated key={`a${x}`} x={x} y={104} acc={i % 2 === 1} cap={i === 2} />

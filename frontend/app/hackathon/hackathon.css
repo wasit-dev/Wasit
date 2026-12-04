@@ -248,14 +248,10 @@ html:not([data-lp-theme="light"]) .hk-ill .il-cable { stroke: var(--il-ink); str
 .hk-ill .il-banner-sub { font: 700 5.6px ui-monospace, Menlo, monospace; fill: #fff; letter-spacing: 0.5px; }
 .hk-ill .il-banner-bar { fill: rgba(255, 255, 255, 0.55); stroke: none; }
 .hk-ill .il-banner-icon { fill: #fff; stroke: none; }
-.hk-ill .il-note { fill: var(--il-top); stroke: var(--il-ink); stroke-width: 0.8; }
-.hk-ill .il-note-acc { fill: var(--il-acc-hi); stroke: var(--il-ink); stroke-width: 0.8; }
 .hk-ill .il-flag-pole { fill: none; stroke: var(--il-ink); stroke-width: 1.6; }
 .hk-ill .il-flag { fill: var(--il-acc); stroke: var(--il-ink); stroke-width: 1; }
 .hk-ill .il-bubble-side { fill: var(--il-acc-lo); stroke: var(--il-ink); stroke-width: 1.1; }
 .hk-ill .il-hl { fill: none; stroke: #fff; stroke-width: 2; opacity: 0.55; }
 .hk-ill .il-dot { fill: #fff; stroke: none; }
 .hk-ill .il-tick { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
-.hk-ill .il-confetti { fill: var(--il-cyl-lo); stroke: none; }
-.hk-ill .il-confetti-acc { fill: var(--il-acc); stroke: none; }
 @media (max-width: 860px) { .hk-ill { max-width: 100%; opacity: 0.35; } }
