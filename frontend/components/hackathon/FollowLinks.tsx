@@ -1,11 +1,20 @@
 /** Social links under the filters of the hackathon and community lists. Styles: .hk-follow in app/hackathon/hackathon.css. */
 import { ExtLink } from "@/components/hackathon/ExtLink"
+import { TELEGRAM_PATH, TELEGRAM_URL } from "@/lib/social"
 
 export function FollowLinks() {
   return (
     <div className="hk-follow">
       <p>Follow Wasit Labs for updates and community activities.</p>
       <ul>
+        <li>
+          <ExtLink href={TELEGRAM_URL} aria-label="Wasit Labs on Telegram" size={18} arrowClassName="hk-follow-arrow">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d={TELEGRAM_PATH} />
+            </svg>
+            Telegram
+          </ExtLink>
+        </li>
         <li>
           <ExtLink href="https://x.com/wasithq" aria-label="Wasit Labs on X" size={18} arrowClassName="hk-follow-arrow">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

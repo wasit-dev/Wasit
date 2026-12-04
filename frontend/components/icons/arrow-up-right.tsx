@@ -1,5 +1,8 @@
 "use client";
 
+// Local change from the lucide-animated original: the wrapper is a span instead of a div, so the icon
+// can sit inside a link inside a paragraph without invalid HTML (a div in a p breaks hydration).
+
 import type { Variants } from "motion/react";
 import { motion, useAnimation } from "motion/react";
 import type { HTMLAttributes } from "react";
@@ -12,7 +15,7 @@ export interface ArrowUpRightIconHandle {
   stopAnimation: () => void;
 }
 
-interface ArrowUpRightIconProps extends HTMLAttributes<HTMLDivElement> {
+interface ArrowUpRightIconProps extends HTMLAttributes<HTMLSpanElement> {
   size?: number;
 }
 
@@ -51,7 +54,7 @@ const ArrowUpRightIcon = forwardRef<
   });
 
   const handleMouseEnter = useCallback(
-    (e: React.MouseEvent<HTMLDivElement>) => {
+    (e: React.MouseEvent<HTMLSpanElement>) => {
       if (!isControlledRef.current) controls.start("animate");
       onMouseEnter?.(e);
     },
@@ -59,7 +62,7 @@ const ArrowUpRightIcon = forwardRef<
   );
 
   const handleMouseLeave = useCallback(
-    (e: React.MouseEvent<HTMLDivElement>) => {
+    (e: React.MouseEvent<HTMLSpanElement>) => {
       if (!isControlledRef.current) controls.start("normal");
       onMouseLeave?.(e);
     },
@@ -67,7 +70,7 @@ const ArrowUpRightIcon = forwardRef<
   );
 
   return (
-    <div
+    <span
       className={cn(className)}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
@@ -90,7 +93,7 @@ const ArrowUpRightIcon = forwardRef<
           <path d="M7 17L17 7" />
         </motion.g>
       </svg>
-    </div>
+    </span>
   );
 });
 

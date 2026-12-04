@@ -112,9 +112,12 @@ export default function PrivacyPage() {
 
             <h2 id="third-party-links">5. Third-party Links</h2>
             <p>
-              Pages here link out to GitHub, npm, X, and Stellar
+              Pages here link out to GitHub, npm, X, Telegram, and Stellar
               documentation. Once you follow one of those links, that
-              site’s own privacy policy applies.
+              site’s own privacy policy applies. The Wasit Labs Telegram
+              community is hosted by Telegram: what you post there, and your
+              account details, are handled under Telegram’s own terms and
+              privacy policy, not this one.
             </p>
 
             <h2 id="changes">6. Changes</h2>

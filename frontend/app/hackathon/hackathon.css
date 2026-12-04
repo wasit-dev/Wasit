@@ -178,6 +178,8 @@ html[data-lp-theme="light"] .hk-art:not(.hk-art--cover) {
 /* Resources: intro line under each box title, and the arrow that moves on hover like the follow links. */
 .dx .hk-panel .hk-sec > p.hk-intro { margin: 0 0 14px; color: var(--muted); }
 .hk-ext { display: inline-flex; align-items: center; gap: 4px; }
-.hk-ext > div { display: inline-flex; flex: none; }
+.hk-ext > span { display: inline-flex; flex: none; }
 .hk-follow-arrow { color: var(--muted); transition: color .2s ease; }
 .hk-follow a:hover .hk-follow-arrow, .hk-follow a:focus-visible .hk-follow-arrow { color: #2a8dff; }
+
+.hk-hero-cta { margin: 24px 0 0; }

@@ -4,6 +4,7 @@ import Link from "next/link"
 import { useRef, useState } from "react"
 import { useSearchParams } from "next/navigation"
 import { ExtLink } from "@/components/hackathon/ExtLink"
+import { TELEGRAM_URL, X_URL } from "@/lib/social"
 import { OutlineMenu, type OutlineEntry } from "@/components/hackathon/OutlineMenu"
 import type { Faq, IdeaGroup, ResourceGroup, Track, Winner } from "@/lib/hackathon"
 
@@ -187,9 +188,10 @@ export function EventTabs({ summary, steps, rules, tracks, winners, faq, ideas, 
                   </dl>
                 )}
                 <p>
-                  Have a question about the hackathon? Ask it as an issue on the project&rsquo;s{" "}
-                  <a href={issuesUrl} target="_blank" rel="noreferrer noopener">GitHub repository ↗</a>, or reach us on{" "}
-                  <a href="https://x.com/wasithq" target="_blank" rel="noreferrer noopener">X ↗</a>.
+                  Have a question about the hackathon? Ask it in the{" "}
+                  <ExtLink href={TELEGRAM_URL}>Wasit Labs Telegram community</ExtLink>, open an issue on the project&rsquo;s{" "}
+                  <ExtLink href={issuesUrl}>GitHub repository</ExtLink>, or reach us on{" "}
+                  <ExtLink href={X_URL}>X</ExtLink>.
                 </p>
               </Section>
             </>

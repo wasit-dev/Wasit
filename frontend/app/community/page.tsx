@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { TELEGRAM_URL } from "@/lib/social"
 import { FollowLinks } from "@/components/hackathon/FollowLinks"
 import { CommunityBrowser } from "@/components/community/CommunityBrowser"
 import { CommunityHeroArt } from "@/components/hackathon/art"
@@ -21,6 +22,11 @@ export default function CommunityPage() {
           <h1>Connect beyond code.</h1>
           <p className="hk-hero-sub">
             Meet developers, exchange ideas, and grow together through workshops, meetups, and community events hosted by Wasit Labs.
+          </p>
+          <p className="hk-hero-cta">
+            <a className="hackathon-button" href={TELEGRAM_URL} target="_blank" rel="noreferrer noopener">
+              Join us on Telegram ↗
+            </a>
           </p>
         </div>
       </section>
