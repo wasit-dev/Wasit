@@ -32,6 +32,8 @@ export type ShowcaseEntry = {
 export type Track = { name: string; description: string }
 export type Winner = { place: string; project: string; team: string }
 export type Faq = { q: string; a: string }
+export type IdeaGroup = { group: string; items: { title: string; text: string }[] }
+export type ResourceGroup = { group: string; links: { label: string; href: string; note: string }[] }
 
 export type Hackathon = {
   slug: string
@@ -58,6 +60,10 @@ export type Hackathon = {
   tracks: Track[]
   winners: Winner[]
   faq: Faq[]
+  /** Project ideas, grouped by how big they are. Shown on the Ideas tab. */
+  ideas: IdeaGroup[]
+  /** Links for builders. Shown on the Resources tab. */
+  resources: ResourceGroup[]
   /** The Tally form link. null disables the Submit button ("Opens soon"). */
   formUrl: string | null
   showcase: ShowcaseEntry[]
@@ -91,6 +97,52 @@ export const HACKATHONS: Hackathon[] = [
     tracks: [],
     winners: [],
     faq: [],
+    ideas: [
+      {
+        group: "Starter: very buildable",
+        items: [
+          { title: "A paid endpoint", text: "Put one small API route behind x402 so a client pays for each call, then run Wasit against it and keep the result." },
+          { title: "An agent that pays", text: "A script or an agent that pays for one call to a paid endpoint and prints what it paid and what it got back." },
+        ],
+      },
+      {
+        group: "Intermediate: a fuller project",
+        items: [
+          { title: "A service that charges per request over MPP", text: "A service that bills an agent for each request over MPP, with a check you can re-run." },
+          { title: "A paid tool for agents", text: "A tool an agent can call that costs money per use, and a client that decides when it is worth paying." },
+        ],
+      },
+      {
+        group: "Ambitious: more moving parts",
+        items: [
+          { title: "A marketplace of paid endpoints", text: "Several services that sell to agents, and one agent that picks between them by price and result." },
+        ],
+      },
+    ],
+    resources: [
+      {
+        group: "Start here",
+        links: [
+          { label: "Wasit documentation", href: "/docs/overview/wasit", note: "What Wasit checks and how a run works." },
+          { label: "Command line guide", href: "/docs/cli/overview", note: "Run Wasit from your terminal." },
+          { label: "MCP server guide", href: "/docs/mcp/overview", note: "Let an agent run Wasit." },
+        ],
+      },
+      {
+        group: "Reference",
+        links: [
+          { label: "Security policy", href: "/docs/security/overview", note: "How keys are handled and who you may test." },
+          { label: "Changelog", href: "/changelog", note: "What changed in each release." },
+        ],
+      },
+      {
+        group: "Code",
+        links: [
+          { label: "Wasit on GitHub", href: "https://github.com/wasit-dev/wasit", note: "Source code and issues." },
+          { label: "@wasit-dev/cli on npm", href: "https://www.npmjs.com/package/@wasit-dev/cli", note: "The command line package." },
+        ],
+      },
+    ],
     formUrl: null,
     showcase: [],
   },

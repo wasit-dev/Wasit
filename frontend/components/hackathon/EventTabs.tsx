@@ -1,8 +1,10 @@
 "use client"
 
+import Link from "next/link"
 import { useRef, useState } from "react"
 import { useSearchParams } from "next/navigation"
-import type { Faq, Track, Winner } from "@/lib/hackathon"
+import { DocsToc } from "@/components/docs-toc"
+import type { Faq, IdeaGroup, ResourceGroup, Track, Winner } from "@/lib/hackathon"
 
 /** A build with its links already checked on the server (safeHttpsUrl, stellarTestnetTxUrl). */
 export type BuildView = {
@@ -24,22 +26,42 @@ type Props = {
   tracks: Track[]
   winners: Winner[]
   faq: Faq[]
+  ideas: IdeaGroup[]
+  resources: ResourceGroup[]
+  timeline: string
+  prizePool: string | null
   builds: BuildView[]
   issuesUrl: string
 }
 
 const TABS = [
+  { id: "winners", label: "Winners" },
   { id: "details", label: "Details" },
   { id: "builds", label: "Builds" },
   { id: "hackers", label: "Hackers" },
-  { id: "tracks", label: "Tracks" },
-  { id: "ask", label: "Ask question" },
+  { id: "ideas", label: "Ideas" },
+  { id: "resources", label: "Resources" },
 ] as const
 type TabId = (typeof TABS)[number]["id"]
 
+/** These tabs have an outline on the left; the others use the full width. */
+const WITH_OUTLINE: TabId[] = ["details", "ideas", "resources"]
+
 const isTab = (v: string | null): v is TabId => TABS.some((t) => t.id === v)
 
-export function EventTabs({ summary, steps, rules, tracks, winners, faq, builds, issuesUrl }: Props) {
+/** A titled box: the title sits on the border, and the heading id feeds the outline. */
+function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
+  return (
+    <section className="hk-sec">
+      <h2 id={id}>{title}</h2>
+      {children}
+    </section>
+  )
+}
+
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
+
+export function EventTabs({ summary, steps, rules, tracks, winners, faq, ideas, resources, timeline, prizePool, builds, issuesUrl }: Props) {
   const params = useSearchParams()
   const first = params.get("tab")
   const [tab, setTab] = useState<TabId>(isTab(first) ? first : "details")
@@ -55,6 +77,7 @@ export function EventTabs({ summary, steps, rules, tracks, winners, faq, builds,
     }
 
   const counts: Partial<Record<TabId, number>> = { builds: builds.length, hackers: hackers.size }
+  const outline = WITH_OUTLINE.includes(tab)
 
   function select(id: TabId) {
     setTab(id)
@@ -94,104 +117,140 @@ export function EventTabs({ summary, steps, rules, tracks, winners, faq, builds,
         ))}
       </div>
 
-      <div role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`} className="hk-panel typeset typeset-docs">
-        {tab === "details" && (
-          <>
-            <h2 id="about">About</h2>
-            <p>{summary}</p>
-            <h2 id="how-to-submit">How to submit</h2>
-            <ol>{steps.map((s) => <li key={s}>{s}</li>)}</ol>
-            <h2 id="rules">Rules</h2>
-            <ul>{rules.map((r) => <li key={r}>{r}</li>)}</ul>
-            <h2 id="winners">Winners</h2>
-            {winners.length === 0 ? (
+      <div className={`hk-body${outline ? " has-outline" : ""}`}>
+        {outline && (
+          <aside className="hk-outline">
+            {/* key: the outline is rebuilt from the headings of the tab that is open */}
+            <DocsToc key={tab} contentSelector={`#panel-${tab}`} label="Outline" />
+          </aside>
+        )}
+
+        <div role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`} className="hk-panel typeset typeset-docs">
+          {tab === "winners" &&
+            (winners.length === 0 ? (
               <p className="hackathon-empty">Winners will be announced after the hackathon ends and the submissions are reviewed.</p>
             ) : (
               <ol>{winners.map((w) => <li key={w.place}><strong>{w.place}</strong> · {w.project} ({w.team})</li>)}</ol>
-            )}
-          </>
-        )}
+            ))}
 
-        {tab === "builds" && (
-          builds.length === 0 ? (
-            <p className="hackathon-empty">No builds yet. The first ones will appear here once they are submitted and reviewed.</p>
-          ) : (
-            <ul className="hackathon-grid">
-              {builds.map((b) => (
-                <li key={`${b.team}-${b.name}`} className="hackathon-card">
-                  <h3>{b.name}</h3>
-                  <p className="hackathon-team">{b.team}</p>
-                  <p>{b.summary}</p>
-                  <p className="hackathon-meta">
-                    <span className="changelog-badge">{b.network}</span>
-                    {b.verified && b.tx && <span className="changelog-badge">settlement read on chain</span>}
-                  </p>
-                  <p className="hackathon-links">
-                    {b.repo && <a href={b.repo} target="_blank" rel="noreferrer noopener">Repository ↗</a>}
-                    {b.demo && <a href={b.demo} target="_blank" rel="noreferrer noopener">Demo ↗</a>}
-                    {b.tx && <a href={b.tx} target="_blank" rel="noreferrer noopener">Transaction ↗</a>}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          )
-        )}
+          {tab === "details" && (
+            <>
+              <Section id="overview" title="Overview">
+                <p>{summary}</p>
+              </Section>
+              <Section id="submission-requirements" title="Submission requirements">
+                <ol>{steps.map((s) => <li key={s}>{s}</li>)}</ol>
+              </Section>
+              <Section id="rules" title="Rules">
+                <ul>{rules.map((r) => <li key={r}>{r}</li>)}</ul>
+              </Section>
+              <Section id="prizes" title="Prizes">
+                <p className={prizePool ? "" : "hackathon-empty"}>{prizePool ?? "The prize pool will be announced."}</p>
+              </Section>
+              <Section id="key-dates" title="Key dates">
+                <p className={timeline.startsWith("Dates") ? "hackathon-empty" : ""}>{timeline}</p>
+              </Section>
+              <Section id="tracks" title="Tracks">
+                {tracks.length === 0 ? (
+                  <p className="hackathon-empty">Tracks have not been announced yet.</p>
+                ) : (
+                  <ul>{tracks.map((t) => <li key={t.name}><strong>{t.name}</strong>: {t.description}</li>)}</ul>
+                )}
+              </Section>
+              <Section id="hackathon-support" title="Hackathon support">
+                {faq.length > 0 && (
+                  <dl className="hk-faq">
+                    {faq.map((f) => (
+                      <div key={f.q}><dt>{f.q}</dt><dd>{f.a}</dd></div>
+                    ))}
+                  </dl>
+                )}
+                <p>
+                  Have a question about the hackathon? Ask it as an issue on the project&rsquo;s{" "}
+                  <a href={issuesUrl} target="_blank" rel="noreferrer noopener">GitHub repository ↗</a>, or reach us on{" "}
+                  <a href="https://x.com/wasithq" target="_blank" rel="noreferrer noopener">X ↗</a>.
+                </p>
+              </Section>
+            </>
+          )}
 
-        {tab === "hackers" && (
-          hackers.size === 0 ? (
-            <p className="hackathon-empty">
-              No builders listed yet. A builder appears here with their GitHub account once their project is reviewed and
-              they ticked the box that allows it.
-            </p>
-          ) : (
-            <ul className="hk-hackers">
-              {Array.from(hackers.entries()).map(([user, h]) => (
-                <li key={user}>
-                  <span className="hk-avatar" aria-hidden="true">{user.slice(0, 1).toUpperCase()}</span>
-                  <span>
-                    <a href={h.url} target="_blank" rel="noreferrer noopener">@{user} ↗</a>
-                    <small>{h.projects.join(", ")}</small>
-                  </span>
-                </li>
-              ))}
-            </ul>
-          )
-        )}
-
-        {tab === "tracks" && (
-          tracks.length === 0 ? (
-            <p className="hackathon-empty">Tracks have not been announced yet.</p>
-          ) : (
-            <ul className="hackathon-grid">
-              {tracks.map((t) => (
-                <li key={t.name} className="hackathon-card">
-                  <h3>{t.name}</h3>
-                  <p>{t.description}</p>
-                </li>
-              ))}
-            </ul>
-          )
-        )}
-
-        {tab === "ask" && (
-          <>
-            {faq.length > 0 && (
-              <dl className="hk-faq">
-                {faq.map((f) => (
-                  <div key={f.q}>
-                    <dt>{f.q}</dt>
-                    <dd>{f.a}</dd>
-                  </div>
+          {tab === "builds" &&
+            (builds.length === 0 ? (
+              <p className="hackathon-empty">No builds yet. The first ones will appear here once they are submitted and reviewed.</p>
+            ) : (
+              <ul className="hackathon-grid">
+                {builds.map((b) => (
+                  <li key={`${b.team}-${b.name}`} className="hackathon-card">
+                    <h3>{b.name}</h3>
+                    <p className="hackathon-team">{b.team}</p>
+                    <p>{b.summary}</p>
+                    <p className="hackathon-meta">
+                      <span className="changelog-badge">{b.network}</span>
+                      {b.verified && b.tx && <span className="changelog-badge">settlement read on chain</span>}
+                    </p>
+                    <p className="hackathon-links">
+                      {b.repo && <a href={b.repo} target="_blank" rel="noreferrer noopener">Repository ↗</a>}
+                      {b.demo && <a href={b.demo} target="_blank" rel="noreferrer noopener">Demo ↗</a>}
+                      {b.tx && <a href={b.tx} target="_blank" rel="noreferrer noopener">Transaction ↗</a>}
+                    </p>
+                  </li>
                 ))}
-              </dl>
-            )}
-            <p>
-              Have a question about the hackathon? Ask it as an issue on the project&rsquo;s{" "}
-              <a href={issuesUrl} target="_blank" rel="noreferrer noopener">GitHub repository ↗</a>, or reach us on{" "}
-              <a href="https://x.com/wasithq" target="_blank" rel="noreferrer noopener">X ↗</a>.
-            </p>
-          </>
-        )}
+              </ul>
+            ))}
+
+          {tab === "hackers" &&
+            (hackers.size === 0 ? (
+              <p className="hackathon-empty">
+                No builders listed yet. A builder appears here with their GitHub account once their project is reviewed and
+                they ticked the box that allows it.
+              </p>
+            ) : (
+              <ul className="hk-hackers">
+                {Array.from(hackers.entries()).map(([user, h]) => (
+                  <li key={user}>
+                    <span className="hk-avatar" aria-hidden="true">{user.slice(0, 1).toUpperCase()}</span>
+                    <span>
+                      <a href={h.url} target="_blank" rel="noreferrer noopener">@{user} ↗</a>
+                      <small>{h.projects.join(", ")}</small>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            ))}
+
+          {tab === "ideas" &&
+            (ideas.length === 0 ? (
+              <p className="hackathon-empty">Ideas will be added here.</p>
+            ) : (
+              ideas.map((g) => (
+                <Section key={g.group} id={slug(g.group)} title={g.group}>
+                  <ul>{g.items.map((it) => <li key={it.title}><strong>{it.title}.</strong> {it.text}</li>)}</ul>
+                </Section>
+              ))
+            ))}
+
+          {tab === "resources" &&
+            (resources.length === 0 ? (
+              <p className="hackathon-empty">Resources will be added here.</p>
+            ) : (
+              resources.map((g) => (
+                <Section key={g.group} id={slug(g.group)} title={g.group}>
+                  <ul>
+                    {g.links.map((l) => (
+                      <li key={l.href}>
+                        {l.href.startsWith("/") ? (
+                          <Link href={l.href}>{l.label}</Link>
+                        ) : (
+                          <a href={l.href} target="_blank" rel="noreferrer noopener">{l.label} ↗</a>
+                        )}{" "}
+                        — {l.note}
+                      </li>
+                    ))}
+                  </ul>
+                </Section>
+              ))
+            ))}
+        </div>
       </div>
     </div>
   )

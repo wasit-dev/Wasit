@@ -103,6 +103,10 @@ export default async function HackathonPage({ params }: { params: Promise<{ slug
               tracks={h.tracks}
               winners={h.winners}
               faq={h.faq}
+              ideas={h.ideas}
+              resources={h.resources}
+              timeline={formatDateRange(h.starts, h.ends)}
+              prizePool={h.prizePool}
               builds={builds}
               issuesUrl="https://github.com/wasit-dev/wasit/issues"
             />

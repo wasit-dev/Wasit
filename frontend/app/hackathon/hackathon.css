@@ -125,24 +125,34 @@ html[data-lp-theme="light"] .hk-art:not(.hk-art--cover) {
 .hk-chips span { padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; color: #2a8dff; background: rgba(42,141,255,0.12); }
 @media (max-width: 860px) { .hk-top { grid-template-columns: 1fr; gap: 28px; } }
 
-/* Details, Builds ... sit in a rail on the left; the panel is on the right. */
-.hk-tabs { display: grid; grid-template-columns: 220px minmax(0, 1fr); grid-template-areas: "list panel"; gap: 56px; align-items: start; margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--border); }
-.hk-panel { grid-area: panel; }
-.hk-tablist { grid-area: list; display: flex; position: sticky; top: 96px; flex-direction: column; gap: 2px; overflow: visible; border: 0; border-left: 1px solid var(--border); }
-@media (max-width: 860px) {
-  .hk-tabs { grid-template-columns: 1fr; grid-template-areas: "list" "panel"; gap: 8px; }
-  .hk-tablist { position: static; flex-direction: row; overflow-x: auto; border-left: 0; border-bottom: 1px solid var(--border); }
-}
+/* Tabs across the top; under them an outline on the left and the panel on the right. */
+.hk-tabs { margin-top: 56px; }
+.hk-tablist { display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid var(--border); scrollbar-width: none; }
 .hk-tablist::-webkit-scrollbar { display: none; }
-.hk-tab { position: relative; flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 12px 16px; border: 0; background: none; color: var(--muted); font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; transition: color .2s ease; }
+.hk-tab { position: relative; flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 14px 16px; border: 0; background: none; color: var(--muted); font: inherit; font-size: 16px; font-weight: 500; cursor: pointer; transition: color .2s ease; }
 .hk-tab:hover { color: var(--fg); }
-.hk-tab { justify-content: space-between; text-align: left; }
-.hk-tab::after { content: ""; position: absolute; left: -1px; top: 8px; bottom: 8px; width: 2px; background: #2a8dff; transform: scaleY(0); transition: transform .25s cubic-bezier(0.22, 1, 0.36, 1); }
-.hk-tab[aria-selected="true"] { color: var(--fg); }
-.hk-tab[aria-selected="true"]::after { transform: scaleY(1); }
-@media (max-width: 860px) { .hk-tab { justify-content: flex-start; } .hk-tab::after { left: 12px; right: 12px; top: auto; bottom: -1px; width: auto; height: 2px; transform: scaleX(0); } .hk-tab[aria-selected="true"]::after { transform: scaleX(1); } }
+.hk-tab::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: -1px; height: 2px; background: #2a8dff; transform: scaleX(0); transition: transform .25s cubic-bezier(0.22, 1, 0.36, 1); }
+.hk-tab[aria-selected="true"] { color: #2a8dff; }
+.hk-tab[aria-selected="true"]::after { transform: scaleX(1); }
 .hk-tab:focus-visible { outline: 2px solid #2a8dff; outline-offset: -2px; border-radius: 6px; }
-.hk-tab em { font-style: normal; font-size: 12px; padding: 1px 7px; border-radius: 999px; background: rgba(42,141,255,0.14); color: #2a8dff; }
+.hk-tab em { font-style: normal; font-size: 12px; padding: 1px 8px; border-radius: 999px; background: rgba(42,141,255,0.14); color: #2a8dff; }
+.hk-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; padding-top: 28px; }
+.hk-body.has-outline { grid-template-columns: 240px minmax(0, 1fr); }
+.hk-outline { position: sticky; top: 96px; align-self: start; padding-top: 8px; }
+.hk-panel { min-width: 0; }
+
+/* A section is a box with its title sitting on the top border. */
+.hk-sec { position: relative; margin: 44px 0 0; padding: 40px 32px 28px; border: 1px solid var(--border); border-radius: 14px; }
+.hk-sec:first-child { margin-top: 20px; }
+.dx .hk-panel .hk-sec > h2 { position: absolute; top: 0; left: 22px; transform: translateY(-50%); margin: 0; padding: 0 12px; background: var(--bg); font-size: 26px; line-height: 1.2; font-weight: 600; letter-spacing: -0.01em; scroll-margin-top: 140px; }
+.dx .hk-panel .hk-sec > :nth-child(2) { margin-top: 0; }
+.dx .hk-panel .hk-sec > :last-child { margin-bottom: 0; }
+@media (max-width: 860px) {
+  .hk-body.has-outline { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .hk-outline { display: none; }
+  .hk-sec { padding: 36px 20px 22px; }
+}
+
 .hk-hackers { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
 .hk-hackers li { display: flex; align-items: center; gap: 14px; margin: 0; padding: 14px 16px; border: 1px solid var(--border); border-radius: 12px; }
 .hk-avatar { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; font-weight: 600; color: #2a8dff; background: rgba(42,141,255,0.14); }

@@ -39,9 +39,12 @@ export function DocsToc({
   className,
   tabs,
   marks,
+  label = "On this page",
 }: {
   contentSelector: string
   className?: string
+  /** The small heading above the list. Defaults to "On this page". */
+  label?: string
   /**
    * Optional mark per heading id (for example Beta or Stable on /changelog):
    * shown before the item's text, with a rule where the tone changes.
@@ -225,7 +228,7 @@ export function DocsToc({
 
   return (
     <nav
-      aria-label="On this page"
+      aria-label={label}
       className={["line-toc", className].filter(Boolean).join(" ")}
       style={
         {
@@ -235,7 +238,7 @@ export function DocsToc({
         } as CSSProperties
       }
     >
-      <div className="line-toc__label">On this page</div>
+      <div className="line-toc__label">{label}</div>
       <ul
         ref={listRef}
         className="line-toc__list"
