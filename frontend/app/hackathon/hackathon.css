@@ -132,8 +132,8 @@ html[data-lp-theme="light"] .hk-art:not(.hk-art--cover) {
 .hk-chips span { padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; color: #2a8dff; background: rgba(42,141,255,0.12); }
 @media (max-width: 860px) { .hk-top { grid-template-columns: 1fr; gap: 28px; } }
 
-/* Details, Builds ... sit in a rail on the right; the panel is on the left. */
-.hk-tabs { display: grid; grid-template-columns: minmax(0, 1fr) 220px; grid-template-areas: "panel list"; gap: 56px; align-items: start; margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--border); }
+/* Details, Builds ... sit in a rail on the left; the panel is on the right. */
+.hk-tabs { display: grid; grid-template-columns: 220px minmax(0, 1fr); grid-template-areas: "list panel"; gap: 56px; align-items: start; margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--border); }
 .hk-panel { grid-area: panel; }
 .hk-tablist { grid-area: list; display: flex; position: sticky; top: 96px; flex-direction: column; gap: 2px; overflow: visible; border: 0; border-left: 1px solid var(--border); }
 @media (max-width: 860px) {
