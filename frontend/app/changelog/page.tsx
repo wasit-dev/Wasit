@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
+import { DocsToc } from "@/components/docs-toc"
 import { readReleases } from "@/lib/changelog"
 import "./changelog.css"
 
@@ -16,7 +17,7 @@ export default function ChangelogPage() {
     <>
       <div className="dx-legal">
         <div className="dx-legal-row">
-          <article className="typeset typeset-docs changelog">
+          <article id="changelog-content" className="typeset typeset-docs changelog">
             <h1>Changelog</h1>
             <p>
               Every release of Wasit, newest first. This page renders{" "}
@@ -35,9 +36,9 @@ export default function ChangelogPage() {
             </nav>
 
             {releases.map((r) => (
-              <section key={r.version} id={`v${r.version}`} className="changelog-release">
+              <section key={r.version} className="changelog-release">
                 <header>
-                  <h2>{r.version}</h2>
+                  <h2 id={`v${r.version}`}>{r.version}</h2>
                   {r.prerelease && <span className="changelog-badge">pre-release</span>}
                   <time dateTime={r.date}>{r.date}</time>
                   <span className="changelog-links">
@@ -51,6 +52,7 @@ export default function ChangelogPage() {
               </section>
             ))}
           </article>
+          <DocsToc contentSelector="#changelog-content" className="legal-toc" />
         </div>
       </div>
     </>

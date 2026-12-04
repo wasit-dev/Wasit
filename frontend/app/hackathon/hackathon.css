@@ -6,7 +6,7 @@
 .hk-head p:last-child { margin: 16px 0 0; max-width: 62ch; font-size: 17px; line-height: 1.6; color: var(--muted); }
 
 .hk-layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 48px; align-items: start; }
-.hk-side { position: sticky; top: calc(var(--nav-h, 64px) + 24px); }
+.hk-side { position: sticky; top: 24px; }
 .hk-side-title { margin: 0 0 16px; font-size: 18px; font-weight: 600; }
 .hk-search input {
   width: 100%; height: 40px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--border-strong, var(--border));

@@ -15,8 +15,8 @@
   border-top: 1px solid rgba(255,255,255,0.14); border-bottom: 1px solid rgba(255,255,255,0.14);
   box-shadow: 0 30px 60px rgba(0,0,0,0.45);
 }
-/* Dims the page under the panel. A sibling of the panel (not inside it, or it would dim the panel too), behind the navbar's content, no pointer events. */
-.lp-eco-backdrop { position: fixed; inset: 0; z-index: -1; background: rgba(0,0,0,0.4); pointer-events: none; }
+/* Dims the page under the panel, from the navbar's bottom edge down (so the bar itself stays bright). A sibling of the panel (not inside it, or it would dim the panel too), behind the navbar's content, no pointer events. */
+.lp-eco-backdrop { position: absolute; top: 100%; left: 0; right: 0; height: 100vh; z-index: -1; background: rgba(0,0,0,0.4); pointer-events: none; }
 
 .lp-eco-kicker { margin: 0; font-size: 15px; color: rgba(255,255,255,0.55); }
 .lp-eco-list { list-style: none; margin: 28px 0 0; padding: 0; display: flex; flex-direction: column; gap: 28px; max-width: 520px; }

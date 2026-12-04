@@ -1,0 +1,6 @@
+/* On a page that is not the landing page, the .lp wrapper holds only the navbar.
+   .lp clips its overflow, which would cut off the Ecosystem panel, and the panel
+   has to sit above the page below. */
+.lp.lp-navwrap { overflow: visible; position: relative; z-index: 30; }
+/* The navbar has no hero behind it here: give it the page background. */
+.lp.lp-navwrap .lp-nav { background: var(--bg); border-bottom: 1px solid var(--border); }

@@ -5,10 +5,13 @@
   color: inherit; text-decoration: none;
 }
 .changelog-index a:hover { border-color: var(--accent); color: var(--accent); }
-.changelog-release { padding-top: 36px; margin-top: 36px; border-top: 1px solid var(--border, rgba(128,128,128,.25)); scroll-margin-top: 80px; }
+.changelog-release { padding-top: 36px; margin-top: 36px; border-top: 1px solid var(--border, rgba(128,128,128,.25)); }
 .changelog-release header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; margin-bottom: 12px; }
 .changelog-release header h2 { margin: 0; }
 .changelog-release time { font-size: 14px; opacity: .7; }
 .changelog-badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--accent); color: var(--accent); }
 .changelog-links { margin-left: auto; display: flex; gap: 14px; font-size: 14px; }
 .changelog-links a { color: var(--accent); }
+.changelog-release h2 { scroll-margin-top: 24px; }
+/* The "On this page" rail takes over the version index on wide screens. */
+@media (min-width: 1001px) { .changelog-index { display: none; } }
