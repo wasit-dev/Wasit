@@ -129,15 +129,34 @@ export const HACKATHONS: Hackathon[] = [
         ],
       },
       {
-        group: "Reference",
+        group: "x402 and MPP on Stellar",
         links: [
-          { label: "Security policy", href: "/docs/security/overview", note: "How keys are handled and who you may test." },
-          { label: "Changelog", href: "/changelog", note: "What changed in each release." },
+          { label: "x402 on Stellar", href: "https://developers.stellar.org/docs/build/agentic-payments/x402", note: "Stellar's developer docs for x402." },
+          { label: "MPP on Stellar", href: "https://developers.stellar.org/docs/build/agentic-payments/mpp", note: "Stellar's developer docs for MPP." },
+          { label: "Agentic payments", href: "https://developers.stellar.org/docs/build/agentic-payments", note: "The overview both pages sit under." },
         ],
       },
       {
-        group: "Code",
+        group: "Stellar MCP and AI tooling",
         links: [
+          { label: "Stellar Raven", href: "https://raven.stellar.org/", note: "The Stellar MCP server for AI agents." },
+          { label: "Raven documentation", href: "https://raven.stellar.org/docs", note: "How to connect it to your agent." },
+          { label: "Raven source code", href: "https://github.com/stellar-experimental/stellar-raven", note: "The project on GitHub." },
+          { label: "Building with AI", href: "https://developers.stellar.org/docs/build/building-with-ai", note: "Stellar's guide to building with AI tools." },
+        ],
+      },
+      {
+        group: "Stellar references",
+        links: [
+          { label: "Stellar developer docs", href: "https://developers.stellar.org/docs", note: "Build, learn, tokens, data and tools." },
+          { label: "stellar.org", href: "https://stellar.org", note: "The Stellar network's home." },
+        ],
+      },
+      {
+        group: "Wasit reference",
+        links: [
+          { label: "Security policy", href: "/docs/security/overview", note: "How keys are handled and who you may test." },
+          { label: "Changelog", href: "/changelog", note: "What changed in each release." },
           { label: "Wasit on GitHub", href: "https://github.com/wasit-dev/wasit", note: "Source code and issues." },
           { label: "@wasit-dev/cli on npm", href: "https://www.npmjs.com/package/@wasit-dev/cli", note: "The command line package." },
         ],
