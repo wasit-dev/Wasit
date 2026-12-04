@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { TELEGRAM_URL } from "@/lib/social"
 import { FollowLinks } from "@/components/hackathon/FollowLinks"
 import { CommunityBrowser } from "@/components/community/CommunityBrowser"
-import { RidgeArt } from "@/components/hackathon/ridge-art"
+import { CommunityHeroArt } from "@/components/hackathon/art"
 import { COMMUNITY_EVENTS, communityStatusAtBuild } from "@/lib/community"
 import "../hackathon/hackathon.css"
 
@@ -17,7 +17,7 @@ export default function CommunityPage() {
   return (
     <>
       <section className="hk-hero">
-        <RidgeArt />
+        <CommunityHeroArt />
         <div className="hk-hero-in">
           <h1>Connect beyond code.</h1>
           <p className="hk-hero-sub">

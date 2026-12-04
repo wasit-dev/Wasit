@@ -2,18 +2,20 @@
 .hk-art {
   --edge: rgba(150, 205, 255, 0.95); --edge-soft: rgba(120, 185, 255, 0.45);
   --face-top: rgba(120, 180, 255, 0.34); --face-right: rgba(30, 100, 235, 0.38); --face-left: rgba(20, 60, 175, 0.26);
-  --rim1: #8cc4ff; --rim2: #2a8dff; --planet1: #07142b; --planet2: #000000;
+  --rim1: #8cc4ff; --rim2: #2a8dff; --planet1: #07142b; --planet2: #000000; --spec: #ffffff; --dust: rgba(190, 220, 255, 0.8);
 }
 html[data-lp-theme="light"] .hk-art:not(.hk-art--cover) {
   --edge: rgba(42, 141, 255, 0.9); --edge-soft: rgba(42, 141, 255, 0.4);
   --face-top: rgba(255, 255, 255, 0.9); --face-right: rgba(140, 195, 255, 0.55); --face-left: rgba(185, 218, 255, 0.5);
-  --rim1: #9fcbff; --rim2: #2a8dff; --planet1: #e6f1ff; --planet2: #ffffff;
+  --rim1: #9fcbff; --rim2: #2a8dff; --planet1: #e6f1ff; --planet2: #ffffff; --spec: #ffffff; --dust: rgba(42, 141, 255, 0.55);
 }
 .hk-art .hk-f-top { fill: var(--face-top); }
 .hk-art .hk-f-right { fill: var(--face-right); }
 .hk-art .hk-f-left { fill: var(--face-left); }
 .hk-art .hk-f-in { opacity: 0.7; }
 .hk-art .hk-edge { stroke: var(--edge); stroke-width: 1.6; stroke-linejoin: round; }
+.hk-art .hk-spec-line { stroke: var(--spec); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: 0.85; }
+.hk-art .hk-dust { fill: var(--dust); }
 .hk-art .hk-edge-soft { stroke: var(--edge-soft); stroke-width: 1.1; stroke-linejoin: round; }
 
 /* ---- Hackathon home (/hackathon) ---- */
@@ -183,8 +185,3 @@ html[data-lp-theme="light"] .hk-art:not(.hk-art--cover) {
 .hk-follow a:hover .hk-follow-arrow, .hk-follow a:focus-visible .hk-follow-arrow { color: #2a8dff; }
 
 .hk-hero-cta { margin: 24px 0 0; }
-
-/* ---- Ridge hero background (components/hackathon/ridge-art.tsx): a glow shaped like a slope that rises left to right ---- */
-.hk-ridge { --r0: rgba(10, 40, 140, 0); --r1: #0f3fb8; --r2: #2a8dff; --r3: #8cc4ff; --r4: #eaf4ff; --halo: rgba(42, 141, 255, 0.3); }
-html[data-lp-theme="light"] .hk-ridge { --r0: rgba(42, 141, 255, 0); --r1: #b9dbff; --r2: #6db3ff; --r3: #2a8dff; --r4: #1666e0; --halo: rgba(42, 141, 255, 0.18); }
-.hk-hero:has(.hk-ridge)::after { height: 72px; }

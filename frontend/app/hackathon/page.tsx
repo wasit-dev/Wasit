@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { Suspense } from "react"
-import { RidgeArt } from "@/components/hackathon/ridge-art"
+import { HeroArt } from "@/components/hackathon/art"
 import { HackathonBrowser } from "@/components/hackathon/HackathonBrowser"
 import { HACKATHONS, statusAtBuild } from "@/lib/hackathon"
 import "./hackathon.css"
@@ -16,7 +16,7 @@ export default function HackathonsPage() {
   return (
     <>
       <section className="hk-hero">
-        <RidgeArt />
+        <HeroArt />
         <div className="hk-hero-in">
           <h1>Build something that matters.</h1>
           <p className="hk-hero-sub">
