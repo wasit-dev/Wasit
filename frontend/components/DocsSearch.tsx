@@ -18,7 +18,7 @@ function SearchIcon() {
 }
 
 /**
- * Scores one index entry against a query with no external search
+ * Scores one index entry against a query (every word must match) with no external search
  * library — the whole docs set is a few dozen short pages, so a plain
  * substring/occurrence scorer is enough and ships with zero added
  * dependencies. Title matches (exact > prefix > substring) outweigh
@@ -30,34 +30,50 @@ function SearchIcon() {
 function scoreEntry(entry: SearchEntry, query: string): Hit | null {
   const q = query.trim().toLowerCase()
   if (!q) return null
+  // Every word has to appear somewhere in the entry (title, group or body), in any order.
+  const words = q.split(/\s+/).filter(Boolean)
 
   const title = entry.title.toLowerCase()
   const group = entry.group.toLowerCase()
   const content = entry.content.toLowerCase()
 
   let score = 0
-  if (title === q) score += 100
-  else if (title.startsWith(q)) score += 60
-  else if (title.includes(q)) score += 40
-  if (group.includes(q)) score += 10
+  let firstIndex = -1
+  let firstWord = words[0]
+  for (const w of words) {
+    let part = 0
+    if (title === w) part += 100
+    else if (title.startsWith(w)) part += 60
+    else if (title.includes(w)) part += 40
+    if (group.includes(w)) part += 10
 
-  const firstIndex = content.indexOf(q)
-  if (firstIndex !== -1) {
-    let occurrences = 0
-    let pos = firstIndex
-    while (pos !== -1 && occurrences < 10) {
-      occurrences++
-      pos = content.indexOf(q, pos + q.length)
+    const at = content.indexOf(w)
+    if (at !== -1) {
+      let occurrences = 0
+      let pos = at
+      while (pos !== -1 && occurrences < 10) {
+        occurrences++
+        pos = content.indexOf(w, pos + w.length)
+      }
+      part += Math.min(occurrences * 3, 24)
+      if (firstIndex === -1) {
+        firstIndex = at
+        firstWord = w
+      }
     }
-    score += Math.min(occurrences * 3, 24)
+    if (part === 0) return null
+    score += part
   }
-
-  if (score === 0) return null
+  // The whole phrase as typed, in one piece, ranks above scattered words.
+  if (words.length > 1) {
+    if (title.includes(q)) score += 40
+    else if (content.includes(q)) score += 15
+  }
 
   let excerpt = entry.content.slice(0, 140).trim()
   if (firstIndex !== -1) {
     const start = Math.max(0, firstIndex - 50)
-    const end = Math.min(entry.content.length, firstIndex + q.length + 70)
+    const end = Math.min(entry.content.length, firstIndex + firstWord.length + 70)
     excerpt =
       (start > 0 ? "…" : "") + entry.content.slice(start, end).trim() + (end < entry.content.length ? "…" : "")
   }
@@ -141,7 +157,7 @@ export function DocsSearch() {
 
   return (
     <>
-      <button type="button" className="nav-search" onClick={() => setOpen(true)} aria-label="Search docs">
+      <button type="button" className="nav-search" onClick={() => setOpen(true)} aria-label="Search Wasit">
         <SearchIcon />
         <span>Search</span>
         <kbd>⌘K</kbd>
@@ -205,7 +221,7 @@ function SearchPanel({
         className="search-panel"
         role="dialog"
         aria-modal="true"
-        aria-label="Search documentation"
+        aria-label="Search Wasit"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="search-input-row">
@@ -225,8 +241,8 @@ function SearchPanel({
                 go(results[activeIndex].entry.url)
               }
             }}
-            placeholder="Search docs..."
-            aria-label="Search documentation"
+            placeholder="Search docs, hackathons, community…"
+            aria-label="Search Wasit"
             autoComplete="off"
             spellCheck={false}
           />
@@ -237,7 +253,7 @@ function SearchPanel({
           {loadError && <p className="search-empty">Couldn&apos;t load the search index. Try reloading the page.</p>}
           {!loadError && !index && <p className="search-empty">Loading…</p>}
           {!loadError && index && !query.trim() && (
-            <p className="search-empty">Type to search {index.length} docs pages.</p>
+            <p className="search-empty">Type to search {index.length} pages across the docs, hackathons, community and changelog.</p>
           )}
           {!loadError && index && query.trim() && results.length === 0 && (
             <p className="search-empty">No results for &ldquo;{query}&rdquo;.</p>
