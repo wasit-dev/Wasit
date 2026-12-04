@@ -46,6 +46,11 @@ export type Hackathon = {
   starts: string | null
   ends: string | null
   tags: string[]
+  /** Shown in the facts panel. null renders "To be announced"; never typed in before the owner decides it. */
+  prizePool: string | null
+  platform: string | null
+  /** The technologies the hackathon is about. */
+  tech: string[]
   /** What a submission must contain. Shown on the Details tab. */
   steps: string[]
   rules: string[]
@@ -69,6 +74,9 @@ export const HACKATHONS: Hackathon[] = [
     starts: null,
     ends: null,
     tags: ["x402", "MPP", "Agents"],
+    prizePool: null,
+    platform: null,
+    tech: ["x402", "MPP"],
     steps: [
       "Build your project and keep the repository public.",
       "Run Wasit against a service you own and keep the run’s result.",

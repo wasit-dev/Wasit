@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { Suspense } from "react"
 import { notFound } from "next/navigation"
+import { CoverArt } from "@/components/hackathon/art"
 import { EventTabs, type BuildView } from "@/components/hackathon/EventTabs"
 import { StatusBadge } from "@/components/hackathon/StatusBadge"
 import {
@@ -48,27 +49,50 @@ export default async function HackathonPage({ params }: { params: Promise<{ slug
   })
 
   return (
-    <div className="dx-legal">
-      <div className="dx-legal-row">
-        <div className="hk-event">
+    <div className="hk-event">
+      <div className="hk-event-in">
           <p className="hk-crumb">
             <Link href="/hackathon">Hackathons</Link>
           </p>
-          <h1>{h.name}</h1>
-          <p className="hackathon-meta-row">
-            <StatusBadge hackathon={h} initial={statusAtBuild(h)} />
-            <span className="hackathon-dates">{formatDateRange(h.starts, h.ends)}</span>
-          </p>
-          <p className="hk-event-tagline">{h.tagline}</p>
-
-          <div className="hackathon-cta">
-            {h.formUrl ? (
-              <a className="hackathon-button" href={h.formUrl} target="_blank" rel="noreferrer noopener">
-                Submit your project ↗
-              </a>
-            ) : (
-              <span className="hackathon-button is-disabled" aria-disabled="true">Submissions open soon</span>
-            )}
+          <div className="hk-top">
+            <div className="hk-event-cover">
+              <CoverArt variant={0} />
+            </div>
+            <div className="hk-info">
+              <h1>{h.name}</h1>
+              <p className="hk-event-tagline">{h.tagline}</p>
+              <dl className="hk-facts">
+                <div>
+                  <dt>Status</dt>
+                  <dd><StatusBadge hackathon={h} initial={statusAtBuild(h)} /></dd>
+                </div>
+                <div>
+                  <dt>Timeline</dt>
+                  <dd>{formatDateRange(h.starts, h.ends)}</dd>
+                </div>
+                <div>
+                  <dt>Prize pool</dt>
+                  <dd className={h.prizePool ? "" : "is-tba"}>{h.prizePool ?? "To be announced"}</dd>
+                </div>
+                <div>
+                  <dt>Platform</dt>
+                  <dd className={h.platform ? "" : "is-tba"}>{h.platform ?? "To be announced"}</dd>
+                </div>
+                <div>
+                  <dt>Tech</dt>
+                  <dd className="hk-chips">{h.tech.map((t) => <span key={t}>{t}</span>)}</dd>
+                </div>
+              </dl>
+              <div className="hackathon-cta">
+                {h.formUrl ? (
+                  <a className="hackathon-button" href={h.formUrl} target="_blank" rel="noreferrer noopener">
+                    Submit your project ↗
+                  </a>
+                ) : (
+                  <span className="hackathon-button is-disabled" aria-disabled="true">Submissions open soon</span>
+                )}
+              </div>
+            </div>
           </div>
 
           <Suspense fallback={null}>
@@ -83,7 +107,6 @@ export default async function HackathonPage({ params }: { params: Promise<{ slug
               issuesUrl="https://github.com/wasit-dev/wasit/issues"
             />
           </Suspense>
-        </div>
       </div>
     </div>
   )
