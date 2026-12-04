@@ -213,6 +213,10 @@ html[data-lp-theme="light"] .lp .lp-footer-glow { opacity: 0.35; }
 .lp-footer-cols a { font-size: 18px; line-height: 1.4; color: var(--muted); }
 .lp-footer-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; margin-top: clamp(56px, 8vw, 96px); padding-top: 32px; border-top: 1px solid var(--border); }
 .lp-footer-bottom p { font-size: 18px; color: var(--muted); }
+.lp-footer-legal { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; }
+.lp-footer-legal nav { display: flex; flex-wrap: wrap; gap: 12px 28px; }
+.lp-footer-legal a { font-size: 18px; color: var(--muted); transition: color .2s ease; }
+.lp-footer-legal a:hover, .lp-footer-legal a:focus-visible { color: var(--fg); }
 .lp-social { display: flex; align-items: center; gap: 22px; }
 .lp-social a { display: inline-flex; color: var(--fg); }
 .lp-footer-word { margin-top: clamp(24px, 4vw, 56px); height: clamp(150px, 20vw, 290px); overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, #000 25%, transparent 100%); mask-image: linear-gradient(to bottom, #000 25%, transparent 100%); }
