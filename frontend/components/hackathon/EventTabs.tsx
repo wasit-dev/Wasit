@@ -3,7 +3,7 @@
 import Link from "next/link"
 import { useRef, useState } from "react"
 import { useSearchParams } from "next/navigation"
-import { DocsToc } from "@/components/docs-toc"
+import { OutlineMenu, type OutlineEntry } from "@/components/hackathon/OutlineMenu"
 import type { Faq, IdeaGroup, ResourceGroup, Track, Winner } from "@/lib/hackathon"
 
 /** A build with its links already checked on the server (safeHttpsUrl, stellarTestnetTxUrl). */
@@ -59,6 +59,18 @@ function Section({ id, title, children }: { id: string; title: string; children:
   )
 }
 
+/** Titles of the Details sections: the boxes and the outline read the same list. */
+const DETAILS = {
+  overview: "Overview",
+  "submission-requirements": "Submission requirements",
+  rules: "Rules",
+  prizes: "Prizes",
+  "key-dates": "Key dates",
+  tracks: "Tracks",
+  "hackathon-support": "Hackathon support",
+} as const
+const entriesOf = (o: Record<string, string>): OutlineEntry[] => Object.entries(o).map(([id, label]) => ({ id, label }))
+
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
 
 export function EventTabs({ summary, steps, rules, tracks, winners, faq, ideas, resources, timeline, prizePool, builds, issuesUrl }: Props) {
@@ -78,6 +90,14 @@ export function EventTabs({ summary, steps, rules, tracks, winners, faq, ideas, 
 
   const counts: Partial<Record<TabId, number>> = { builds: builds.length, hackers: hackers.size }
   const outline = WITH_OUTLINE.includes(tab)
+  const outlineEntries: OutlineEntry[] =
+    tab === "details"
+      ? entriesOf(DETAILS)
+      : tab === "ideas"
+        ? ideas.map((g) => ({ id: slug(g.group), label: g.group }))
+        : tab === "resources"
+          ? resources.map((g) => ({ id: slug(g.group), label: g.group }))
+          : []
 
   function select(id: TabId) {
     setTab(id)
@@ -118,10 +138,10 @@ export function EventTabs({ summary, steps, rules, tracks, winners, faq, ideas, 
       </div>
 
       <div className={`hk-body${outline ? " has-outline" : ""}`}>
-        {outline && (
+        {outline && outlineEntries.length > 0 && (
           <aside className="hk-outline">
-            {/* key: the outline is rebuilt from the headings of the tab that is open */}
-            <DocsToc key={tab} contentSelector={`#panel-${tab}`} label="Outline" />
+            {/* key: a fresh outline for each tab */}
+            <OutlineMenu key={tab} entries={outlineEntries} />
           </aside>
         )}
 
@@ -135,29 +155,29 @@ export function EventTabs({ summary, steps, rules, tracks, winners, faq, ideas, 
 
           {tab === "details" && (
             <>
-              <Section id="overview" title="Overview">
+              <Section id="overview" title={DETAILS["overview"]}>
                 <p>{summary}</p>
               </Section>
-              <Section id="submission-requirements" title="Submission requirements">
+              <Section id="submission-requirements" title={DETAILS["submission-requirements"]}>
                 <ol>{steps.map((s) => <li key={s}>{s}</li>)}</ol>
               </Section>
-              <Section id="rules" title="Rules">
+              <Section id="rules" title={DETAILS["rules"]}>
                 <ul>{rules.map((r) => <li key={r}>{r}</li>)}</ul>
               </Section>
-              <Section id="prizes" title="Prizes">
+              <Section id="prizes" title={DETAILS["prizes"]}>
                 <p className={prizePool ? "" : "hackathon-empty"}>{prizePool ?? "The prize pool will be announced."}</p>
               </Section>
-              <Section id="key-dates" title="Key dates">
+              <Section id="key-dates" title={DETAILS["key-dates"]}>
                 <p className={timeline.startsWith("Dates") ? "hackathon-empty" : ""}>{timeline}</p>
               </Section>
-              <Section id="tracks" title="Tracks">
+              <Section id="tracks" title={DETAILS["tracks"]}>
                 {tracks.length === 0 ? (
                   <p className="hackathon-empty">Tracks have not been announced yet.</p>
                 ) : (
                   <ul>{tracks.map((t) => <li key={t.name}><strong>{t.name}</strong>: {t.description}</li>)}</ul>
                 )}
               </Section>
-              <Section id="hackathon-support" title="Hackathon support">
+              <Section id="hackathon-support" title={DETAILS["hackathon-support"]}>
                 {faq.length > 0 && (
                   <dl className="hk-faq">
                     {faq.map((f) => (
