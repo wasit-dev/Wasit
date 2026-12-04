@@ -137,7 +137,7 @@ html[data-lp-theme="light"] .hk-art:not(.hk-art--cover) {
 .hk-tab:focus-visible { outline: 2px solid #2a8dff; outline-offset: -2px; border-radius: 6px; }
 .hk-tab em { font-style: normal; font-size: 12px; padding: 1px 8px; border-radius: 999px; background: rgba(42,141,255,0.14); color: #2a8dff; }
 .hk-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; padding-top: 28px; }
-.hk-body.has-outline { grid-template-columns: 240px minmax(0, 1fr); }
+.hk-body.has-outline { grid-template-columns: 300px minmax(0, 1fr); }
 .hk-outline { position: sticky; top: 96px; align-self: start; padding-top: 8px; }
 .hk-panel { min-width: 0; }
 
