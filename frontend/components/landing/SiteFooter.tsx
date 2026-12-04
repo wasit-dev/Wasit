@@ -6,8 +6,9 @@ const X_URL = "https://x.com/wasithq";
 const MAIL = "contact@usewasit.dev";
 
 const FOOTER_COLS = [
-  { title: "Product", links: [["Command line", "/docs/cli/overview"], ["MCP server", "/docs/mcp/overview"], ["GitHub Action", ACTION_URL], ["Check catalogue", "/docs/checks/overview"]] },
-  { title: "Resources", links: [["Docs", "/docs/overview/wasit"], ["Changelog", "/changelog"], ["Hackathon", "/hackathon"], ["Security", "/docs/security/overview"], ["GitHub", GITHUB_URL]] },
+  { title: "Product", links: [["Command Line", "/docs/cli/overview"], ["MCP Server", "/docs/mcp/overview"], ["GitHub Action", ACTION_URL]] },
+  { title: "Resources", links: [["Documentation", "/docs/overview/wasit"], ["Changelog", "/changelog"], ["Security", "/docs/security/overview"], ["GitHub", GITHUB_URL]] },
+  { title: "Ecosystem", links: [["Hackathons", "/hackathon"], ["Community", X_URL]] },
   { title: "Legal", links: [["Privacy", "/legal/privacy"], ["Terms", "/legal/terms"]] },
 ];
 
