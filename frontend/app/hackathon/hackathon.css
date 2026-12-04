@@ -186,11 +186,19 @@ html[data-lp-theme="light"] .hk-art:not(.hk-art--cover) {
 
 .hk-hero-cta { margin: 24px 0 0; }
 
-/* Header illustrations (components/hackathon/illustration.tsx): frosted blue glass, no frame; they fade into the page below. */
-.hk-ill { --ill-s1: #6db2ff; --ill-s2: #2563eb; --ill-g1: rgba(255, 255, 255, 0.92); --ill-g2: rgba(120, 175, 255, 0.38); --ill-glow: #2a8dff; }
-html:not([data-lp-theme="light"]) .hk-ill { --ill-s1: #3b8bff; --ill-s2: #1b46b8; --ill-g1: rgba(170, 210, 255, 0.42); --ill-g2: rgba(42, 141, 255, 0.16); }
-.hk-ill { position: absolute; right: clamp(0px, 3vw, 48px); bottom: 0; height: 100%; width: auto; max-width: 58%; -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent); mask-image: linear-gradient(to bottom, #000 82%, transparent); }
-.hk-ill .ill-person { fill: var(--ill-s2); }
-html:not([data-lp-theme="light"]) .hk-ill .ill-person { fill: #eaf3ff; opacity: 0.92; }
-.hk-ill .ill-402 { fill: var(--ill-s2); font: 800 38px/1 var(--font-sans, system-ui, sans-serif); letter-spacing: 1px; }
+/* Header illustrations (components/hackathon/illustration.tsx): isometric line icons, no frame; they fade into the page below. */
+.hk-ill { --ill-ink: #101418; --ill-face: #ffffff; --ill-side: #bcd9ee; --ill-accent: #2a8dff; --ill-soft: #dcecff; }
+html:not([data-lp-theme="light"]) .hk-ill { --ill-ink: #dbe9ff; --ill-face: #0f1c2e; --ill-side: #1d3d66; --ill-accent: #2a8dff; --ill-soft: #16304f; }
+.hk-ill { position: absolute; right: clamp(0px, 3vw, 48px); bottom: 0; height: 100%; width: auto; max-width: 58%; -webkit-mask-image: linear-gradient(to bottom, #000 86%, transparent); mask-image: linear-gradient(to bottom, #000 86%, transparent); }
+.hk-ill .ill-out { fill: var(--ill-ink); stroke: var(--ill-ink); stroke-width: 5; stroke-linejoin: round; }
+.hk-ill .ill-side { fill: var(--ill-side); stroke: var(--ill-side); stroke-width: 2.2; stroke-linejoin: round; }
+.hk-ill .ill-face { fill: var(--ill-face); stroke: var(--ill-ink); stroke-width: 2.8; stroke-linejoin: round; }
+.hk-ill .ill-face-stroke { stroke: var(--ill-face); }
+.hk-ill .ill-accent { fill: var(--ill-accent); stroke: var(--ill-ink); stroke-width: 2.8; stroke-linejoin: round; }
+.hk-ill .ill-soft { fill: var(--ill-soft); stroke: var(--ill-ink); stroke-width: 2.8; }
+.hk-ill .ill-rim { fill: var(--ill-soft); stroke: var(--ill-ink); stroke-width: 2.8; }
+.hk-ill .ill-line { fill: none; stroke: var(--ill-ink); stroke-width: 2.8; stroke-linecap: round; }
+.hk-ill .ill-checkout { stroke: var(--ill-ink); }
+.hk-ill .ill-checkin { stroke: #fff; }
+.hk-ill .ill-402 { fill: #fff; font: 800 44px/1 var(--font-sans, system-ui, sans-serif); letter-spacing: 1px; }
 @media (max-width: 860px) { .hk-ill { max-width: 100%; opacity: 0.35; } }
