@@ -1,0 +1,14 @@
+.changelog-index { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 8px; }
+.changelog-index a {
+  font: 500 13px var(--font-mono, ui-monospace, monospace);
+  padding: 4px 10px; border: 1px solid var(--border, rgba(128,128,128,.3)); border-radius: 8px;
+  color: inherit; text-decoration: none;
+}
+.changelog-index a:hover { border-color: var(--accent); color: var(--accent); }
+.changelog-release { padding-top: 36px; margin-top: 36px; border-top: 1px solid var(--border, rgba(128,128,128,.25)); scroll-margin-top: 80px; }
+.changelog-release header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+.changelog-release header h2 { margin: 0; }
+.changelog-release time { font-size: 14px; opacity: .7; }
+.changelog-badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--accent); color: var(--accent); }
+.changelog-links { margin-left: auto; display: flex; gap: 14px; font-size: 14px; }
+.changelog-links a { color: var(--accent); }

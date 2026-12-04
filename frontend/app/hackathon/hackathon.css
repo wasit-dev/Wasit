@@ -1,0 +1,15 @@
+.hackathon-dates { opacity: .7; margin-top: -4px; }
+.hackathon-cta { margin: 20px 0 8px; }
+.hackathon-button {
+  display: inline-block; padding: 12px 22px; border-radius: 12px; font-weight: 600;
+  background: var(--accent); color: #fff; text-decoration: none;
+}
+.hackathon-button.is-disabled { background: transparent; border: 1px dashed var(--border, rgba(128,128,128,.4)); color: inherit; opacity: .6; }
+.hackathon-empty { opacity: .7; }
+.hackathon-grid { list-style: none; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.hackathon-card { border: 1px solid var(--border, rgba(128,128,128,.3)); border-radius: 14px; padding: 18px; margin: 0; }
+.hackathon-card h3 { margin: 0 0 2px; }
+.hackathon-team { opacity: .7; margin: 0 0 8px; font-size: 14px; }
+.hackathon-meta { display: flex; gap: 8px; flex-wrap: wrap; }
+.hackathon-links { display: flex; gap: 14px; flex-wrap: wrap; font-size: 14px; }
+.hackathon-links a { color: var(--accent); }
