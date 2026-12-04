@@ -17,21 +17,12 @@ html[data-lp-theme="light"] .hk-art:not(.hk-art--cover) {
 .hk-art .hk-edge-soft { stroke: var(--edge-soft); stroke-width: 1.1; stroke-linejoin: round; }
 
 /* ---- Hackathon home (/hackathon) ---- */
-.hk-hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--border); background: var(--bg); }
+.hk-hero { position: relative; overflow: hidden; display: flex; align-items: center; min-height: min(29.2vw, 440px); border-bottom: 1px solid var(--border); background: var(--bg); }
 .hk-hero-art { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hk-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 80px; pointer-events: none; background: linear-gradient(to bottom, transparent, var(--bg)); }
-.hk-hero-in { position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 40px) 64px; }
-.hk-pill { display: inline-block; margin: 0; padding: 6px 14px; border: 1px solid rgba(42,141,255,0.55); border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #2a8dff; background: rgba(42,141,255,0.08); }
-.hk-hero h1 { margin: 22px 0 0; max-width: 16ch; font-size: clamp(36px, 5.2vw, 60px); line-height: 1.06; font-weight: 600; letter-spacing: -0.025em; }
+.hk-hero-in { position: relative; z-index: 1; width: 100%; max-width: 1240px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 40px); }
+.hk-hero h1 { margin: 0; max-width: 16ch; font-size: clamp(36px, 5.2vw, 60px); line-height: 1.06; font-weight: 600; letter-spacing: -0.025em; }
 .hk-hero-sub { margin: 20px 0 0; max-width: 46ch; font-size: 18px; line-height: 1.55; color: var(--muted); }
-.hk-stats { list-style: none; margin: 36px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 14px; }
-.hk-stats li {
-  display: flex; align-items: center; gap: 14px; padding: 14px 22px 14px 16px; border-radius: 14px; border: 1px solid var(--border);
-  background: color-mix(in srgb, var(--bg) 62%, transparent); backdrop-filter: blur(10px);
-}
-.hk-stat-icon { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 12px; color: #2a8dff; background: rgba(42,141,255,0.14); }
-.hk-stats strong { display: block; font-size: 24px; line-height: 1.1; font-weight: 600; }
-.hk-stats small { display: block; margin-top: 2px; font-size: 14px; color: var(--muted); }
 
 .hk-wrap { max-width: 1240px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 40px) 96px; }
 .hk-layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 56px; align-items: start; }
@@ -90,6 +81,7 @@ html[data-lp-theme="light"] .hk-art:not(.hk-art--cover) {
 .hk-cover .hk-badge.is-ended { color: #c4c7ce; }
 
 @media (max-width: 860px) {
+  .hk-hero { min-height: 340px; }
   .hk-layout { grid-template-columns: 1fr; gap: 32px; }
   .hk-side { position: static; max-height: none; overflow: visible; }
   .hk-bar { flex-wrap: wrap; }
