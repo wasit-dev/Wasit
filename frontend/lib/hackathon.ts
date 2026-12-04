@@ -1,22 +1,17 @@
 /**
  * Content of /hackathon. Everything here is edited by hand and reviewed by
- * Najmi before it is merged: the page renders only what this file holds.
+ * Najmi before it is merged: the pages render only what this file holds.
  *
- * Showcase entries come from the submission form (Tally). Submission text is
- * untrusted: it is rendered as plain text only, and a link is shown only if
- * it passes `safeHttpsUrl`. An entry is added to SHOWCASE after the owner
- * has read it, checked that the submitter ticked the public-showcase
- * consent, and (for a "verified" badge) read the transaction on the chain.
+ * Showcase entries come from each hackathon's submission form (Tally).
+ * Submission text is untrusted: it is rendered as plain text only, and a link
+ * is shown only if it passes `safeHttpsUrl`. An entry is added to a
+ * hackathon's `showcase` after the owner has read it, checked that the
+ * submitter ticked the public-showcase consent, and (for a "verified" badge)
+ * read the transaction on the chain.
+ *
+ * A hackathon's status (live, coming soon, ended) is never typed in: code
+ * works it out from its dates.
  */
-
-export const HACKATHON = {
-  name: "Wasit mini agent hackathon",
-  /** ISO dates once decided. null renders "to be announced". */
-  starts: null as string | null,
-  ends: null as string | null,
-  /** The Tally form link. null disables the Submit button ("Opens soon"). */
-  formUrl: null as string | null,
-}
 
 export type ShowcaseEntry = {
   name: string
@@ -32,7 +27,79 @@ export type ShowcaseEntry = {
   verified?: boolean
 }
 
-export const SHOWCASE: ShowcaseEntry[] = []
+export type Hackathon = {
+  slug: string
+  name: string
+  /** One or two plain sentences for the card. */
+  summary: string
+  /** ISO dates (YYYY-MM-DD) once decided. null renders "Dates to be announced". */
+  starts: string | null
+  ends: string | null
+  tags: string[]
+  /** The Tally form link. null disables the Submit button ("Opens soon"). */
+  formUrl: string | null
+  showcase: ShowcaseEntry[]
+}
+
+export const HACKATHONS: Hackathon[] = [
+  {
+    slug: "mini-agent-hackathon",
+    name: "Wasit mini agent hackathon",
+    summary:
+      "Build an agent or a service that pays or gets paid over x402 or MPP, then check it with Wasit. Everything runs on test networks.",
+    starts: null,
+    ends: null,
+    tags: ["x402", "MPP", "Agents"],
+    formUrl: null,
+    showcase: [],
+  },
+]
+
+export type HackathonStatus = "live" | "upcoming" | "ended"
+
+export const STATUS_LABEL: Record<HackathonStatus, string> = {
+  live: "Live",
+  upcoming: "Coming soon",
+  ended: "Ended",
+}
+
+const DAY = 86_400_000
+const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/
+
+/**
+ * Live between its two dates, coming soon before, ended after. The end date
+ * counts through its whole day. With no dates (or an unreadable one) it is
+ * "coming soon".
+ */
+export function hackathonStatus(
+  h: Pick<Hackathon, "starts" | "ends">,
+  now: number,
+): HackathonStatus {
+  if (!h.starts || !h.ends) return "upcoming"
+  const start = Date.parse(h.starts)
+  let end = Date.parse(h.ends)
+  if (Number.isNaN(start) || Number.isNaN(end)) return "upcoming"
+  if (DATE_ONLY.test(h.ends)) end += DAY
+  if (now < start) return "upcoming"
+  if (now >= end) return "ended"
+  return "live"
+}
+
+/** The status as of when the page is built; the browser recomputes it from its own clock (hooks/use-now.ts). */
+export function statusAtBuild(h: Pick<Hackathon, "starts" | "ends">): HackathonStatus {
+  return hackathonStatus(h, Date.now())
+}
+
+export function formatDateRange(starts: string | null, ends: string | null): string {
+  if (!starts || !ends) return "Dates to be announced"
+  const opts: Intl.DateTimeFormatOptions = { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }
+  const fmt = (v: string) => new Date(v).toLocaleDateString("en-GB", opts)
+  return `${fmt(starts)} to ${fmt(ends)}`
+}
+
+export function findHackathon(slug: string): Hackathon | undefined {
+  return HACKATHONS.find((h) => h.slug === slug)
+}
 
 /** Returns the URL if it is a plain https URL, otherwise null. */
 export function safeHttpsUrl(value: string | undefined): string | null {
