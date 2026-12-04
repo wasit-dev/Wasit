@@ -60,10 +60,11 @@ html[data-lp-theme="light"] .hk-art:not(.hk-art--cover) {
 .hk-search:focus-within { border-color: #2a8dff; }
 .hk-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--fg); font: inherit; font-size: 17px; }
 .hk-search input::placeholder { color: var(--muted); }
-.hk-sort { position: relative; display: flex; align-items: center; height: 48px; border: 1px solid var(--border-strong, var(--border)); border-radius: 8px; color: var(--fg); }
-.hk-sort select { appearance: none; height: 100%; padding: 0 44px 0 16px; border: 0; border-radius: 8px; background: none; color: inherit; font: inherit; font-size: 16px; cursor: pointer; outline-offset: 2px; }
-.hk-sort select option { background: var(--bg); color: var(--fg); }
-.hk-sort svg { position: absolute; right: 18px; pointer-events: none; }
+.hk-sort { display: flex; }
+.hk-sort .glide-select__trigger { height: 48px; padding: 0 16px; gap: 12px; border: 1px solid var(--border-strong, var(--border)); border-radius: 8px; background: transparent; font-size: 16px; font-weight: 400; }
+.hk-sort .glide-select__trigger:focus-visible { border-color: #2a8dff; }
+.hk-sort .glide-select__menu { border: 1px solid var(--border); box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+.hk-sort .glide-select__option { font-size: 15px; }
 .hk-count { margin: 28px 0 20px; font-size: 16px; font-weight: 600; }
 
 /* Cards */

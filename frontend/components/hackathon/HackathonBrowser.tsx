@@ -4,6 +4,7 @@ import Link from "next/link"
 import { useMemo, useState } from "react"
 import { useSearchParams } from "next/navigation"
 import { useNow } from "@/hooks/use-now"
+import GlideSelect from "@/components/ui/GlideSelect"
 import { CoverArt } from "@/components/hackathon/art"
 import {
   STATUS_LABEL,
@@ -142,14 +143,25 @@ export function HackathonBrowser({ items }: { items: Item[] }) {
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
             <input type="search" placeholder="Search" value={query} onChange={(e) => setQuery(e.target.value)} />
           </label>
-          <label className="hk-sort">
-            <span className="sr-only">Sort by</span>
-            <select value={sort} onChange={(e) => setSort(e.target.value as Sort)}>
-              <option value="newest">Newest first</option>
-              <option value="oldest">Oldest first</option>
-            </select>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
-          </label>
+          <div className="hk-sort">
+            <GlideSelect
+              ariaLabel="Sort by"
+              value={sort}
+              onChange={(v) => setSort(v as Sort)}
+              options={[
+                { value: "newest", label: "Newest first" },
+                { value: "oldest", label: "Oldest first" },
+              ]}
+              size="lg"
+              align="right"
+              radius={8}
+              menuWidth={190}
+              accentColor="#2a8dff"
+              surfaceColor="var(--bg)"
+              highlightColor="color-mix(in srgb, var(--fg) 9%, var(--bg))"
+              textColor="var(--fg)"
+            />
+          </div>
         </div>
 
         <p className="hk-count" aria-live="polite">
