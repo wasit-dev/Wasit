@@ -7,7 +7,7 @@ import "../hackathon/hackathon.css"
 
 export const metadata: Metadata = {
   title: "Community — Wasit",
-  description: "Workshops, meetups and community gatherings across the Wasit ecosystem.",
+  description: "Workshops, meetups and community events hosted by Wasit Labs.",
 }
 
 export default function CommunityPage() {
