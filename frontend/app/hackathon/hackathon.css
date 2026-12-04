@@ -158,10 +158,12 @@ html[data-lp-theme="light"] .hk-art:not(.hk-art--cover) {
 
 /* Social links under the community filters: logo and a line arrow that moves on hover. */
 .hk-follow p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
-.hk-follow ul { list-style: none; margin: 14px 0 0; padding: 0; display: flex; align-items: center; gap: 22px; }
+.hk-follow ul { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; }
+.hk-follow li + li::before { content: "·"; margin-right: 12px; color: var(--muted); }
+.hk-follow li { display: inline-flex; align-items: center; }
 .hk-follow li { margin: 0; }
-.hk-follow a { display: inline-flex; align-items: center; gap: 4px; color: var(--fg); text-decoration: none; }
+.hk-follow a { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 500; color: var(--fg); text-decoration: none; }
 .hk-follow a:hover, .hk-follow a:focus-visible { color: #2a8dff; }
-.hk-follow-arrow { color: var(--muted); transition: transform .25s cubic-bezier(0.22, 1, 0.36, 1), color .2s ease; }
+.hk-follow-arrow { width: 16px; height: 16px; margin-left: -2px; color: var(--muted); transition: transform .25s cubic-bezier(0.22, 1, 0.36, 1), color .2s ease; }
 .hk-follow a:hover .hk-follow-arrow, .hk-follow a:focus-visible .hk-follow-arrow { color: #2a8dff; transform: translate(3px, -3px); }
 @media (prefers-reduced-motion: reduce) { .hk-follow-arrow { transition: color .2s ease; } .hk-follow a:hover .hk-follow-arrow { transform: none; } }
