@@ -1,7 +1,7 @@
 /**
  * BranchedMenu from React Bits (https://reactbits.dev/micro/branched-menu), TS + CSS variant.
  * Changes: the hugeicons dependency and the demo items are removed (icons are plain nodes now),
- * and an optional `active` prop lets the page's scroll position drive the highlighted item.
+ * an optional `onItemHover` callback (so a row can play its animated icon), and an optional `active` prop lets the page's scroll position drive the highlighted item.
  */
 'use client';
 
@@ -28,6 +28,8 @@ export interface BranchedMenuProps {
   active?: string;
   onSelect?: (value: string, item: BranchedMenuChild | BranchedMenuItem) => void;
   onToggle?: (index: number, open: boolean) => void;
+  /** Pointer or keyboard focus entered (true) or left (false) a child row. */
+  onItemHover?: (value: string, on: boolean) => void;
   color?: string;
   accentColor?: string;
   lineColor?: string;
@@ -57,6 +59,7 @@ const BranchedMenu: React.FC<BranchedMenuProps> = ({
   active: activeProp,
   onSelect,
   onToggle,
+  onItemHover,
   color = '#f5f5f5',
   accentColor = '#f5f5f5',
   lineColor = '#3f3f46',
@@ -206,6 +209,10 @@ const BranchedMenu: React.FC<BranchedMenuProps> = ({
                         data-active={kid.value === active ? '' : undefined}
                         tabIndex={isOpen ? 0 : -1}
                         onClick={() => select(kid.value, kid)}
+                        onMouseEnter={() => onItemHover?.(kid.value, true)}
+                        onMouseLeave={() => onItemHover?.(kid.value, false)}
+                        onFocus={() => onItemHover?.(kid.value, true)}
+                        onBlur={() => onItemHover?.(kid.value, false)}
                       >
                         {kid.icon ? (
                           <span className="branched-menu__icon" aria-hidden="true">

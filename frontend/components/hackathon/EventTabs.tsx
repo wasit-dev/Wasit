@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { useRef, useState } from "react"
 import { useSearchParams } from "next/navigation"
+import { ExtLink } from "@/components/hackathon/ExtLink"
 import { OutlineMenu, type OutlineEntry } from "@/components/hackathon/OutlineMenu"
 import type { Faq, IdeaGroup, ResourceGroup, Track, Winner } from "@/lib/hackathon"
 
@@ -58,13 +59,6 @@ function Section({ id, title, children }: { id: string; title: string; children:
     </section>
   )
 }
-
-/** Line arrow that moves up and to the right when its link is hovered (.hk-res-arrow in hackathon.css). */
-const ArrowOut = () => (
-  <svg className="hk-res-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M7 17 17 7M8 7h9v9" />
-  </svg>
-)
 
 /** Titles of the Details sections: the boxes and the outline read the same list. */
 const DETAILS = {
@@ -269,7 +263,7 @@ export function EventTabs({ summary, steps, rules, tracks, winners, faq, ideas, 
                         {l.href.startsWith("/") ? (
                           <Link href={l.href}>{l.label}</Link>
                         ) : (
-                          <a href={l.href} target="_blank" rel="noreferrer noopener">{l.label}<ArrowOut /></a>
+                          <ExtLink href={l.href}>{l.label}</ExtLink>
                         )}{" "}
                         — {l.note}
                       </li>
