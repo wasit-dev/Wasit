@@ -109,3 +109,86 @@ export function CoverArt({ variant = 0 }: { variant?: number }) {
     </svg>
   )
 }
+
+/* ---- Community: a constellation of people connected by lines, drawn on orbits ---- */
+
+type N = { x: number; y: number; r: number; blur?: boolean; person?: boolean }
+type L = [number, number]
+
+function Net({ uid, nodes, links, hub, rings }: { uid: string; nodes: N[]; links: L[]; hub: Pt; rings: number[] }) {
+  return (
+    <>
+      {rings.map((r, i) => (
+        <circle key={r} cx={hub[0]} cy={hub[1]} r={r} fill="none" stroke={`url(#${uid}-rim)`} strokeWidth={i === 1 ? 1.6 : 1} opacity={0.5 - i * 0.07} strokeDasharray={i % 2 ? "2 7" : undefined} />
+      ))}
+      {links.map(([a, b]) => (
+        <line key={`${a}-${b}`} x1={nodes[a].x} y1={nodes[a].y} x2={nodes[b].x} y2={nodes[b].y} className="hk-edge-soft" />
+      ))}
+      {nodes.map((n, i) => (
+        <g key={i} filter={n.blur ? `url(#${uid}-blur)` : undefined} opacity={n.blur ? 0.6 : 1}>
+          <circle cx={n.x} cy={n.y} r={n.r * 1.9} fill={`url(#${uid}-glow)`} />
+          <circle cx={n.x} cy={n.y} r={n.r} className="hk-f-right" />
+          <path d={`M ${n.x - n.r} ${n.y} A ${n.r} ${n.r} 0 0 1 ${n.x + n.r} ${n.y} Z`} transform={`rotate(-35 ${n.x} ${n.y})`} className="hk-f-top" />
+          <circle cx={n.x} cy={n.y} r={n.r} fill="none" className="hk-edge" />
+          {n.person ? (
+            <g fill="none" className="hk-edge" strokeWidth="1.8" strokeLinecap="round">
+              <circle cx={n.x} cy={n.y - n.r * 0.2} r={n.r * 0.24} />
+              <path d={`M ${n.x - n.r * 0.5} ${n.y + n.r * 0.55} q ${n.r * 0.5} ${-n.r * 0.85} ${n.r} 0`} />
+            </g>
+          ) : (
+            <circle cx={n.x} cy={n.y} r={n.r * 0.4} className="hk-f-top hk-f-in" />
+          )}
+        </g>
+      ))}
+    </>
+  )
+}
+
+/** The wide header picture of /community. The subject sits on the right; the left stays clear for text. */
+export function CommunityHeroArt() {
+  const uid = "hk-comm"
+  const hub: Pt = [1230, 214]
+  const nodes: N[] = [
+    { x: 1230, y: 214, r: 34, person: true },
+    { x: 1078, y: 128, r: 20, person: true },
+    { x: 1372, y: 96, r: 22, person: true },
+    { x: 1352, y: 318, r: 19, person: true },
+    { x: 1096, y: 312, r: 16 },
+    { x: 960, y: 232, r: 11, blur: true },
+    { x: 1418, y: 214, r: 10 },
+    { x: 1190, y: 70, r: 10 },
+  ]
+  const links: L[] = [[0, 1], [0, 2], [0, 3], [0, 4], [1, 7], [2, 6], [3, 6], [4, 5], [1, 5], [7, 2]]
+  return (
+    <svg className="hk-art hk-hero-art" viewBox="0 0 1440 420" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
+      <Defs uid={uid} />
+      <ellipse cx={hub[0]} cy={hub[1]} rx="440" ry="250" fill={`url(#${uid}-glow)`} />
+      <Net uid={uid} nodes={nodes} links={links} hub={hub} rings={[110, 190, 280, 380]} />
+    </svg>
+  )
+}
+
+/** A card cover for a community event: a smaller network on a fixed dark ground. */
+export function CommunityCover({ variant = 0 }: { variant?: number }) {
+  const uid = `hk-comm-cover-${variant}`
+  const dx = [0, 30, -24][variant % 3]
+  const hub: Pt = [250 + dx, 140]
+  const nodes: N[] = [
+    { x: 250 + dx, y: 140, r: 26, person: true },
+    { x: 130 + dx, y: 80, r: 15, person: true },
+    { x: 366 + dx, y: 66, r: 16, person: true },
+    { x: 350 + dx, y: 210, r: 14, person: true },
+    { x: 150 + dx, y: 214, r: 12 },
+    { x: 60 + dx, y: 150, r: 8, blur: true },
+    { x: 420 + dx, y: 140, r: 8 },
+  ]
+  const links: L[] = [[0, 1], [0, 2], [0, 3], [0, 4], [1, 5], [2, 6], [3, 6], [4, 5]]
+  return (
+    <svg className="hk-art hk-art--cover hk-cover-art" viewBox="0 0 480 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <Defs uid={uid} />
+      <rect width="480" height="280" fill="#02050b" />
+      <ellipse cx={hub[0]} cy={hub[1]} rx="250" ry="150" fill={`url(#${uid}-glow)`} />
+      <Net uid={uid} nodes={nodes} links={links} hub={hub} rings={[80, 140, 210]} />
+    </svg>
+  )
+}

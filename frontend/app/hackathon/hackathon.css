@@ -153,3 +153,7 @@ html[data-lp-theme="light"] .hk-art:not(.hk-art--cover) {
 .hk-faq dt { font-weight: 600; }
 .hk-faq dd { margin: 6px 0 0; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { .hk-tab::after { transition: none; } }
+
+.hk-follow { margin: 56px 0 0; font-size: 16px; color: var(--muted); }
+.hk-follow a { color: #2a8dff; }
+.hk-hero-sub { max-width: 52ch; }

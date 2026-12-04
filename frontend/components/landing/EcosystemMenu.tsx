@@ -17,8 +17,8 @@ const ITEMS = [
   {
     label: "Community",
     text: "Connect with builders and contributors across the ecosystem.",
-    href: X_URL,
-    external: true,
+    href: "/community",
+    external: false,
   },
 ] as const
 

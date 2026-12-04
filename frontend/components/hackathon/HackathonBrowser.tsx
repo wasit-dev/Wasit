@@ -4,6 +4,7 @@ import Link from "next/link"
 import { useMemo, useState } from "react"
 import { useSearchParams } from "next/navigation"
 import { useNow } from "@/hooks/use-now"
+import { Check, Group } from "@/components/hackathon/filters"
 import GlideSelect from "@/components/ui/GlideSelect"
 import { CoverArt } from "@/components/hackathon/art"
 import {
@@ -30,34 +31,6 @@ function parseStatuses(value: string | null): HackathonStatus[] {
 function startKey(h: Hackathon): number {
   const t = h.starts ? Date.parse(h.starts) : NaN
   return Number.isNaN(t) ? Number.MAX_SAFE_INTEGER : t
-}
-
-function Group({ title, children }: { title: string; children: React.ReactNode }) {
-  const [open, setOpen] = useState(true)
-  return (
-    <div className="hk-group">
-      <button type="button" className="hk-group-head" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
-        <span>{title}</span>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className={open ? "is-open" : ""}>
-          <path d="m18 15-6-6-6 6" />
-        </svg>
-      </button>
-      {open && <div className="hk-group-body">{children}</div>}
-    </div>
-  )
-}
-
-function Check({ label, count, checked, onChange }: { label: string; count: number; checked: boolean; onChange: () => void }) {
-  return (
-    <label className="hk-check">
-      <input type="checkbox" checked={checked} onChange={onChange} />
-      <span className="hk-box" aria-hidden="true">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="m5 12 5 5L20 7" /></svg>
-      </span>
-      <span className="hk-check-label">{label}</span>
-      <em>({count})</em>
-    </label>
-  )
 }
 
 /**
