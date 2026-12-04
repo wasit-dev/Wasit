@@ -1,218 +1,249 @@
 /**
- * Header illustrations for Hackathon and Community: a loose set of separate icons, each one object a visitor
- * knows at a glance (a trophy, a laptop, a rocket; a crowd, a chat, a megaphone). One line weight, white faces,
- * a soft blue and one blue accent. Every icon is drawn in a 100 x 100 box and placed with Icon(). No frame;
- * the set fades into the page at the bottom. Colours are CSS variables (.hk-ill in app/hackathon/hackathon.css).
+ * Header illustrations for Hackathon and Community: one detailed 3D scene each, drawn in isometric projection
+ * with rounded edges, soft shading, a black contact shadow, glowing screens and cables. The objects come from
+ * each page (a scoreboard monitor, a submission station and a trophy; a chat monitor, a badge printer and a
+ * microphone). Everything is placed in 3D units and projected by P(); text and shapes on a face are drawn in
+ * the face's own flat coordinates through a matrix. No frame or floor; the drawing fades into the page.
+ * Colours are CSS variables (.hk-ill in app/hackathon/hackathon.css) for both themes.
  */
-function Icon({ x, y, s = 1, r = 0, children }: { x: number; y: number; s?: number; r?: number; children: React.ReactNode }) {
+const OX = 300
+const OY = 150
+const C = 0.866
+
+/** 3D to screen: x runs right-down, y runs left-down, z runs up. */
+const P = (x: number, y: number, z = 0): [number, number] => [OX + (x - y) * C, OY + (x + y) * 0.5 - z]
+const at = ([a, b]: [number, number]) => `${a.toFixed(1)} ${b.toFixed(1)}`
+
+/** A polygon with softly rounded corners, as a path. */
+function round(points: [number, number][], r = 3.2): string {
+  const n = points.length
+  let d = ""
+  for (let i = 0; i < n; i++) {
+    const p0 = points[(i + n - 1) % n]
+    const p1 = points[i]
+    const p2 = points[(i + 1) % n]
+    const l1 = Math.hypot(p0[0] - p1[0], p0[1] - p1[1])
+    const l2 = Math.hypot(p2[0] - p1[0], p2[1] - p1[1])
+    const a1 = Math.min(r, l1 / 2) / l1
+    const a2 = Math.min(r, l2 / 2) / l2
+    const s: [number, number] = [p1[0] + (p0[0] - p1[0]) * a1, p1[1] + (p0[1] - p1[1]) * a1]
+    const e: [number, number] = [p1[0] + (p2[0] - p1[0]) * a2, p1[1] + (p2[1] - p1[1]) * a2]
+    d += `${i === 0 ? "M" : "L"}${at(s)} Q${at(p1)} ${at(e)} `
+  }
+  return d + "Z"
+}
+
+/** Flat coordinates on the top of a box (u along x, v along y), the left face (y plane, reads towards +x) and the right face (x plane, reads towards -y; pass its depth d). */
+const onTop = (x: number, y: number, z: number) => `matrix(${C} 0.5 ${-C} 0.5 ${at(P(x, y, z))})`
+const onLeft = (x: number, y: number, z: number) => `matrix(${C} 0.5 0 1 ${at(P(x, y, z))})`
+const onRight = (xr: number, y: number, d: number, z: number) => `matrix(${C} -0.5 0 1 ${at(P(xr, y + d, z))})`
+
+type B = { x: number; y: number; z?: number; w: number; d: number; h: number; top?: string; left?: string; right?: string; shadow?: boolean; r?: number }
+
+/** A rounded box: a contact shadow, the face towards the left (y max), the face towards the right (x max) and the top. */
+function Box({ x, y, z = 0, w, d, h, top = "il-top", left = "il-left", right = "il-right", shadow = false, r = 3.2 }: B) {
+  const H = z + h
+  const pl: [number, number][] = [P(x, y + d, z), P(x + w, y + d, z), P(x + w, y + d, H), P(x, y + d, H)]
+  const pr: [number, number][] = [P(x + w, y, z), P(x + w, y + d, z), P(x + w, y + d, H), P(x + w, y, H)]
+  const pt: [number, number][] = [P(x, y, H), P(x + w, y, H), P(x + w, y + d, H), P(x, y + d, H)]
+  const ps: [number, number][] = [P(x + 4, y + 6, 0), P(x + w + 9, y + 6, 0), P(x + w + 9, y + d + 4, 0), P(x + 4, y + d + 6, 0)]
   return (
-    <g transform={`translate(${x} ${y}) scale(${s})`}>
-      <ellipse cx="50" cy="97" rx="34" ry="4.5" className="ic-sh" />
-      <g transform={`rotate(${r} 50 50)`}>{children}</g>
-    </g>
-  )
-}
-
-function Dot({ x, y, r = 4 }: { x: number; y: number; r?: number }) {
-  return <circle cx={x} cy={y} r={r} className="ic-b" />
-}
-
-function Spark({ x, y, s = 7 }: { x: number; y: number; s?: number }) {
-  return <path d={`M${x} ${y - s}V${y + s}M${x - s} ${y}H${x + s}`} className="ic-o" />
-}
-
-function Trophy() {
-  return (
-    <>
-      <path d="M26 20 H14 Q8 20 8 29 Q8 44 28 48 M74 20 H86 Q92 20 92 29 Q92 44 72 48" className="ic-o ic-nofill" />
-      <rect x="44" y="62" width="12" height="18" className="ic-s" />
-      <rect x="34" y="76" width="32" height="8" rx="2" className="ic-s" />
-      <rect x="26" y="84" width="48" height="9" rx="2.5" className="ic-g" />
-      <path d="M24 12 H76 V34 Q76 62 50 67 Q24 62 24 34 Z" className="ic-b" />
-      <rect x="21" y="7" width="58" height="9" rx="4.5" className="ic-w" />
-      <path d="M33 22 V34 Q33 48 43 55" className="ic-o ic-hl" />
-      <path d="M50 27 L54.5 36 L64 37.2 L57 43.8 L58.8 53 L50 48.5 L41.2 53 L43 43.8 L36 37.2 L45.5 36 Z" className="ic-w" />
-    </>
-  )
-}
-
-function Laptop() {
-  return (
-    <>
-      <rect x="14" y="14" width="72" height="50" rx="6" className="ic-w" />
-      <rect x="20" y="20" width="60" height="38" rx="3" className="ic-k" />
-      <path d="M41 31 L32 39 L41 47 M59 31 L68 39 L59 47 M54 29 L46 49" className="ic-code" />
-      <path d="M6 66 H94 L89 77 Q88 80 85 80 H15 Q12 80 11 77 Z" className="ic-g" />
-      <rect x="40" y="66" width="20" height="4" rx="2" className="ic-w" />
-    </>
-  )
-}
-
-function Rocket() {
-  return (
-    <>
-      <path d="M34 52 L16 72 V86 L36 74 Z M66 52 L84 72 V86 L64 74 Z" className="ic-b" />
-      <path d="M50 4 C70 18 74 46 67 68 H33 C26 46 30 18 50 4 Z" className="ic-w" />
-      <path d="M50 4 C60 11 66 20 68 30 H32 C34 20 40 11 50 4 Z" className="ic-b" />
-      <circle cx="50" cy="44" r="9" className="ic-s" />
-      <rect x="38" y="68" width="24" height="7" rx="2.5" className="ic-g" />
-      <path d="M41 76 Q50 98 59 76 Z" className="ic-s" />
-    </>
-  )
-}
-
-function Hourglass() {
-  return (
-    <>
-      <path d="M28 14 H72 Q72 44 55 50 Q72 56 72 86 H28 Q28 56 45 50 Q28 44 28 14 Z" className="ic-w" />
-      <path d="M35 20 H65 Q62 35 51 41 Q38 35 35 20 Z" className="ic-b" />
-      <path d="M33 84 H67 Q65 70 50 64 Q35 70 33 84 Z" className="ic-b" />
-      <path d="M50 45 V64" className="ic-o" />
-      <rect x="20" y="6" width="60" height="9" rx="4" className="ic-s" />
-      <rect x="20" y="85" width="60" height="9" rx="4" className="ic-s" />
-    </>
-  )
-}
-
-function Coin() {
-  return (
-    <>
-      <circle cx="58" cy="56" r="38" className="ic-s" />
-      <circle cx="48" cy="48" r="38" className="ic-b" />
-      <circle cx="48" cy="48" r="29" className="ic-w" />
-      <path d="M34 50 L44 60 L63 36" className="ic-check" />
-    </>
-  )
-}
-
-function Medal() {
-  return (
-    <>
-      <path d="M28 4 H46 L58 36 H40 Z" className="ic-b" />
-      <path d="M72 4 H54 L42 36 H60 Z" className="ic-s" />
-      <circle cx="50" cy="64" r="29" className="ic-w" />
-      <circle cx="50" cy="64" r="21" className="ic-b" />
-      <path d="M45 56 L52 52 V76" className="ic-num" />
-    </>
-  )
-}
-
-function Crowd() {
-  return (
-    <>
-      <circle cx="22" cy="48" r="9" className="ic-s" />
-      <path d="M4 90 Q4 66 22 66 Q36 66 40 78 V90 Z" className="ic-s" />
-      <circle cx="78" cy="48" r="9" className="ic-s" />
-      <path d="M96 90 Q96 66 78 66 Q64 66 60 78 V90 Z" className="ic-s" />
-      <circle cx="50" cy="36" r="14" className="ic-b" />
-      <path d="M24 92 Q24 58 50 58 Q76 58 76 92 Z" className="ic-b" />
-    </>
-  )
-}
-
-function Chat() {
-  return (
-    <>
-      <path d="M20 8 H62 A12 12 0 0 1 74 20 V42 A12 12 0 0 1 62 54 H34 L18 68 V54 H20 A12 12 0 0 1 8 42 V20 A12 12 0 0 1 20 8 Z" className="ic-w" />
-      <Dot x={26} y={31} r={3.4} />
-      <Dot x={40} y={31} r={3.4} />
-      <Dot x={54} y={31} r={3.4} />
-      <path d="M44 48 H82 A10 10 0 0 1 92 58 V74 A10 10 0 0 1 82 84 H80 V96 L66 84 H44 A10 10 0 0 1 34 74 V58 A10 10 0 0 1 44 48 Z" className="ic-b" transform="translate(0 -4)" />
-      <path d="M46 62 H80 M46 72 H68" className="ic-white-line" />
-    </>
-  )
-}
-
-function Megaphone() {
-  return (
-    <>
-      <path d="M26 56 L32 82 H45 L41 62" className="ic-s" />
-      <path d="M22 30 L66 10 V74 L22 54 Z" className="ic-b" />
-      <rect x="8" y="30" width="18" height="24" rx="5" className="ic-w" />
-      <rect x="62" y="6" width="9" height="72" rx="4.5" className="ic-w" />
-      <path d="M80 28 Q91 42 80 56 M87 18 Q104 42 87 66" className="ic-o ic-nofill" />
-    </>
-  )
-}
-
-function Calendar() {
-  return (
-    <>
-      <rect x="10" y="16" width="80" height="76" rx="9" className="ic-w" />
-      <path d="M10 25 A9 9 0 0 1 19 16 H81 A9 9 0 0 1 90 25 V38 H10 Z" className="ic-b" />
-      <rect x="27" y="7" width="7" height="16" rx="3.5" className="ic-w" />
-      <rect x="66" y="7" width="7" height="16" rx="3.5" className="ic-w" />
-      {[0, 1, 2].flatMap((r) =>
-        [0, 1, 2].map((c) => (
-          <rect key={`${r}${c}`} x={21 + c * 22} y={47 + r * 15} width="14" height="9" rx="2.5" className={r === 1 && c === 1 ? "ic-b" : "ic-s"} />
-        )),
-      )}
-    </>
-  )
-}
-
-function Plane() {
-  return (
-    <>
-      <path d="M4 46 L96 8 L62 90 L47 63 Z" className="ic-w" />
-      <path d="M47 63 L96 8 L36 53 Z" className="ic-b" />
-      <path d="M47 63 L50 84 L60 71" className="ic-s" />
-    </>
-  )
-}
-
-function Network() {
-  const person = (cx: number, cy: number, r: number, cls: string) => (
     <g>
-      <circle cx={cx} cy={cy} r={r} className={cls} />
-      <circle cx={cx} cy={cy - r * 0.2} r={r * 0.28} className="ic-o ic-person" />
-      <path d={`M${cx - r * 0.5} ${cy + r * 0.62} Q${cx - r * 0.5} ${cy + r * 0.2} ${cx} ${cy + r * 0.2} Q${cx + r * 0.5} ${cy + r * 0.2} ${cx + r * 0.5} ${cy + r * 0.62}`} className="ic-o ic-person" />
+      {shadow && <path d={round(ps, 2)} className="il-shadow" />}
+      <path d={round(pl, r)} className={left} />
+      <path d={round(pr, r)} className={right} />
+      <path d={round(pt, r)} className={top} />
     </g>
-  )
-  return (
-    <>
-      <path d="M26 74 L50 36 L76 70 M26 74 H76" className="ic-o ic-nofill" />
-      {person(50, 34, 22, "ic-b")}
-      {person(24, 74, 15, "ic-w")}
-      {person(78, 72, 15, "ic-s")}
-    </>
   )
 }
 
-/** Hackathon: a trophy, a laptop with code, a rocket, an hourglass, a paid coin and a medal. */
-export function HackathonIllustration() {
+function Defs() {
+  const grad = (id: string, a: string, b: string) => (
+    <linearGradient id={id} x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stopColor={a} />
+      <stop offset="1" stopColor={b} />
+    </linearGradient>
+  )
   return (
-    <svg className="hk-ill" viewBox="0 0 640 420" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false">
-      <Icon x={236} y={52} s={2.05}><Trophy /></Icon>
-      <Icon x={36} y={168} s={1.6}><Laptop /></Icon>
-      <Icon x={470} y={26} s={1.5} r={18}><Rocket /></Icon>
-      <Icon x={468} y={214} s={1.25}><Hourglass /></Icon>
-      <Icon x={52} y={22} s={1.05}><Coin /></Icon>
-      <Icon x={352} y={262} s={1.2}><Medal /></Icon>
-      <Spark x={214} y={34} />
-      <Spark x={600} y={176} s={6} />
-      <Spark x={196} y={352} s={6} />
-      <Dot x={444} y={186} />
-      <Dot x={166} y={150} r={3} />
+    <defs>
+      {grad("il-g-acc", "var(--il-acc-hi)", "var(--il-acc-lo)")}
+      {grad("il-g-grey", "var(--il-cyl-hi)", "var(--il-cyl-lo)")}
+      <radialGradient id="il-g-ball" cx="35%" cy="30%" r="75%">
+        <stop offset="0" stopColor="var(--il-acc-hi)" />
+        <stop offset="1" stopColor="var(--il-acc-lo)" />
+      </radialGradient>
+    </defs>
+  )
+}
+
+/** A cylinder seen from above: the top ellipse sits at (cx, cy). */
+function Cyl({ cx, cy, rx, h, g = "il-g-grey", ry }: { cx: number; cy: number; rx: number; h: number; g?: string; ry?: number }) {
+  const e = ry ?? rx * 0.4
+  return (
+    <g>
+      <path d={`M${cx - rx} ${cy} v${h} a${rx} ${e} 0 0 0 ${2 * rx} 0 v${-h} Z`} fill={`url(#${g})`} className="il-line" />
+      <ellipse cx={cx} cy={cy} rx={rx} ry={e} className="il-top" />
+    </g>
+  )
+}
+
+function Cable({ from, c1, c2, to, cls = "il-cable" }: { from: [number, number]; c1: [number, number]; c2: [number, number]; to: [number, number]; cls?: string }) {
+  return <path d={`M${at(from)} C ${at(c1)}, ${at(c2)}, ${at(to)}`} className={cls} />
+}
+
+/** A retro monitor: a deep body, a bezel and a glowing screen. The screen shows `children`, in the screen's flat 60 x 40 box. */
+function Monitor({ children }: { children: React.ReactNode }) {
+  return (
+    <g>
+      <Box x={32} y={-16} z={10} w={52} d={34} h={54} r={5} shadow />
+      <Box x={8} y={8} w={92} d={66} h={78} r={7} shadow />
+      <g transform={onRight(100, 8, 66, 78)}>
+        {[26, 33, 40, 47].map((v) => (
+          <line key={v} x1="10" y1={v} x2="38" y2={v} className="il-vent" />
+        ))}
+      </g>
+      <g transform={onLeft(8, 74, 78)}>
+        <rect x="6" y="6" width="80" height="54" rx="8" className="il-bezel" />
+        <rect x="11" y="11" width="70" height="44" rx="5" className="il-screen" />
+        <g transform="translate(16 15)">{children}</g>
+        <path d="M6 64 H86" className="il-seam" />
+        <rect x="8" y="68" width="46" height="3" rx="1.5" className="il-slot" />
+        <rect x="8" y="73" width="9" height="3" rx="1.5" className="il-led" />
+      </g>
+    </g>
+  )
+}
+
+/** A low station with a slot on top and a card standing in it. `card` is drawn on the card's face. */
+function Station({ x, y, children }: { x: number; y: number; children: React.ReactNode }) {
+  return (
+    <g>
+      <Box x={x} y={y} w={80} d={72} h={22} r={5} shadow />
+      <g transform={onTop(x, y, 22)}>
+        <rect x="8" y="8" width="64" height="56" rx="8" className="il-inset" />
+      </g>
+      <g transform={onLeft(x, y + 72, 22)}>
+        <rect x="10" y="9" width="46" height="3.4" rx="1.7" className="il-slot" />
+        <rect x="10" y="14" width="30" height="2.4" rx="1.2" className="il-led-bar" />
+        <rect x="46" y="14" width="22" height="8" rx="2.5" className="il-port" />
+      </g>
+      {children}
+    </g>
+  )
+}
+
+/** A 3D trophy: a stepped base, a stem, a cup with two handles and a star. (cx, cy) is the middle of the foot. */
+function Trophy({ cx, cy }: { cx: number; cy: number }) {
+  const cupTop = cy - 92
+  return (
+    <g>
+      <ellipse cx={cx + 8} cy={cy + 5} rx="34" ry="12" className="il-shadow" />
+      <Cyl cx={cx} cy={cy - 8} rx={26} h={9} />
+      <Cyl cx={cx} cy={cy - 17} rx={17} h={8} />
+      <Cyl cx={cx} cy={cy - 52} rx={5.5} h={36} />
+      <path d={`M${cx - 26} ${cupTop + 8} C${cx - 52} ${cupTop + 4} ${cx - 50} ${cupTop + 38} ${cx - 22} ${cupTop + 42} M${cx + 26} ${cupTop + 8} C${cx + 52} ${cupTop + 4} ${cx + 50} ${cupTop + 38} ${cx + 22} ${cupTop + 42}`} className="il-handle-o" />
+      <path d={`M${cx - 26} ${cupTop + 8} C${cx - 52} ${cupTop + 4} ${cx - 50} ${cupTop + 38} ${cx - 22} ${cupTop + 42} M${cx + 26} ${cupTop + 8} C${cx + 52} ${cupTop + 4} ${cx + 50} ${cupTop + 38} ${cx + 22} ${cupTop + 42}`} className="il-handle-i" />
+      <path d={`M${cx - 28} ${cupTop} C${cx - 28} ${cupTop + 40} ${cx - 10} ${cupTop + 54} ${cx} ${cupTop + 56} C${cx + 10} ${cupTop + 54} ${cx + 28} ${cupTop + 40} ${cx + 28} ${cupTop} Z`} fill="url(#il-g-acc)" className="il-line" />
+      <ellipse cx={cx} cy={cupTop} rx="28" ry="10.5" className="il-well" />
+      <ellipse cx={cx} cy={cupTop + 1} rx="22" ry="7.5" className="il-well-in" />
+      <path d={`M${cx} ${cupTop + 16} l5 10 l11 1.4 l-8 7.6 l2 11 l-10 -5.4 l-10 5.4 l2 -11 l-8 -7.6 l11 -1.4 Z`} className="il-star" transform={`translate(0 -2) scale(1)`} />
+    </g>
+  )
+}
+
+/** A 3D microphone on a stand. (cx, cy) is the middle of the foot. */
+function Mic({ cx, cy }: { cx: number; cy: number }) {
+  return (
+    <g>
+      <ellipse cx={cx + 6} cy={cy + 4} rx="28" ry="10" className="il-shadow" />
+      <Cyl cx={cx} cy={cy - 6} rx={22} h={7} />
+      <Cyl cx={cx} cy={cy - 66} rx={3.2} h={60} />
+      <path d={`M${cx - 12} ${cy - 84} v-14 a12 12 0 0 1 24 0 v14 a12 12 0 0 1 -24 0 Z`} className="il-cradle" />
+      <circle cx={cx} cy={cy - 92} r="12" fill="url(#il-g-ball)" className="il-line" />
+      <path d={`M${cx - 10} ${cy - 96} q10 5 20 0 M${cx - 11} ${cy - 90} q11 6 22 0`} className="il-hair" />
+    </g>
+  )
+}
+
+/** Hackathon: a scoreboard monitor, a submission station with a project card in it, a keyboard and a trophy. */
+export function HackathonIllustration() {
+  const bars = [4, 7, 5, 9, 12, 8, 14, 10, 6, 11, 16, 9]
+  const SX = 128
+  const SY = 64
+  return (
+    <svg className="hk-ill" viewBox="150 40 330 350" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false">
+      <Defs />
+      <Cable from={P(100, 44, 12)} c1={[P(100, 44, 12)[0] + 70, P(100, 44, 12)[1] + 60]} c2={[P(146, 180, 4)[0] - 90, P(146, 180, 4)[1] - 20]} to={P(146, 180, 4)} />
+      <Monitor>
+        <text x="2" y="9" className="il-mono">VERIFIED</text>
+        <rect x="52" y="2" width="7" height="2.4" rx="1.2" className="il-pixel" />
+        {bars.map((h, i) => (
+          <rect key={i} x={2 + i * 4.7} y={38 - h * 1.5} width="3.8" height={h * 1.5} rx="0.6" className="il-pixel" />
+        ))}
+        <path d="M2 38.6 H58" className="il-pixel-line" />
+      </Monitor>
+      <Station x={SX} y={SY}>
+        <Box x={SX + 24} y={SY + 22} z={22} w={36} d={3} h={74} left="il-card-dark-l" right="il-card-dark-r" top="il-card-dark-t" r={2.4} />
+        <g transform={onLeft(SX + 24, SY + 25, 96)}>
+          <rect x="4" y="6" width="22" height="6" rx="2" className="il-stripe" />
+        </g>
+        <Box x={SX + 22} y={SY + 28} z={22} w={36} d={3} h={60} left="il-card-acc-l" right="il-card-acc-r" top="il-card-acc-t" r={2.4} />
+        <Box x={SX + 18} y={SY + 34} z={22} w={44} d={10} h={48} left="il-sleeve-l" right="il-sleeve-r" top="il-sleeve-t" r={3} />
+        <g transform={onLeft(SX + 18, SY + 44, 70)}>
+          <rect x="6" y="6" width="32" height="34" rx="6" className="il-label" />
+          <path d="M17 18 L11 23 L17 28 M27 18 L33 23 L27 28 M24 16 L20 30" className="il-code" />
+          <circle cx="31" cy="35" r="3" className="il-led" />
+        </g>
+      </Station>
+      <Cable from={P(SX + 10, SY + 72, 8)} c1={[P(SX + 10, SY + 72, 8)[0] - 26, P(SX + 10, SY + 72, 8)[1] + 46]} c2={[P(158, 168, 4)[0] - 18, P(158, 168, 4)[1] - 26]} to={P(158, 168, 4)} cls="il-cable-acc" />
+      <Cable from={P(SX + 20, SY + 72, 8)} c1={[P(SX + 20, SY + 72, 8)[0] + 4, P(SX + 20, SY + 72, 8)[1] + 62]} c2={[P(176, 168, 4)[0] - 40, P(176, 168, 4)[1] + 4]} to={P(176, 168, 4)} />
+      <Box x={140} y={162} w={96} d={34} h={4} r={3} shadow />
+      <g transform={onTop(140, 162, 4)}>
+        {[0, 1].flatMap((j) =>
+          Array.from({ length: 9 }, (_, i) => (
+            <rect key={`${j}${i}`} x={5 + i * 9.6} y={5 + j * 9.4} width="8" height="7" rx="1.6" className={j === 0 && i === 8 ? "il-key-acc" : "il-key"} />
+          )),
+        )}
+        <rect x="14" y="24" width="52" height="7" rx="2" className="il-key" />
+        <rect x="70" y="24" width="20" height="7" rx="2" className="il-key-acc" />
+      </g>
+      <Trophy cx={P(24, 140)[0]} cy={P(24, 140)[1]} />
     </svg>
   )
 }
 
-/** Community: a crowd, a chat, a megaphone, an event calendar, a paper plane and a network of members. */
+/** Community: a chat monitor, a badge printer with a name badge, a phone and a microphone. */
 export function CommunityIllustration() {
+  const SX = 128
+  const SY = 64
   return (
-    <svg className="hk-ill" viewBox="0 0 640 420" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false">
-      <Icon x={232} y={74} s={2}><Crowd /></Icon>
-      <Icon x={34} y={50} s={1.5}><Chat /></Icon>
-      <Icon x={468} y={34} s={1.55} r={-8}><Megaphone /></Icon>
-      <Icon x={462} y={216} s={1.3}><Calendar /></Icon>
-      <Icon x={52} y={238} s={1.3} r={-8}><Plane /></Icon>
-      <Icon x={350} y={266} s={1.2}><Network /></Icon>
-      <Spark x={206} y={44} />
-      <Spark x={604} y={186} s={6} />
-      <Spark x={196} y={366} s={6} />
-      <Dot x={440} y={190} />
-      <Dot x={170} y={196} r={3} />
+    <svg className="hk-ill" viewBox="150 40 330 350" preserveAspectRatio="xMaxYMax meet" aria-hidden="true" focusable="false">
+      <Defs />
+      <Cable from={P(100, 44, 12)} c1={[P(100, 44, 12)[0] + 70, P(100, 44, 12)[1] + 60]} c2={[P(150, 182, 4)[0] - 90, P(150, 182, 4)[1] - 20]} to={P(150, 182, 4)} />
+      <Monitor>
+        <text x="2" y="9" className="il-mono">WASIT LABS</text>
+        <path d="M2 14 h30 a3 3 0 0 1 3 3 v6 a3 3 0 0 1 -3 3 h-19 l-4 4 v-4 h-7 a3 3 0 0 1 -3 -3 v-6 a3 3 0 0 1 3 -3 Z" className="il-pixel" />
+        <path d="M26 26 h28 a3 3 0 0 1 3 3 v5 a3 3 0 0 1 -3 3 h-4 v4 l-5 -4 h-19 a3 3 0 0 1 -3 -3 v-5 a3 3 0 0 1 3 -3 Z" className="il-pixel-out" />
+        <circle cx="54" cy="5" r="2.2" className="il-pixel" />
+      </Monitor>
+      <Station x={SX} y={SY}>
+        <Box x={SX + 22} y={SY + 22} z={22} w={40} d={3} h={78} left="il-card-dark-l" right="il-card-dark-r" top="il-card-dark-t" r={2.4} />
+        <Box x={SX + 18} y={SY + 32} z={22} w={48} d={4} h={62} left="il-badge-l" right="il-badge-r" top="il-badge-t" r={3} />
+        <g transform={onLeft(SX + 18, SY + 36, 84)}>
+          <rect x="0" y="0" width="48" height="13" rx="3" className="il-badge-head" />
+          <text x="24" y="9.5" textAnchor="middle" className="il-hello">HELLO</text>
+          <circle cx="24" cy="29" r="9" className="il-acc-fill" />
+          <path d="M12 58 Q12 40 24 40 Q36 40 36 58 Z" className="il-acc-fill" />
+        </g>
+      </Station>
+      <Cable from={P(SX + 10, SY + 72, 8)} c1={[P(SX + 10, SY + 72, 8)[0] - 26, P(SX + 10, SY + 72, 8)[1] + 46]} c2={[P(158, 168, 4)[0] - 18, P(158, 168, 4)[1] - 26]} to={P(158, 168, 4)} cls="il-cable-acc" />
+      <Box x={140} y={160} w={62} d={44} h={4} r={6} shadow />
+      <g transform={onTop(140, 160, 4)}>
+        <rect x="4" y="4" width="54" height="36" rx="6" className="il-screen" />
+        <path d="M13 13 h22 a4 4 0 0 1 4 4 v7 a4 4 0 0 1 -4 4 h-10 l-5 5 v-5 h-7 a4 4 0 0 1 -4 -4 v-7 a4 4 0 0 1 4 -4 Z" className="il-pixel" />
+        <circle cx="47" cy="12" r="3.2" className="il-pixel" />
+      </g>
+      <Mic cx={P(24, 140)[0]} cy={P(24, 140)[1]} />
     </svg>
   )
 }

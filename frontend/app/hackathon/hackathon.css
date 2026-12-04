@@ -186,22 +186,57 @@ html[data-lp-theme="light"] .hk-art:not(.hk-art--cover) {
 
 .hk-hero-cta { margin: 24px 0 0; }
 
-/* Header illustrations (components/hackathon/illustration.tsx): a loose set of separate icons, no frame; they fade into the page below. */
-.hk-ill { --ic-ink: #101418; --ic-w: #ffffff; --ic-s: #d3e5fc; --ic-g: #e3e6eb; --ic-b: #2a8dff; --ic-k: #0f1317; --ic-sh: rgba(16, 20, 24, 0.09); }
-html:not([data-lp-theme="light"]) .hk-ill { --ic-ink: #dbe9ff; --ic-w: #1b2a40; --ic-s: #274269; --ic-g: #15202e; --ic-k: #04070b; --ic-sh: rgba(0, 0, 0, 0.5); }
+/* Header illustrations (components/hackathon/illustration.tsx): one detailed 3D scene per page, no frame or floor; they fade into the page below. */
+.hk-ill { --il-ink: #0c0d10; --il-top: #ffffff; --il-l: #e8eaee; --il-r: #b9bec7; --il-acc: #2a8dff; --il-acc-hi: #6bb3ff; --il-acc-lo: #1c6ad0; --il-cyl-hi: #f4f5f8; --il-cyl-lo: #aab0ba; --il-screen: #05070a; --il-bezel: #c0c5cd; --il-shadow: rgba(10, 12, 16, 0.92); --il-dark-t: #565b63; --il-dark-l: #2b2e33; --il-dark-r: #1b1d21; --il-stripe: #8a9099; --il-glow: #3b9bff; }
+html:not([data-lp-theme="light"]) .hk-ill { --il-ink: #cfe0ff; --il-top: #223148; --il-l: #182437; --il-r: #0f1826; --il-cyl-hi: #2a3c58; --il-cyl-lo: #101a29; --il-screen: #010204; --il-bezel: #0f1826; --il-shadow: rgba(0, 0, 0, 0.9); --il-dark-t: #2a3342; --il-dark-l: #151b25; --il-dark-r: #0b0f15; --il-stripe: #4b5565; }
 .hk-ill { position: absolute; right: clamp(0px, 3vw, 48px); bottom: 0; height: 100%; width: auto; max-width: 62%; -webkit-mask-image: linear-gradient(to bottom, #000 90%, transparent); mask-image: linear-gradient(to bottom, #000 90%, transparent); }
-.hk-ill [class*="ic-"] { stroke: var(--ic-ink); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-.hk-ill .ic-sh { fill: var(--ic-sh); stroke: none; }
-.hk-ill .ic-w { fill: var(--ic-w); }
-.hk-ill .ic-s { fill: var(--ic-s); }
-.hk-ill .ic-g { fill: var(--ic-g); }
-.hk-ill .ic-b { fill: var(--ic-b); }
-.hk-ill .ic-k { fill: var(--ic-k); }
-.hk-ill .ic-o { fill: none; }
-.hk-ill .ic-hl { stroke: #fff; opacity: 0.55; }
-.hk-ill .ic-code { fill: none; stroke: var(--ic-b); stroke-width: 3; }
-.hk-ill .ic-check { fill: none; stroke: var(--ic-b); stroke-width: 6; }
-.hk-ill .ic-num { fill: none; stroke: #fff; stroke-width: 6; }
-.hk-ill .ic-white-line { fill: none; stroke: #fff; stroke-width: 3; }
-.hk-ill .ic-person { stroke-width: 1.8; }
+.hk-ill path, .hk-ill rect, .hk-ill ellipse, .hk-ill circle { stroke-linejoin: round; stroke-linecap: round; }
+.hk-ill .il-top { fill: var(--il-top); stroke: var(--il-ink); stroke-width: 1.1; }
+.hk-ill .il-left { fill: var(--il-l); stroke: var(--il-ink); stroke-width: 1.1; }
+.hk-ill .il-right { fill: var(--il-r); stroke: var(--il-ink); stroke-width: 1.1; }
+.hk-ill .il-line { stroke: var(--il-ink); stroke-width: 1.1; }
+.hk-ill .il-shadow { fill: var(--il-shadow); stroke: none; }
+.hk-ill .il-bezel { fill: var(--il-bezel); stroke: var(--il-ink); stroke-width: 1; }
+.hk-ill .il-screen { fill: var(--il-screen); stroke: var(--il-ink); stroke-width: 1; }
+.hk-ill .il-seam { fill: none; stroke: var(--il-ink); stroke-width: 0.8; opacity: 0.5; }
+.hk-ill .il-slot { fill: var(--il-screen); stroke: var(--il-ink); stroke-width: 0.8; }
+.hk-ill .il-led { fill: var(--il-acc); stroke: var(--il-ink); stroke-width: 0.8; }
+.hk-ill .il-led-bar { fill: var(--il-acc-hi); stroke: var(--il-ink); stroke-width: 0.8; }
+.hk-ill .il-port { fill: var(--il-screen); stroke: var(--il-ink); stroke-width: 0.8; }
+.hk-ill .il-vent { stroke: var(--il-ink); stroke-width: 1; opacity: 0.35; }
+.hk-ill .il-inset { fill: var(--il-l); stroke: var(--il-ink); stroke-width: 0.9; opacity: 0.9; }
+.hk-ill .il-mono { font: 700 7px ui-monospace, SFMono-Regular, Menlo, monospace; fill: var(--il-glow); letter-spacing: 0.4px; }
+.hk-ill .il-pixel { fill: var(--il-glow); stroke: none; }
+.hk-ill .il-pixel-out { fill: none; stroke: var(--il-glow); stroke-width: 1.6; }
+.hk-ill .il-pixel-line { fill: none; stroke: var(--il-glow); stroke-width: 0.8; stroke-dasharray: 2 1.2; }
+.hk-ill .il-cable { fill: none; stroke: var(--il-screen); stroke-width: 3.6; stroke-linecap: round; }
+html:not([data-lp-theme="light"]) .hk-ill .il-cable { stroke: var(--il-ink); stroke-width: 2.6; }
+.hk-ill .il-cable-acc { fill: none; stroke: var(--il-acc); stroke-width: 2.6; stroke-linecap: round; }
+.hk-ill .il-key { fill: var(--il-top); stroke: var(--il-ink); stroke-width: 0.8; }
+.hk-ill .il-key-acc { fill: var(--il-acc); stroke: var(--il-ink); stroke-width: 0.8; }
+.hk-ill .il-card-dark-t { fill: var(--il-dark-t); stroke: var(--il-ink); stroke-width: 1; }
+.hk-ill .il-card-dark-l { fill: var(--il-dark-l); stroke: var(--il-ink); stroke-width: 1; }
+.hk-ill .il-card-dark-r { fill: var(--il-dark-r); stroke: var(--il-ink); stroke-width: 1; }
+.hk-ill .il-stripe { fill: var(--il-stripe); stroke: none; }
+.hk-ill .il-card-acc-t { fill: var(--il-acc-hi); stroke: var(--il-ink); stroke-width: 1; }
+.hk-ill .il-card-acc-l { fill: var(--il-acc); stroke: var(--il-ink); stroke-width: 1; }
+.hk-ill .il-card-acc-r { fill: var(--il-acc-lo); stroke: var(--il-ink); stroke-width: 1; }
+.hk-ill .il-sleeve-t { fill: var(--il-top); stroke: var(--il-ink); stroke-width: 1.1; }
+.hk-ill .il-sleeve-l { fill: var(--il-bezel); stroke: var(--il-ink); stroke-width: 1.1; }
+.hk-ill .il-sleeve-r { fill: var(--il-r); stroke: var(--il-ink); stroke-width: 1.1; }
+.hk-ill .il-label { fill: var(--il-acc); stroke: var(--il-ink); stroke-width: 1; }
+.hk-ill .il-code { fill: none; stroke: #fff; stroke-width: 1.8; }
+.hk-ill .il-badge-t { fill: var(--il-top); stroke: var(--il-ink); stroke-width: 1.1; }
+.hk-ill .il-badge-l { fill: var(--il-top); stroke: var(--il-ink); stroke-width: 1.1; }
+.hk-ill .il-badge-r { fill: var(--il-r); stroke: var(--il-ink); stroke-width: 1.1; }
+.hk-ill .il-badge-head { fill: var(--il-acc); stroke: none; }
+.hk-ill .il-hello { font: 800 7px system-ui, sans-serif; fill: #fff; letter-spacing: 0.6px; }
+.hk-ill .il-acc-fill { fill: var(--il-acc); stroke: var(--il-ink); stroke-width: 0.8; }
+.hk-ill .il-well { fill: var(--il-screen); stroke: var(--il-ink); stroke-width: 1.1; }
+.hk-ill .il-well-in { fill: var(--il-acc-lo); stroke: none; }
+.hk-ill .il-star { fill: #fff; stroke: none; }
+.hk-ill .il-handle-o { fill: none; stroke: var(--il-ink); stroke-width: 7; stroke-linecap: round; }
+.hk-ill .il-handle-i { fill: none; stroke: var(--il-cyl-hi); stroke-width: 4; stroke-linecap: round; }
+.hk-ill .il-cradle { fill: var(--il-cyl-lo); stroke: var(--il-ink); stroke-width: 1.1; }
+.hk-ill .il-hair { fill: none; stroke: var(--il-ink); stroke-width: 0.9; opacity: 0.7; }
 @media (max-width: 860px) { .hk-ill { max-width: 100%; opacity: 0.35; } }
