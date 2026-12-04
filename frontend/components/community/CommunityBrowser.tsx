@@ -27,7 +27,7 @@ const dateKey = (e: CommunityEvent) => {
 }
 
 /** The community list: the same layout as the hackathon list, filtered by status and type. */
-export function CommunityBrowser({ items }: { items: Item[] }) {
+export function CommunityBrowser({ items, children }: { items: Item[]; children?: React.ReactNode }) {
   const [statuses, setStatuses] = useState<CommunityStatus[]>([])
   const [kinds, setKinds] = useState<CommunityKind[]>([])
   const [query, setQuery] = useState("")
@@ -148,6 +148,7 @@ export function CommunityBrowser({ items }: { items: Item[] }) {
             })}
           </ul>
         )}
+        {children}
       </section>
     </div>
   )
