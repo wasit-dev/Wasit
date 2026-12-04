@@ -185,6 +185,6 @@ html[data-lp-theme="light"] .hk-art:not(.hk-art--cover) {
 .hk-hero-cta { margin: 24px 0 0; }
 
 /* ---- Ridge hero background (components/hackathon/ridge-art.tsx): a glow shaped like a slope that rises left to right ---- */
-.hk-ridge { --r0: rgba(42, 141, 255, 0); --r1: #2a8dff; --r2: #8cc4ff; --r3: #cfe4ff; --halo: rgba(42, 141, 255, 0.28); }
-html[data-lp-theme="light"] .hk-ridge { --r0: rgba(42, 141, 255, 0); --r1: #8fc3ff; --r2: #4da3ff; --r3: #2a8dff; --halo: rgba(42, 141, 255, 0.16); }
+.hk-ridge { --r0: rgba(10, 40, 140, 0); --r1: #0f3fb8; --r2: #2a8dff; --r3: #8cc4ff; --r4: #eaf4ff; --halo: rgba(42, 141, 255, 0.3); }
+html[data-lp-theme="light"] .hk-ridge { --r0: rgba(42, 141, 255, 0); --r1: #b9dbff; --r2: #6db3ff; --r3: #2a8dff; --r4: #1666e0; --halo: rgba(42, 141, 255, 0.18); }
 .hk-hero:has(.hk-ridge)::after { height: 72px; }
