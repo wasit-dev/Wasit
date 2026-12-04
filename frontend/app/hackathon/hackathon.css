@@ -239,7 +239,8 @@ html:not([data-lp-theme="light"]) .hk-ill .il-cable { stroke: var(--il-ink); str
 .hk-ill .il-handle-i { fill: none; stroke: var(--il-cyl-hi); stroke-width: 4; stroke-linecap: round; }
 .hk-ill .il-cradle { fill: var(--il-cyl-lo); stroke: var(--il-ink); stroke-width: 1.1; }
 .hk-ill .il-hair { fill: none; stroke: var(--il-ink); stroke-width: 0.9; opacity: 0.7; }
-/* community scene */
+/* shared scene parts */
+.hk-ill .il-num { font: 800 15px system-ui, sans-serif; fill: var(--il-ink); }
 .hk-ill .il-head { fill: var(--il-dark-l); stroke: var(--il-ink); stroke-width: 1; }
 .hk-ill .il-cap { fill: var(--il-acc); stroke: var(--il-ink); stroke-width: 1; }
 .hk-ill .il-skin { fill: #f3d6bf; stroke: var(--il-ink); stroke-width: 1; }
