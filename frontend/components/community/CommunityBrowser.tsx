@@ -75,6 +75,7 @@ export function CommunityBrowser({ items, children }: { items: Item[]; children?
             <Check key={k} label={k} count={kindCount[k]} checked={kinds.includes(k)} onChange={() => setKinds((cur) => toggle(cur, k))} />
           ))}
         </Group>
+        {children}
       </aside>
 
       <section className="hk-main">
@@ -148,7 +149,6 @@ export function CommunityBrowser({ items, children }: { items: Item[]; children?
             })}
           </ul>
         )}
-        {children}
       </section>
     </div>
   )
