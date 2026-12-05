@@ -281,8 +281,8 @@ html[data-lp-theme="light"] .search-overlay {
   --sm-muted: #404040;
   --sm-dim: #6b6b72;
   --sm-line: #e4e4e7;
-  --sm-hover: rgba(21, 101, 216, 0.1);
-  --sm-accent: #1565d8;
+  --sm-hover: rgba(42, 141, 255, 0.12);
+  --sm-accent: #2a8dff;
   background: rgb(255 255 255 / 0.5);
 }
 .search-panel {
@@ -301,6 +301,10 @@ html[data-lp-theme="light"] .search-overlay {
   transform-origin: 50% 0;
   animation: sm-rise 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+.search-overlay.is-closing { animation: sm-fade-out 0.18s ease-in both; pointer-events: none; }
+.search-overlay.is-closing .search-panel { animation: sm-sink 0.18s ease-in both; }
+@keyframes sm-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes sm-sink { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-8px) scale(0.98); } }
 @keyframes sm-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes sm-rise { from { opacity: 0; transform: translateY(-10px) scale(0.98); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .search-overlay, .search-panel { animation: none; } }

@@ -6,6 +6,7 @@ import { ClientLogo, clientMarkForHeading } from "@/components/ClientLogo"
 import { CodeBlock } from "@/components/code-block"
 import { DocsToc } from "@/components/docs-toc"
 import { DocsPager } from "@/components/docs-pager"
+import { DocsPageActions } from "@/components/docs-page-actions"
 import { docLinkHref, docSourceFile } from "@/lib/content"
 import {
   Table,
@@ -98,46 +99,54 @@ const MarkdownH3 = withClientMark("h3")
  * which is also chained after ours so its protocol sanitising is never
  * lost.
  */
+export function DocsMarkdown({ markdown, sourceFile }: { markdown: string; sourceFile?: string }) {
+  return (
+    <ReactMarkdown
+      remarkPlugins={[remarkGfm]}
+      rehypePlugins={[rehypeSlug]}
+      urlTransform={sourceFile ? (url) => defaultUrlTransform(docLinkHref(url, sourceFile)) : defaultUrlTransform}
+      components={{
+        pre: CodeBlock,
+        h2: MarkdownH2,
+        h3: MarkdownH3,
+        table: MarkdownTable,
+        thead: TableHeader,
+        tbody: TableBody,
+        tr: MarkdownRow,
+        th: MarkdownHead,
+        td: MarkdownCell,
+      }}
+    >
+      {markdown}
+    </ReactMarkdown>
+  )
+}
+
 export function DocsArticle({
   markdown,
   slug,
   children,
+  toc = true,
+  tocTabs,
 }: {
   markdown: string
   slug?: string[]
   children?: ReactNode
+  toc?: boolean
+  /** A page laid out as tabs: the "on this page" rail lists these tabs. */
+  tocTabs?: { id: string; text: string }[]
 }) {
   const sourceFile = slug ? docSourceFile(slug) : undefined
 
   return (
-    <div className="flex items-start justify-center gap-12 px-6 py-10 md:px-10">
+    <div className="docs-row flex items-start justify-center gap-12 px-6 py-10 md:px-10">
       <article id="docs-content" className="typeset typeset-docs w-full min-w-0 max-w-[68ch]">
-        <ReactMarkdown
-          remarkPlugins={[remarkGfm]}
-          rehypePlugins={[rehypeSlug]}
-          urlTransform={
-            sourceFile
-              ? (url) => defaultUrlTransform(docLinkHref(url, sourceFile))
-              : defaultUrlTransform
-          }
-          components={{
-            pre: CodeBlock,
-            h2: MarkdownH2,
-            h3: MarkdownH3,
-            table: MarkdownTable,
-            thead: TableHeader,
-            tbody: TableBody,
-            tr: MarkdownRow,
-            th: MarkdownHead,
-            td: MarkdownCell,
-          }}
-        >
-          {markdown}
-        </ReactMarkdown>
+        {slug && <DocsPageActions slug={slug} />}
+        {markdown ? <DocsMarkdown markdown={markdown} sourceFile={sourceFile} /> : null}
         {children}
         {slug && <DocsPager slug={slug} />}
       </article>
-      <DocsToc contentSelector="#docs-content" className="sticky top-20 hidden w-56 shrink-0 xl:block" />
+      {toc && <DocsToc contentSelector="#docs-content" tabs={tocTabs} className="sticky top-20 hidden w-56 shrink-0 xl:block" />}
     </div>
   )
 }

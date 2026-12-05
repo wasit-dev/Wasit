@@ -492,3 +492,4 @@ html[data-lp-theme="light"] .lp .lp-section::before, html[data-lp-theme="light"]
 /* Gradient text on the hero's second line (the look of React Bits' Gradient Text, still: no animation). */
 .lp-gtext { background-image: linear-gradient(90deg, #ffffff 0%, #b9dbff 45%, #4da0ff 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
 html[data-lp-theme="light"] .lp .lp-gtext { background-image: linear-gradient(90deg, #0a38c4 0%, #1259e8 50%, #2a8dff 100%); }
+.lp .lp-footer.lp-footer-flat { padding-top: 64px; }

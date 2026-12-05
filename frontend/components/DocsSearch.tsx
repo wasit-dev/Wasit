@@ -74,7 +74,14 @@ function scoreEntry(entry: SearchEntry, query: string): Hit | null {
  * event handlers, not synchronously in an effect body).
  */
 export function DocsSearch() {
-  const [open, setOpen] = useState(false)
+  // "closing" keeps the modal mounted for the fade-out.
+  const [phase, setPhase] = useState<"closed" | "open" | "closing">("closed")
+  const open = phase !== "closed"
+  const setOpen = (next: boolean | ((v: boolean) => boolean)) =>
+    setPhase((p) => {
+      const want = typeof next === "function" ? next(p === "open") : next
+      return want ? "open" : p === "open" ? "closing" : p
+    })
   const [index, setIndex] = useState<SearchEntry[] | null>(null)
   const [loadError, setLoadError] = useState(false)
 
@@ -99,6 +106,12 @@ export function DocsSearch() {
   // never touch search. setIndex/setLoadError run inside the fetch's
   // async callbacks, not synchronously in the effect body, so this is
   // the supported pattern.
+  useEffect(() => {
+    if (phase !== "closing") return
+    const t = setTimeout(() => setPhase("closed"), 190)
+    return () => clearTimeout(t)
+  }, [phase])
+
   useEffect(() => {
     if (!open || index || loadError) return
     let cancelled = false
@@ -134,7 +147,7 @@ export function DocsSearch() {
         <kbd>⌘K</kbd>
       </button>
 
-      {open && <SearchPanel index={index} loadError={loadError} onClose={() => setOpen(false)} />}
+      {open && <SearchPanel index={index} loadError={loadError} closing={phase === "closing"} onClose={() => setOpen(false)} />}
     </>
   )
 }
@@ -142,10 +155,12 @@ export function DocsSearch() {
 function SearchPanel({
   index,
   loadError,
+  closing,
   onClose,
 }: {
   index: SearchEntry[] | null
   loadError: boolean
+  closing: boolean
   onClose: () => void
 }) {
   const [query, setQuery] = useState("")
@@ -185,7 +200,7 @@ function SearchPanel({
   // stacking context sits under later sections (the call to action), and
   // would inherit the page's theme variables only by accident.
   return createPortal(
-    <div className="search-overlay" onClick={onClose}>
+    <div className={`search-overlay${closing ? " is-closing" : ""}`} onClick={onClose}>
       <div
         className="search-panel"
         role="dialog"

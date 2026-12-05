@@ -51,7 +51,7 @@ const SECTIONS: DocSection[] = [
       {
         href: "/docs/overview/wasit",
         icon: Info,
-        title: "Wasit",
+        title: "Introduction",
         description: "What the tool is, what it checks, and what it deliberately does not.",
       },
       {

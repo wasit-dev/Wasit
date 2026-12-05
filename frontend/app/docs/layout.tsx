@@ -3,7 +3,7 @@ import { Separator } from "@/components/ui/separator"
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
 import { DocsSidebar } from "@/components/docs-sidebar"
 import { DocsBreadcrumb } from "@/components/docs-breadcrumb"
-import { Nav } from "@/components/Nav"
+import { DocsNav } from "@/components/DocsNav"
 import "./docs.css"
 
 /**
@@ -22,8 +22,8 @@ import "./docs.css"
  */
 export default function DocsLayout({ children }: { children: ReactNode }) {
   return (
-    <>
-      <Nav variant="docs" />
+    <div className="dx">
+      <DocsNav />
       <SidebarProvider>
         <DocsSidebar />
         {/* min-w-0: as a flex item the inset would otherwise refuse to
@@ -40,6 +40,6 @@ export default function DocsLayout({ children }: { children: ReactNode }) {
           {children}
         </SidebarInset>
       </SidebarProvider>
-    </>
+    </div>
   )
 }

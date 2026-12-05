@@ -1,6 +1,4 @@
 import type { Metadata } from "next"
-import { Nav } from "@/components/Nav"
-import { Footer } from "@/components/Footer"
 import { DocsToc } from "@/components/docs-toc"
 
 export const metadata: Metadata = {
@@ -18,11 +16,10 @@ export const metadata: Metadata = {
 export default function TermsPage() {
   return (
     <>
-      <Nav />
-      <div className="wrap legal-page-wrap">
-        <div className="legal-page-row">
+      <div className="dx-legal">
+        <div className="dx-legal-row">
           <div className="article-wrap">
-            <article id="terms-content" className="typeset legal-typeset">
+            <article id="terms-content" className="typeset typeset-docs legal-typeset">
             <h1>Terms of Service</h1>
             <p><em>Last updated: October 2026.</em></p>
 
@@ -103,7 +100,6 @@ export default function TermsPage() {
           <DocsToc contentSelector="#terms-content" className="legal-toc" />
         </div>
       </div>
-      <Footer />
     </>
   )
 }
