@@ -67,9 +67,14 @@ export type Hackathon = {
   /** The Tally form link. null disables the Submit button ("Opens soon"). */
   formUrl: string | null
   showcase: ShowcaseEntry[]
+  /**
+   * Only a listed event appears on the site: in the list, as a page, and in search.
+   * Set it to true when the owner has decided the event and announces it.
+   */
+  listed: boolean
 }
 
-export const HACKATHONS: Hackathon[] = [
+const ALL_HACKATHONS: Hackathon[] = [
   {
     slug: "mini-agent-hackathon",
     name: "Wasit mini agent hackathon",
@@ -169,8 +174,12 @@ export const HACKATHONS: Hackathon[] = [
     ],
     formUrl: null,
     showcase: [],
+    listed: false,
   },
 ]
+
+/** What the site shows: the events the owner has listed. */
+export const HACKATHONS: Hackathon[] = ALL_HACKATHONS.filter((h) => h.listed)
 
 export type HackathonStatus = "live" | "upcoming" | "ended"
 
