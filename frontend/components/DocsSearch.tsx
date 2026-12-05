@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
+import { createPortal } from "react-dom"
 
 type SearchEntry = { title: string; group: string; url: string; content: string }
 type Hit = { entry: SearchEntry; score: number; excerpt: string }
@@ -156,6 +157,11 @@ function SearchPanel({
     inputRef.current?.focus()
   }, [])
 
+  const listRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    listRef.current?.querySelector(".is-active")?.scrollIntoView({ block: "nearest" })
+  }, [activeIndex])
+
   const results = useMemo<Hit[]>(() => {
     if (!index || !query.trim()) return []
     return index
@@ -175,7 +181,10 @@ function SearchPanel({
     router.push(url)
   }
 
-  return (
+  // Rendered on <body>, not inside the nav: a modal inside the nav's
+  // stacking context sits under later sections (the call to action), and
+  // would inherit the page's theme variables only by accident.
+  return createPortal(
     <div className="search-overlay" onClick={onClose}>
       <div
         className="search-panel"
@@ -209,7 +218,7 @@ function SearchPanel({
           <kbd className="search-esc">Esc</kbd>
         </div>
 
-        <div className="search-results">
+        <div className="search-results" ref={listRef}>
           {loadError && <p className="search-empty">Couldn&apos;t load the search index. Try reloading the page.</p>}
           {!loadError && !index && <p className="search-empty">Loading…</p>}
           {!loadError && index && !query.trim() && (
@@ -233,6 +242,7 @@ function SearchPanel({
           ))}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   )
 }
