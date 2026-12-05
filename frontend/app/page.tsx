@@ -10,6 +10,8 @@ import { SiteFooter } from "@/components/landing/SiteFooter";
 import { Who } from "@/components/landing/Who";
 import { ART_ACTIONS, ART_CLI, ART_MCP, LOGO_SPRITE } from "@/components/landing/art";
 import { DocsSearch } from "@/components/DocsSearch";
+import { EcosystemMenu } from "@/components/landing/EcosystemMenu";
+import { HomeNav } from "@/components/landing/HomeNav";
 import "./landing.css";
 
 const ACTION_URL = "https://github.com/wasit-dev/wasit/tree/main/action";
@@ -58,6 +60,22 @@ export default function Home() {
       <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       <div className="lp" id="top">
         <div aria-hidden="true" dangerouslySetInnerHTML={{ __html: LOGO_SPRITE }} />
+        <HomeNav>
+          <header className="lp-nav lp-pad">
+            <a href="#top" aria-label="Wasit Labs, home" className="lp-nav-logo"><Lockup w={114} h={38} /></a>
+            <nav aria-label="Main" className="lp-nav-links">
+              <a href="#about">About</a>
+              <a href="#products">Products</a>
+              <EcosystemMenu />
+              <a href="#developers">Developers</a>
+              <a href="#contact">Contact</a>
+            </nav>
+            <div className="lp-nav-right">
+              <DocsSearch />
+              <ThemeToggle />
+            </div>
+          </header>
+        </HomeNav>
         <div className="lp-top">
         <div aria-hidden="true" className="lp-hero-art">
           <div className="lp-hero-bg" />
@@ -65,20 +83,7 @@ export default function Home() {
           <div className="lp-hero-veil" />
         </div>
 
-        <header className="lp-nav lp-pad">
-          <a href="#top" aria-label="Wasit Labs, home" className="lp-nav-logo"><Lockup w={114} h={38} /></a>
-          <nav aria-label="Main" className="lp-nav-links">
-            <a href="#about">About</a>
-            <a href="#products">Products</a>
-            <a href="#ecosystem">Ecosystem</a>
-            <a href="#developers">Developers</a>
-            <a href="#contact">Contact</a>
-          </nav>
-          <div className="lp-nav-right">
-            <DocsSearch />
-            <ThemeToggle />
-          </div>
-        </header>
+        <div aria-hidden="true" className="lp-nav-spacer" />
 
         <section className="lp-hero lp-pad">
           <h1 className="serif">The trust layer for<br /><span className="lp-gtext">Machine Payment</span></h1>

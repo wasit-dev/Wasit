@@ -1,0 +1,258 @@
+/* ---- Vector art (components/hackathon/art.tsx): colours per theme ---- */
+.hk-art {
+  --edge: rgba(150, 205, 255, 0.95); --edge-soft: rgba(120, 185, 255, 0.45);
+  --face-top: rgba(120, 180, 255, 0.34); --face-right: rgba(30, 100, 235, 0.38); --face-left: rgba(20, 60, 175, 0.26);
+  --rim1: #8cc4ff; --rim2: #2a8dff; --planet1: #07142b; --planet2: #000000; --spec: #ffffff; --dust: rgba(190, 220, 255, 0.8);
+}
+html[data-lp-theme="light"] .hk-art:not(.hk-art--cover) {
+  --edge: rgba(42, 141, 255, 0.9); --edge-soft: rgba(42, 141, 255, 0.4);
+  --face-top: rgba(255, 255, 255, 0.9); --face-right: rgba(140, 195, 255, 0.55); --face-left: rgba(185, 218, 255, 0.5);
+  --rim1: #9fcbff; --rim2: #2a8dff; --planet1: #e6f1ff; --planet2: #ffffff; --spec: #ffffff; --dust: rgba(42, 141, 255, 0.55);
+}
+.hk-art .hk-f-top { fill: var(--face-top); }
+.hk-art .hk-f-right { fill: var(--face-right); }
+.hk-art .hk-f-left { fill: var(--face-left); }
+.hk-art .hk-f-in { opacity: 0.7; }
+.hk-art .hk-edge { stroke: var(--edge); stroke-width: 1.6; stroke-linejoin: round; }
+.hk-art .hk-spec-line { stroke: var(--spec); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: 0.85; }
+.hk-art .hk-dust { fill: var(--dust); }
+.hk-art .hk-edge-soft { stroke: var(--edge-soft); stroke-width: 1.1; stroke-linejoin: round; }
+
+/* ---- Hackathon home (/hackathon) ---- */
+.hk-hero { position: relative; overflow: hidden; display: flex; align-items: center; min-height: min(29.2vw, 440px); background: var(--bg); }
+.hk-hero-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* (the old fade into the page is gone: the illustration sits on the page itself) */
+.hk-hero-in { position: relative; z-index: 1; width: 100%; max-width: 1240px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 40px); }
+.hk-hero h1 { margin: 0; max-width: 21ch; font-family: var(--font-lora), Georgia, serif; font-size: clamp(38px, 5.4vw, 64px); line-height: 1.08; font-weight: 400; letter-spacing: -0.02em; }
+.hk-hero-sub { margin: 20px 0 0; max-width: 46ch; font-size: 18px; line-height: 1.55; color: var(--muted); }
+
+.hk-wrap { max-width: 1240px; margin: 0 auto; padding: 56px clamp(20px, 4vw, 40px) 96px; }
+.hk-layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 56px; align-items: start; }
+
+/* Filters */
+.hk-side { position: sticky; top: 96px; max-height: calc(100vh - 120px); overflow-y: auto; padding-right: 4px; }
+.hk-side-title { margin: 14px 0 28px; font-size: 16px; font-weight: 600; }
+.hk-group { padding: 4px 0 22px; margin-bottom: 22px; border-bottom: 1px solid var(--border); }
+.hk-group-head { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 0; border: 0; background: none; color: var(--fg); font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; }
+.hk-group-head svg { transition: transform .2s ease; transform: rotate(180deg); }
+.hk-group-head svg.is-open { transform: none; }
+.hk-group-body { display: flex; flex-direction: column; gap: 18px; margin-top: 22px; }
+.hk-check { position: relative; display: flex; align-items: center; gap: 14px; cursor: pointer; font-size: 16px; color: var(--muted); }
+.hk-check input { position: absolute; opacity: 0; width: 0; height: 0; }
+.hk-box { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border: 1.5px solid var(--border-strong, var(--border)); border-radius: 7px; color: transparent; transition: background .15s ease, border-color .15s ease, color .15s ease; }
+.hk-check:hover .hk-box { border-color: #2a8dff; }
+.hk-check input:checked + .hk-box { background: #2a8dff; border-color: #2a8dff; color: #fff; }
+.hk-check input:focus-visible + .hk-box { outline: 2px solid #2a8dff; outline-offset: 2px; }
+.hk-check input:checked ~ .hk-check-label { color: var(--fg); }
+.hk-check em { font-style: normal; font-size: 13px; color: var(--dim, var(--muted)); }
+.hk-more { align-self: flex-start; padding: 0; border: 0; background: none; color: var(--fg); font: inherit; font-size: 15px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Search, sort, count */
+.hk-bar { display: flex; gap: 16px; }
+.hk-search { flex: 1; display: flex; align-items: center; gap: 14px; height: 48px; padding: 0 16px; border: 1px solid var(--border-strong, var(--border)); border-radius: 8px; color: var(--muted); }
+.hk-search:focus-within { border-color: #2a8dff; }
+.hk-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--fg); font: inherit; font-size: 17px; }
+.hk-search input::placeholder { color: var(--muted); }
+.hk-sort { display: flex; }
+.hk-sort .glide-select__trigger { height: 48px; padding: 0 16px; gap: 12px; border: 1px solid var(--border-strong, var(--border)); border-radius: 8px; background: transparent; font-size: 16px; font-weight: 400; }
+.hk-sort .glide-select__trigger:focus-visible { border-color: #2a8dff; }
+.hk-sort .glide-select__menu { border: 1px solid var(--border); box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+.hk-sort .glide-select__option { font-size: 15px; }
+.hk-count { margin: 28px 0 20px; font-size: 16px; font-weight: 600; }
+
+/* Cards */
+.hk-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 44px 28px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.hk-grid > li { list-style: none; margin: 0; }
+.hk-card { display: flex; flex-direction: column; gap: 12px; color: var(--fg); text-decoration: none; }
+.hk-cover { position: relative; display: block; aspect-ratio: 480 / 280; overflow: hidden; border-radius: 6px; background: #02050b; }
+.hk-cover-art { position: absolute; inset: 0; width: 100%; height: 100%; transition: transform .5s cubic-bezier(0.22, 1, 0.36, 1); }
+.hk-card:hover .hk-cover-art, .hk-card:focus-visible .hk-cover-art { transform: scale(1.04); }
+.hk-cover .hk-badge { position: absolute; top: 12px; left: 12px; backdrop-filter: blur(8px); background-color: rgba(2,5,11,0.6); }
+.hk-card-meta { margin-top: 6px; font-size: 15px; color: var(--muted); }
+.hk-card strong { font-size: 20px; line-height: 1.3; font-weight: 600; transition: color .2s ease; }
+.hk-card:hover strong, .hk-card:focus-visible strong { color: #2a8dff; }
+.hk-card-desc { font-size: 15px; line-height: 1.5; color: var(--muted); }
+.hk-empty { margin: 0; padding: 48px 0; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .hk-cover-art { transition: none; } .hk-card:hover .hk-cover-art { transform: none; } }
+
+.hk-badge { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; border: 1px solid var(--border); }
+.hk-badge i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.hk-badge.is-live { color: #22c55e; border-color: rgba(34,197,94,0.4); background: rgba(34,197,94,0.1); }
+.hk-badge.is-upcoming { color: #4da0ff; border-color: rgba(42,141,255,0.45); background: rgba(42,141,255,0.12); }
+.hk-badge.is-ended { color: var(--muted); }
+.hk-cover .hk-badge.is-ended { color: #c4c7ce; }
+
+@media (max-width: 860px) {
+  .hk-hero { min-height: 340px; }
+  .hk-layout { grid-template-columns: 1fr; gap: 32px; }
+  .hk-side { position: static; max-height: none; overflow: visible; }
+  .hk-bar { flex-wrap: wrap; }
+  .hk-hero-art { opacity: 0.55; }
+}
+
+/* ---- One hackathon (/hackathon/[slug]) ---- */
+.hk-crumb { margin: 0 0 8px; font-size: 14px; }
+.hk-crumb a { color: var(--muted); }
+.hackathon-meta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin: 8px 0 16px; }
+.hackathon-dates { opacity: .7; margin: 0; }
+.hackathon-cta { margin: 20px 0 8px; }
+.hackathon-button {
+  display: inline-block; padding: 12px 22px; border-radius: 12px; font-weight: 600;
+  background: var(--accent); color: #fff; text-decoration: none;
+}
+.hackathon-button.is-disabled { background: transparent; border: 1px dashed var(--border); color: inherit; opacity: .6; }
+.hackathon-empty { opacity: .7; }
+.hackathon-grid { list-style: none; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.hackathon-card { padding: 0; margin: 0; }
+.hackathon-card h3 { margin: 0 0 2px; }
+.hackathon-team { opacity: .7; margin: 0 0 8px; font-size: 14px; }
+.hackathon-meta { display: flex; gap: 8px; flex-wrap: wrap; }
+.hackathon-links { display: flex; gap: 14px; flex-wrap: wrap; font-size: 14px; }
+.hackathon-links a { color: var(--accent); }
+
+/* ---- Event page tabs ---- */
+.hk-event { width: 100%; max-width: 1240px; margin: 0 auto; padding: 48px clamp(20px, 4vw, 40px) 96px; }
+.hk-event h1 { margin: 0; font-size: clamp(30px, 4vw, 44px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 600; }
+.hk-event-tagline { margin: 14px 0 0; font-size: 18px; line-height: 1.55; color: var(--muted); }
+.hk-top { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; align-items: center; margin-top: 8px; }
+.hk-event-cover { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 12px; background: #02050b; }
+.hk-event-cover .hk-cover-art { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hk-info .hackathon-cta { margin: 24px 0 0; }
+.hk-facts { margin: 24px 0 0; padding: 0; border-top: 1px solid var(--border); }
+.hk-facts > div { display: grid; grid-template-columns: 120px 1fr; gap: 16px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.hk-facts dt { font-size: 14px; color: var(--muted); }
+.hk-facts dd { margin: 0; font-size: 16px; font-weight: 500; }
+.hk-facts dd.is-tba { color: var(--muted); font-weight: 400; }
+.hk-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.hk-chips span { padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; color: #2a8dff; background: rgba(42,141,255,0.12); }
+@media (max-width: 860px) { .hk-top { grid-template-columns: 1fr; gap: 28px; } }
+
+/* Tabs across the top; under them an outline on the left and the panel on the right. */
+.hk-tabs { margin-top: 56px; }
+.hk-tablist { display: flex; gap: 4px; overflow-x: auto; border-bottom: 1px solid var(--border); scrollbar-width: none; }
+.hk-tablist::-webkit-scrollbar { display: none; }
+.hk-tab { position: relative; flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 14px 16px; border: 0; background: none; color: var(--muted); font: inherit; font-size: 16px; font-weight: 500; cursor: pointer; transition: color .2s ease; }
+.hk-tab:hover { color: var(--fg); }
+.hk-tab::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: -1px; height: 2px; background: #2a8dff; transform: scaleX(0); transition: transform .25s cubic-bezier(0.22, 1, 0.36, 1); }
+.hk-tab[aria-selected="true"] { color: #2a8dff; }
+.hk-tab[aria-selected="true"]::after { transform: scaleX(1); }
+.hk-tab:focus-visible { outline: 2px solid #2a8dff; outline-offset: -2px; border-radius: 6px; }
+.hk-tab em { font-style: normal; font-size: 12px; padding: 1px 8px; border-radius: 999px; background: rgba(42,141,255,0.14); color: #2a8dff; }
+.hk-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; padding-top: 28px; }
+.hk-body.has-outline { grid-template-columns: 300px minmax(0, 1fr); }
+.hk-outline { position: sticky; top: 96px; align-self: start; padding-top: 8px; }
+.hk-panel { min-width: 0; }
+
+/* A section is a box with its title sitting on the top border. */
+.hk-sec { position: relative; margin: 44px 0 0; padding: 40px 32px 28px; border: 1px solid var(--border); border-radius: 14px; }
+.hk-sec:first-child { margin-top: 20px; }
+.dx .hk-panel .hk-sec > h2 { position: absolute; top: 0; left: 22px; transform: translateY(-50%); margin: 0; padding: 0 12px; background: var(--bg); font-size: 26px; line-height: 1.2; font-weight: 600; letter-spacing: -0.01em; scroll-margin-top: 140px; }
+.dx .hk-panel .hk-sec > :nth-child(2) { margin-top: 0; }
+.dx .hk-panel .hk-sec > :last-child { margin-bottom: 0; }
+@media (max-width: 860px) {
+  .hk-body.has-outline { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .hk-outline { display: none; }
+  .hk-sec { padding: 36px 20px 22px; }
+}
+
+.hk-hackers { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.hk-hackers li { display: flex; align-items: center; gap: 14px; margin: 0; padding: 14px 16px; border: 1px solid var(--border); border-radius: 12px; }
+.hk-avatar { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; font-weight: 600; color: #2a8dff; background: rgba(42,141,255,0.14); }
+.hk-hackers a { font-weight: 600; }
+.hk-hackers small { display: block; margin-top: 2px; font-size: 13px; color: var(--muted); }
+.hk-faq { margin: 24px 0; }
+.hk-faq div { padding: 16px 0; border-bottom: 1px solid var(--border); }
+.hk-faq dt { font-weight: 600; }
+.hk-faq dd { margin: 6px 0 0; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .hk-tab::after { transition: none; } }
+
+.hk-hero-sub { max-width: 52ch; }
+
+/* Social links under the community filters: logo and a line arrow that moves on hover. */
+.hk-follow p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
+.hk-follow ul { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.hk-follow li { display: inline-flex; align-items: center; }
+.hk-follow li { margin: 0; }
+.hk-follow a > svg:first-child { flex: none; width: 22px; height: 22px; }
+.hk-follow a { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 500; color: var(--fg); text-decoration: none; }
+.hk-follow a:hover, .hk-follow a:focus-visible { color: #2a8dff; }
+
+/* Resources: intro line under each box title, and the arrow that moves on hover like the follow links. */
+.dx .hk-panel .hk-sec > p.hk-intro { margin: 0 0 14px; color: var(--muted); }
+.hk-ext { display: inline-flex; align-items: center; gap: 4px; }
+.hk-ext > span { display: inline-flex; flex: none; }
+.hk-follow-arrow { color: var(--muted); transition: color .2s ease; }
+.hk-follow a:hover .hk-follow-arrow, .hk-follow a:focus-visible .hk-follow-arrow { color: #2a8dff; }
+
+.hk-hero-cta { margin: 24px 0 0; }
+
+/* Header illustrations (components/hackathon/illustration.tsx): one detailed 3D scene per page, no frame or floor; they fade into the page below. */
+.hk-ill { --il-ink: #0c0d10; --il-top: #ffffff; --il-l: #e8eaee; --il-r: #b9bec7; --il-acc: #2a8dff; --il-acc-hi: #6bb3ff; --il-acc-lo: #1c6ad0; --il-cyl-hi: #f4f5f8; --il-cyl-lo: #aab0ba; --il-screen: #05070a; --il-bezel: #c0c5cd; --il-shadow: rgba(10, 12, 16, 0.92); --il-dark-t: #565b63; --il-dark-l: #2b2e33; --il-dark-r: #1b1d21; --il-stripe: #8a9099; --il-glow: #3b9bff; }
+html:not([data-lp-theme="light"]) .hk-ill { --il-ink: #cfe0ff; --il-top: #223148; --il-l: #182437; --il-r: #0f1826; --il-cyl-hi: #2a3c58; --il-cyl-lo: #101a29; --il-screen: #010204; --il-bezel: #0f1826; --il-shadow: rgba(0, 0, 0, 0.9); --il-dark-t: #2a3342; --il-dark-l: #151b25; --il-dark-r: #0b0f15; --il-stripe: #4b5565; }
+.hk-ill { position: absolute; right: clamp(0px, 3vw, 48px); bottom: 0; height: 100%; width: auto; max-width: 62%; -webkit-mask-image: linear-gradient(to bottom, #000 90%, transparent); mask-image: linear-gradient(to bottom, #000 90%, transparent); }
+.hk-ill path, .hk-ill rect, .hk-ill ellipse, .hk-ill circle { stroke-linejoin: round; stroke-linecap: round; }
+.hk-ill .il-top { fill: var(--il-top); stroke: var(--il-ink); stroke-width: 1.1; }
+.hk-ill .il-left { fill: var(--il-l); stroke: var(--il-ink); stroke-width: 1.1; }
+.hk-ill .il-right { fill: var(--il-r); stroke: var(--il-ink); stroke-width: 1.1; }
+.hk-ill .il-line { stroke: var(--il-ink); stroke-width: 1.1; }
+.hk-ill .il-shadow { fill: var(--il-shadow); stroke: none; }
+.hk-ill .il-bezel { fill: var(--il-bezel); stroke: var(--il-ink); stroke-width: 1; }
+.hk-ill .il-screen { fill: var(--il-screen); stroke: var(--il-ink); stroke-width: 1; }
+.hk-ill .il-seam { fill: none; stroke: var(--il-ink); stroke-width: 0.8; opacity: 0.5; }
+.hk-ill .il-slot { fill: var(--il-screen); stroke: var(--il-ink); stroke-width: 0.8; }
+.hk-ill .il-led { fill: var(--il-acc); stroke: var(--il-ink); stroke-width: 0.8; }
+.hk-ill .il-led-bar { fill: var(--il-acc-hi); stroke: var(--il-ink); stroke-width: 0.8; }
+.hk-ill .il-port { fill: var(--il-screen); stroke: var(--il-ink); stroke-width: 0.8; }
+.hk-ill .il-vent { stroke: var(--il-ink); stroke-width: 1; opacity: 0.35; }
+.hk-ill .il-inset { fill: var(--il-l); stroke: var(--il-ink); stroke-width: 0.9; opacity: 0.9; }
+.hk-ill .il-mono { font: 700 7px ui-monospace, SFMono-Regular, Menlo, monospace; fill: var(--il-glow); letter-spacing: 0.4px; }
+.hk-ill .il-pixel { fill: var(--il-glow); stroke: none; }
+.hk-ill .il-pixel-out { fill: none; stroke: var(--il-glow); stroke-width: 1.6; }
+.hk-ill .il-pixel-line { fill: none; stroke: var(--il-glow); stroke-width: 0.8; stroke-dasharray: 2 1.2; }
+.hk-ill .il-cable { fill: none; stroke: var(--il-screen); stroke-width: 3.6; stroke-linecap: round; }
+html:not([data-lp-theme="light"]) .hk-ill .il-cable { stroke: var(--il-ink); stroke-width: 2.6; }
+.hk-ill .il-cable-acc { fill: none; stroke: var(--il-acc); stroke-width: 2.6; stroke-linecap: round; }
+.hk-ill .il-key { fill: var(--il-top); stroke: var(--il-ink); stroke-width: 0.8; }
+.hk-ill .il-key-acc { fill: var(--il-acc); stroke: var(--il-ink); stroke-width: 0.8; }
+.hk-ill .il-card-dark-t { fill: var(--il-dark-t); stroke: var(--il-ink); stroke-width: 1; }
+.hk-ill .il-card-dark-l { fill: var(--il-dark-l); stroke: var(--il-ink); stroke-width: 1; }
+.hk-ill .il-card-dark-r { fill: var(--il-dark-r); stroke: var(--il-ink); stroke-width: 1; }
+.hk-ill .il-stripe { fill: var(--il-stripe); stroke: none; }
+.hk-ill .il-card-acc-t { fill: var(--il-acc-hi); stroke: var(--il-ink); stroke-width: 1; }
+.hk-ill .il-card-acc-l { fill: var(--il-acc); stroke: var(--il-ink); stroke-width: 1; }
+.hk-ill .il-card-acc-r { fill: var(--il-acc-lo); stroke: var(--il-ink); stroke-width: 1; }
+.hk-ill .il-sleeve-t { fill: var(--il-top); stroke: var(--il-ink); stroke-width: 1.1; }
+.hk-ill .il-sleeve-l { fill: var(--il-bezel); stroke: var(--il-ink); stroke-width: 1.1; }
+.hk-ill .il-sleeve-r { fill: var(--il-r); stroke: var(--il-ink); stroke-width: 1.1; }
+.hk-ill .il-label { fill: var(--il-acc); stroke: var(--il-ink); stroke-width: 1; }
+.hk-ill .il-code { fill: none; stroke: #fff; stroke-width: 1.8; }
+.hk-ill .il-badge-t { fill: var(--il-top); stroke: var(--il-ink); stroke-width: 1.1; }
+.hk-ill .il-badge-l { fill: var(--il-top); stroke: var(--il-ink); stroke-width: 1.1; }
+.hk-ill .il-badge-r { fill: var(--il-r); stroke: var(--il-ink); stroke-width: 1.1; }
+.hk-ill .il-badge-head { fill: var(--il-acc); stroke: none; }
+.hk-ill .il-hello { font: 800 7px system-ui, sans-serif; fill: #fff; letter-spacing: 0.6px; }
+.hk-ill .il-acc-fill { fill: var(--il-acc); stroke: var(--il-ink); stroke-width: 0.8; }
+.hk-ill .il-well { fill: var(--il-screen); stroke: var(--il-ink); stroke-width: 1.1; }
+.hk-ill .il-well-in { fill: var(--il-acc-lo); stroke: none; }
+.hk-ill .il-star { fill: #fff; stroke: none; }
+.hk-ill .il-handle-o { fill: none; stroke: var(--il-ink); stroke-width: 7; stroke-linecap: round; }
+.hk-ill .il-handle-i { fill: none; stroke: var(--il-cyl-hi); stroke-width: 4; stroke-linecap: round; }
+.hk-ill .il-cradle { fill: var(--il-cyl-lo); stroke: var(--il-ink); stroke-width: 1.1; }
+.hk-ill .il-hair { fill: none; stroke: var(--il-ink); stroke-width: 0.9; opacity: 0.7; }
+/* shared scene parts */
+.hk-ill .il-num { font: 800 15px system-ui, sans-serif; fill: var(--il-ink); }
+.hk-ill .il-head { fill: var(--il-dark-l); stroke: var(--il-ink); stroke-width: 1; }
+.hk-ill .il-cap { fill: var(--il-acc); stroke: var(--il-ink); stroke-width: 1; }
+.hk-ill .il-skin { fill: #f3d6bf; stroke: var(--il-ink); stroke-width: 1; }
+.hk-ill .il-hair-fill { fill: var(--il-dark-l); stroke: var(--il-ink); stroke-width: 0.8; }
+.hk-ill .il-banner { font: 800 15px system-ui, sans-serif; fill: #fff; }
+.hk-ill .il-banner-sub { font: 700 5.6px ui-monospace, Menlo, monospace; fill: #fff; letter-spacing: 0.5px; }
+.hk-ill .il-banner-bar { fill: rgba(255, 255, 255, 0.55); stroke: none; }
+.hk-ill .il-banner-icon { fill: #fff; stroke: none; }
+.hk-ill .il-flag-pole { fill: none; stroke: var(--il-ink); stroke-width: 1.6; }
+.hk-ill .il-flag { fill: var(--il-acc); stroke: var(--il-ink); stroke-width: 1; }
+.hk-ill .il-bubble-side { fill: var(--il-acc-lo); stroke: var(--il-ink); stroke-width: 1.1; }
+.hk-ill .il-hl { fill: none; stroke: #fff; stroke-width: 2; opacity: 0.55; }
+.hk-ill .il-dot { fill: #fff; stroke: none; }
+.hk-ill .il-tick { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 860px) { .hk-ill { max-width: 100%; opacity: 0.35; } }

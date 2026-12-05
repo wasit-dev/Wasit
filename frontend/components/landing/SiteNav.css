@@ -1,0 +1,14 @@
+/* On a page that is not the landing page, the .lp wrapper holds only the navbar.
+   .lp clips its overflow, which would cut off the Ecosystem panel, and the panel
+   has to sit above the page below. */
+.lp.lp-navwrap { overflow: visible; position: sticky; top: 0; z-index: 30; transition: transform .38s cubic-bezier(0.22, 1, 0.36, 1); will-change: transform; }
+/* Hidden while the page scrolls down (components/landing/HideOnScroll.tsx). */
+.lp.lp-navwrap.is-hidden { transform: translateY(-100%); }
+@media (prefers-reduced-motion: reduce) { .lp.lp-navwrap { transition: none; } }
+/* No hero behind the bar here: it takes the page's own colours (the docs palette in
+   app/docs/docs.css: #000 dark, #fff light), not the landing palette's, so the bar and
+   the page read as one surface with a hairline between them. */
+.lp.lp-navwrap, .lp.lp-navwrap .lp-nav { background: #000000; }
+.lp.lp-navwrap .lp-nav { border-bottom: 1px solid #1d1d21; }
+html[data-lp-theme="light"] .lp.lp-navwrap, html[data-lp-theme="light"] .lp.lp-navwrap .lp-nav { background: #ffffff; }
+html[data-lp-theme="light"] .lp.lp-navwrap .lp-nav { border-bottom-color: #e4e4e7; }

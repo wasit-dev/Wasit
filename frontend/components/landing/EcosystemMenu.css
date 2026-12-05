@@ -1,0 +1,49 @@
+/* A compact full-width panel: it is positioned against the navbar (.lp-nav is
+   relative), so it spans the whole bar edge to edge, and uses the same side
+   padding (.lp-pad) so its content lines up with the navbar. */
+.lp-eco-btn { display: inline-flex; align-items: center; gap: 6px; position: relative; background: none; border: 0; padding: 26px 0; font: inherit; color: inherit; cursor: pointer; }
+.lp-eco-btn:hover, .lp-eco-btn[aria-expanded="true"] { color: #2a8dff; }
+.lp-eco-btn svg { transition: transform .15s; }
+.lp-eco-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+/* Underline under the open entry, sitting on the line where the panel starts. */
+.lp-eco-btn[aria-expanded="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: #2a8dff; }
+
+.lp-eco-panel {
+  position: absolute; z-index: 20; top: 100%; left: 0; right: 0;
+  padding-top: 32px; padding-bottom: 28px;
+  background: #0a0c10; color: #fff;
+  border-top: 1px solid rgba(255,255,255,0.14); border-bottom: 1px solid rgba(255,255,255,0.14);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.45);
+}
+/* Dims the page under the panel, from the navbar's bottom edge down (so the bar itself stays bright). A sibling of the panel (not inside it, or it would dim the panel too), behind the navbar's content, no pointer events. */
+.lp-eco-backdrop { position: absolute; top: 100%; left: 0; right: 0; height: 100vh; z-index: -1; background: rgba(0,0,0,0.4); pointer-events: none; }
+
+.lp-eco-kicker { margin: 0; font-size: 15px; color: rgba(255,255,255,0.55); }
+.lp-eco-list { list-style: none; margin: 28px 0 0; padding: 0; display: flex; flex-direction: column; gap: 28px; max-width: 520px; }
+.lp-eco-list li { list-style: none; }
+.lp-eco-list a { display: block; color: inherit; text-decoration: none; }
+.lp-eco-list strong { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 600; }
+/* The arrow nudges up and to the right when its item is hovered or focused. */
+.lp-eco-arrow { flex: none; transition: transform .2s ease; }
+.lp-eco-list a:hover .lp-eco-arrow, .lp-eco-list a:focus-visible .lp-eco-arrow { transform: translate(3px, -3px); }
+@media (prefers-reduced-motion: reduce) { .lp-eco-arrow { transition: none; } }
+.lp-eco-list a:hover strong { color: #2a8dff; }
+.lp-eco-list small { display: block; margin-top: 6px; font-size: 16px; line-height: 1.5; color: rgba(255,255,255,0.6); }
+
+.lp-eco-follow { display: flex; align-items: center; justify-content: flex-end; gap: 28px; margin-top: 8px; font-size: 16px; color: rgba(255,255,255,0.6); }
+.lp-eco-follow a { display: inline-flex; color: #fff; }
+.lp-eco-follow a:hover { color: #2a8dff; }
+
+/* .lp resets margins and paddings on lists and paragraphs; restated at a higher specificity. */
+.lp .lp-eco-panel.lp-pad { padding-left: max(clamp(20px, 4vw, 56px), calc((100% - 1328px) / 2)); padding-right: max(clamp(20px, 4vw, 56px), calc((100% - 1328px) / 2)); }
+.lp .lp-eco-kicker { margin: 0; }
+.lp .lp-eco-list { margin: 28px 0 0; }
+.lp .lp-eco-list small { margin-top: 6px; }
+
+html[data-lp-theme="light"] .lp .lp-eco-panel { background: #fff; color: #111; border-color: rgba(0,0,0,0.12); box-shadow: 0 30px 60px rgba(0,0,0,0.12); }
+html[data-lp-theme="light"] .lp .lp-eco-backdrop { background: rgba(0,0,0,0.18); }
+html[data-lp-theme="light"] .lp .lp-eco-kicker, html[data-lp-theme="light"] .lp .lp-eco-list small, html[data-lp-theme="light"] .lp .lp-eco-follow { color: rgba(0,0,0,0.6); }
+html[data-lp-theme="light"] .lp .lp-eco-follow a { color: #111; }
+html[data-lp-theme="light"] .lp .lp-eco-btn:hover, html[data-lp-theme="light"] .lp .lp-eco-btn[aria-expanded="true"],
+html[data-lp-theme="light"] .lp .lp-eco-list a:hover strong, html[data-lp-theme="light"] .lp .lp-eco-follow a:hover { color: #0a38c4; }
+html[data-lp-theme="light"] .lp .lp-eco-btn[aria-expanded="true"]::after { background: #0a38c4; }
